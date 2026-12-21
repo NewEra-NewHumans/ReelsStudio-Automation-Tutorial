@@ -106,6 +106,18 @@ function registerIpc(ctx) {
 
   handle('unbindToken', async () => {
     await store.clearToken();
+    // 同步清理引擎旧版可能明文落盘的令牌副本，避免解绑后仍留明文
+    try {
+      const os = require('os');
+      const cfgFile = path.join(os.homedir(), '.muse_harness', 'config.json');
+      const cfg = JSON.parse(fs.readFileSync(cfgFile, 'utf8'));
+      if (cfg && typeof cfg === 'object' && cfg.token) {
+        delete cfg.token;
+        fs.writeFileSync(cfgFile, JSON.stringify(cfg, null, 2) + '\n', { mode: 0o600 });
+        try { fs.chmodSync(cfgFile, 0o600); } catch (_) {}
+        emitLog('engine', '已清理引擎配置文件中的旧明文令牌。');
+      }
+    } catch (_) {}
     emitLog('engine', '令牌已解绑。');
     return { ok: true };
   });
@@ -170,7 +182,7 @@ function registerIpc(ctx) {
         PYTHONUTF8: '1',
         PYTHONIOENCODING: 'utf-8',
         MUSE_HARNESS_URL: settings.workbenchUrl,
-        ...(token ? { MUSE_HARNESS_TOKEN: token } : {}),
+        // 自检不需要令牌，不注入
       }),
       onLine: (line) => emitLog('engine', line),
     });
@@ -258,6 +270,7 @@ function registerIpc(ctx) {
     for (const f of files) {
       assertString(f, 'file', { max: 8192 });
       if (!path.isAbsolute(f)) throw new Error(`文件路径必须是绝对路径：${f}`);
+      if (/^\\\\/.test(f)) throw new Error(`不支持网络共享（UNC）路径，请先把文件复制到本机：${f}`);
     }
     if (!Number.isInteger(mode) || mode < 1 || mode > 7) {
       throw new Error('提取模式应为 1–7');
@@ -322,6 +335,11 @@ function registerIpc(ctx) {
 
   handle('openPath', async (target) => {
     const real = assertPathAllowed(target, allowedRoots());
+    // 可执行文件不直接打开执行（成片目录混入 exe/bat 点开即运行），只允许定位
+    const ext = path.extname(real).toLowerCase();
+    if (['.exe', '.bat', '.cmd', '.lnk', '.scr', '.msi', '.ps1', '.sh', '.command', '.app', '.com', '.vbs', '.js', '.jar'].includes(ext)) {
+      throw new Error('出于安全原因，软件内不直接运行可执行文件；请用「定位」在文件夹中确认后再手动打开。');
+    }
     const error = await shell.openPath(real);
     if (error) throw new Error(`打开失败：${error}`);
     return { ok: true };
@@ -339,7 +357,7 @@ function registerIpc(ctx) {
   handle('saveSettings', async (patch) => {
     assertPlainObject(patch, 'settings');
     const allowed = {};
-    for (const key of ['workbenchUrl', 'outputDir', 'updateRepo']) {
+    for (const key of ['workbenchUrl', 'outputDir', 'updateRepo', 'language']) {
       if (patch[key] !== undefined) allowed[key] = patch[key];
     }
     return store.saveSettings(allowed);

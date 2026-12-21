@@ -12,14 +12,28 @@
         "filter": [
           "**/*",
           "!**/__pycache__/**",
-          "!**/*.pyc"
+          "!**/*.pyc",
+          "!**/muse_config.json",
+          "!**/token.bin",
+          "!**/.env",
+          "!**/.env.*",
+          "!**/gemini_api_key*",
+          "!**/*.pem",
+          "!**/*.key"
         ],
         "from": "resources/engine",
         "to": "engine"
       },
       {
         "filter": [
-          "**/*"
+          "**/*",
+          "!**/muse_config.json",
+          "!**/token.bin",
+          "!**/.env",
+          "!**/.env.*",
+          "!**/gemini_api_key*",
+          "!**/*.pem",
+          "!**/*.key"
         ],
         "from": "resources/plugin",
         "to": "plugin"
@@ -87,7 +101,7 @@
   },
   "description": "ReelsStudio 合一桌面客户端：工作台连接、本地提取、剪辑工作流与成片管理合一",
   "devDependencies": {
-    "electron": "^44.12.2",
+    "electron": "44.13.3",
     "electron-builder": "^26.18.0"
   },
   "license": "UNLICENSED",
@@ -103,5 +117,10 @@
     "start": "electron .",
     "test": "node --test \"test/**/*.test.js\""
   },
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "overrides": {
+    "app-builder-lib": {
+      "semver": "^7.8.6"
+    }
+  }
 }

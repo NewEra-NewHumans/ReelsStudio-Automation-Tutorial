@@ -17,6 +17,13 @@ if (!fs.existsSync(path.join(src, 'harness_cli.py'))) {
 
 fs.cpSync(src, dest, {
   recursive: true,
-  filter: (p) => !p.includes('__pycache__') && !p.endsWith('.pyc') && path.basename(p) !== '项目',
+  filter: (p) => {
+    const base = path.basename(p);
+    // 防未来漏密：令牌/密钥文件绝不复制进 resources 打包分发
+    if (['项目', 'muse_config.json', 'token.bin'].includes(base)) return false;
+    if (base.startsWith('.env') || base.startsWith('gemini_api_key')) return false;
+    if (base.endsWith('.pem') || base.endsWith('.key')) return false;
+    return !p.includes('__pycache__') && !p.endsWith('.pyc');
+  },
 });
 console.log(`engine copied: ${src} -> ${dest}`);

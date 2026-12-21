@@ -280,11 +280,20 @@ def utc_now_iso() -> str:
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
+def _is_loopback_host(host: str) -> bool:
+    h = (host or "").lower()
+    return h in ("127.0.0.1", "localhost", "::1") or h.startswith("127.")
+
+
 def normalize_base_url(url: str) -> str:
     """Normalize a Harness base URL by stripping trailing `/` and `/api`."""
     s = (url or "").strip()
     if not s:
         return ""
+    # 令牌只允许经 https 传输（loopback 本地调试除外），防配置被改成 http 明文外送
+    _parsed = urllib.parse.urlparse(s)
+    if _parsed.scheme and _parsed.scheme != "https" and not _is_loopback_host(_parsed.hostname or ""):
+        raise ValueError(f"工作台地址必须是 https（当前: {_parsed.scheme}://{_parsed.hostname or ''}），已拒绝以明文发送令牌")
     s = s.rstrip("/")
     while s.endswith("/api"):
         s = s[:-4].rstrip("/")
@@ -342,7 +351,8 @@ def _force_write_bytes(path: Path, data: bytes) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
         try:
-            os.chmod(path, 0o666)
+            # 只清只读位，绝不放宽到 0o666（同机其他用户可写）
+            os.chmod(path, 0o644)
         except OSError:
             pass
     path.write_bytes(data)
@@ -399,6 +409,11 @@ def safe_load_json_file(path: Path) -> Any:
 
 def write_json_file(path: Path, obj: Any) -> None:
     write_utf8_bytes(path, json.dumps(obj, ensure_ascii=False, indent=2) + "\n")
+    if path.name in ("config.json", "muse_config.json"):
+        try:
+            os.chmod(path, 0o600)
+        except OSError:
+            pass
 
 
 def default_config_path() -> Path:
@@ -705,6 +720,8 @@ def _find_curl_bin() -> str | None:
 
 
 def _escape_curl_cfg_val(val: str) -> str:
+    if "\r" in val or "\n" in val:
+        raise ValueError("请求头含换行，已拒绝（防 curl 配置注入）")
     return val.replace("\\", "\\\\").replace('"', '\\"')
 
 
@@ -803,7 +820,7 @@ def _curl_request_json(
                 cmd.extend(["--data-binary", f"@{body_file}"])
             if _is_loopback_url(url):
                 cmd.extend(["--noproxy", "*"])
-            cmd.append(url)
+            cmd.extend(["--proto", "=https,http" if _is_loopback_url(url) else "=https", "--proto-redir", "=https,http" if _is_loopback_url(url) else "=https", "--", url])
             proc = subprocess.run(cmd, capture_output=True, text=False, timeout=max(15, int(timeout) + 10))
             stdout_txt = proc.stdout.decode("utf-8", errors="replace").strip() if proc.stdout else ""
             stderr_txt = redact_secrets(
@@ -996,7 +1013,7 @@ def _curl_post_json(
         ]
         if _is_loopback_url(url):
             cmd.extend(["--noproxy", "*"])
-        cmd.append(url)
+        cmd.extend(["--proto", "=https,http" if _is_loopback_url(url) else "=https", "--proto-redir", "=https,http" if _is_loopback_url(url) else "=https", "--", url])
 
         proc = subprocess.run(cmd, capture_output=True, text=False, timeout=max(15, int(timeout) + 10))
         stdout_txt = proc.stdout.decode("utf-8", errors="replace").strip() if proc.stdout else ""
@@ -3036,7 +3053,11 @@ def _sync_agent_runtime_keys(
                 cfg.extra_secrets.append(raw_key)
             try:
                 cfg.gemini_key_path.parent.mkdir(parents=True, exist_ok=True)
-                write_utf8_bytes(cfg.gemini_key_path, raw_key + "\n")
+                _fd = os.open(str(cfg.gemini_key_path), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+                try:
+                    os.write(_fd, (raw_key + "\n").encode("utf-8"))
+                finally:
+                    os.close(_fd)
                 write_utf8_bytes(cfg.gemini_key_managed_marker, utc_now_iso() + "\n")
                 try:
                     os.chmod(cfg.gemini_key_path, 0o600)
@@ -4045,7 +4066,7 @@ def _build_doctor_aligner_check(wf_dir: Path | None = None) -> dict[str, Any]:
             f"缺少 Python 声学对齐依赖: {', '.join(deps['missing'])} "
             f"(将无法运行 Silero VAD + MMS-FA 声学强制对齐)"
         )
-        fix_hint = f"执行 pip install {miss_pkgs}"
+        fix_hint = f'执行 pip install {miss_pkgs}（版本下限见 requirements-optional.txt，勿装旧版）'
     elif not models_info["ready"]:
         status = "warn"
         detail = (
@@ -4178,7 +4199,7 @@ def cmd_setup_aligner(args: argparse.Namespace, cfg: RuntimeConfig) -> int:
     if not deps["ok"]:
         miss_str = " ".join(deps["missing"])
         err_msg = f"缺少 Python 声学对齐依赖: {', '.join(deps['missing'])}"
-        fix_hint = f"请先执行: pip install {miss_str}"
+        fix_hint = f'请先执行: pip install {miss_str}（版本下限见 requirements-optional.txt，勿装旧版）'
         if cfg.json_mode:
             print_json({
                 "ok": False,
@@ -4481,12 +4502,22 @@ def _run_doctor_full(args: argparse.Namespace, cfg: RuntimeConfig) -> int:
 
     # 7. Pillow
     pil_ok = importlib.util.find_spec("PIL") is not None
+    pil_ver = ""
+    if pil_ok:
+        try:
+            import PIL as _pil_mod
+            pil_ver = str(getattr(_pil_mod, "__version__", "") or "")
+            _maj = int(pil_ver.split(".")[0]) if pil_ver else 0
+            if _maj and _maj < 13:
+                pil_ok = False  # 旧版 Pillow 已知漏洞，按未就绪提示升级
+        except Exception:
+            pass
     add_check({
         "key": "pillow",
         "title": "Pillow (PIL) 图像处理库",
         "status": "pass" if pil_ok else "warn",
-        "detail": "可用" if pil_ok else "未安装 Pillow（提交图片压缩将退化）",
-        "fix_hint": "" if pil_ok else "执行 pip install Pillow",
+        "detail": (f"可用（{pil_ver}）" if pil_ok else (f"Pillow {pil_ver} 版本过旧（<13 有已知漏洞），请升级" if pil_ver else "未安装 Pillow（提交图片压缩将退化）")),
+        "fix_hint": "" if pil_ok else '执行 pip install "Pillow>=13.0.0,<14"（旧版 Pillow 有已知解码漏洞，勿装旧版）',
         "metrics": {"available": pil_ok},
     })
 
@@ -4923,7 +4954,7 @@ def _download_via_curl(
         ]
         if _is_loopback_url(url):
             cmd.extend(["--noproxy", "*"])
-        cmd.append(url)
+        cmd.extend(["--proto", "=https,http" if _is_loopback_url(url) else "=https", "--proto-redir", "=https,http" if _is_loopback_url(url) else "=https", "--", url])
 
         proc = subprocess.run(cmd, capture_output=True, text=False, timeout=max(20, int(timeout) + 15))
         stdout_txt = proc.stdout.decode("utf-8", errors="replace").strip() if proc.stdout else ""
@@ -5255,6 +5286,15 @@ def _run_sync_workflow(
     changelog = str(meta.get("changelog") or "").strip()
     download_url = str(meta.get("download_url") or "").strip()
     api_download_url = str(meta.get("api_download_url") or "").strip()
+    if not expected_sha:
+        raise RuntimeError("服务端未提供部署包 SHA-256，已拒绝下载执行未经校验的代码包（请联系工作台管理员补齐 sha256）")
+    # 下载地址必须与工作台同源 https，防 meta 注入把下载/令牌指向第三方主机
+    _base_origin = urllib.parse.urlparse(normalize_base_url(cfg.url))
+    for _u in (download_url, api_download_url):
+        if _u:
+            _p = urllib.parse.urlparse(_u)
+            if _p.scheme != "https" or _p.netloc != _base_origin.netloc:
+                raise RuntimeError(f"部署包下载地址与工作台不同源，已拒绝: {_p.scheme}://{_p.netloc}")
     if not download_url:
         download_url = f"{normalize_base_url(cfg.url)}/bundles/workflow-latest.zip"
     if not api_download_url:
@@ -5357,8 +5397,9 @@ def _run_sync_workflow(
     existing_cfg = load_config_file(cfg.config_path)
     if cfg.url and not existing_cfg.get("url"):
         existing_cfg["url"] = cfg.url
-    if cfg.token and not existing_cfg.get("token"):
-        existing_cfg["token"] = cfg.token
+    # 安全修复：同步/更新绝不把 env 令牌明文落盘（桌面端令牌只存 safeStorage；
+    # 独立 CLI 用户需持久化时显式运行 login）。同时清掉旧版已落盘的明文副本。
+    existing_cfg.pop("token", None)
     existing_cfg["workflow_dir"] = str(resolved_dir)
     existing_cfg["bundle_sha256"] = actual_sha.lower()
     existing_cfg["updated_at"] = utc_now_iso()
@@ -7799,6 +7840,7 @@ def cmd_run(args: argparse.Namespace, cfg: RuntimeConfig) -> int:
     final_exit_code = 0
     cmd_records: list[dict[str, Any]] = []
     child_env = dict(os.environ)
+    child_env.pop("MUSE_HARNESS_TOKEN", None)  # 服务端任务命令不需要工作台令牌，不下发
     child_env["PYTHONUTF8"] = "1"
     child_env["PYTHONIOENCODING"] = "utf-8"
     _apply_lang_env_vars(child_env, vars_dict, cache=cache)
@@ -10063,8 +10105,7 @@ def _spawn_watch_background(
         child_cmd.extend(["--config", str(cfg.config_path)])
     if (args is not None and getattr(args, "url", None)) or cfg.url:
         child_cmd.extend(["--url", cfg.url])
-    if (args is not None and getattr(args, "token", None)) or cfg.token:
-        child_cmd.extend(["--token", cfg.token])
+    # 令牌走环境变量，不进命令行（ps/任务管理器可见）
     if (args is not None and getattr(args, "state_dir", None)) or cfg.state_dir:
         child_cmd.extend(["--state-dir", str(cfg.state_dir)])
     child_cmd.extend(["watch", "--interval", str(max(15, int(interval or 300)))])
@@ -10086,7 +10127,12 @@ def _spawn_watch_background(
             )
         else:
             popen_kwargs["start_new_session"] = True
-        proc = subprocess.Popen(child_cmd, **popen_kwargs)
+        _watch_env = dict(os.environ)
+        if cfg.token:
+            _watch_env["MUSE_HARNESS_TOKEN"] = cfg.token
+        if cfg.url:
+            _watch_env["MUSE_HARNESS_URL"] = cfg.url
+        proc = subprocess.Popen(child_cmd, env=_watch_env, **popen_kwargs)
     finally:
         log_fh.close()
     cfg.watch_pid_path.write_text(str(proc.pid), encoding="utf-8")

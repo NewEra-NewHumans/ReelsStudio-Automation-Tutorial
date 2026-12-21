@@ -36,7 +36,7 @@ function exeName(name) {
 async function resolveOnPath(name) {
   try {
     const finder = process.platform === 'win32' ? 'where' : 'which';
-    const r = await runCommand({ cmd: finder, args: [name], timeoutMs: 5000 });
+    const r = await runCommand({ cmd: finder, args: [name], timeoutMs: 2000 });
     if (r.exitCode === 0) {
       const first = String(r.stdout).split(/\r?\n/).map((s) => s.trim()).filter(Boolean)[0];
       if (first) return first;
@@ -47,7 +47,7 @@ async function resolveOnPath(name) {
 
 async function probeCandidate(cmd, prefixArgs, versionArgs) {
   try {
-    const r = await runCommand({ cmd, args: prefixArgs.concat(versionArgs), timeoutMs: 8000 });
+    const r = await runCommand({ cmd, args: prefixArgs.concat(versionArgs), timeoutMs: 2500 });
     if (r.exitCode !== 0) return null;
     const text = `${r.stdout || ''}\n${r.stderr || ''}`.trim();
     const firstLine = text.split(/\r?\n/).map((s) => s.trim()).filter(Boolean)[0] || '';

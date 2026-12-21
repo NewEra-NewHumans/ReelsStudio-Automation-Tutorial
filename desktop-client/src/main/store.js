@@ -23,6 +23,7 @@ function createStore(ctx) {
     outputDir: path.join(ctx.documentsDir || ctx.userDataDir, 'ReelsStudio成片'),
     updateRepo: DEFAULT_UPDATE_REPO,
     wizardDone: false,
+    language: 'zh',
   };
 
   let settingsCache = null;
@@ -42,11 +43,20 @@ function createStore(ctx) {
   function getSettings() {
     if (!settingsCache) {
       const saved = readJson(settingsFile, {});
+      // 加载时复验工作台网址：settings.json 被改成 http/带账号密码时回退默认，防令牌明文/外送
+      let savedUrl = defaults.workbenchUrl;
+      if (typeof saved.workbenchUrl === 'string' && saved.workbenchUrl) {
+        try {
+          const u = new URL(saved.workbenchUrl);
+          if (u.protocol === 'https:' && !u.username && !u.password) savedUrl = saved.workbenchUrl.replace(/\/+$/, '');
+        } catch (_) {}
+      }
       settingsCache = {
-        workbenchUrl: typeof saved.workbenchUrl === 'string' && saved.workbenchUrl ? saved.workbenchUrl : defaults.workbenchUrl,
+        workbenchUrl: savedUrl,
         outputDir: typeof saved.outputDir === 'string' && saved.outputDir ? saved.outputDir : defaults.outputDir,
         updateRepo: typeof saved.updateRepo === 'string' && saved.updateRepo.trim() ? saved.updateRepo.trim() : defaults.updateRepo,
         wizardDone: saved.wizardDone === true,
+        language: ['zh', 'en', 'fil'].includes(saved.language) ? saved.language : 'zh',
       };
     }
     return Object.assign({}, settingsCache);
@@ -94,6 +104,10 @@ function createStore(ctx) {
         if (!ok) throw new Error('更新仓库格式应为 owner/repo，或留空');
       }
       next.updateRepo = normalized || defaults.updateRepo;
+    }
+    if (patch.language !== undefined) {
+      if (!['zh', 'en', 'fil'].includes(patch.language)) throw new Error('界面语言只支持 zh / en / fil');
+      next.language = patch.language;
     }
     settingsCache = next;
     persistSettings();
@@ -155,6 +169,7 @@ function createStore(ctx) {
           const buf = Buffer.isBuffer(data) ? data : Buffer.from(String(data), 'base64');
           fs.mkdirSync(path.dirname(tokenFile), { recursive: true });
           fs.writeFileSync(tokenFile, buf, { mode: 0o600 });
+          try { fs.chmodSync(tokenFile, 0o600); } catch (_) {}
         },
         removeFile: () => {
           try { fs.unlinkSync(tokenFile); } catch (_) {}
@@ -189,6 +204,7 @@ function createStore(ctx) {
       const encrypted = ctx.safeStorage.encryptString(token);
       fs.mkdirSync(path.dirname(tokenFile), { recursive: true });
       fs.writeFileSync(tokenFile, encrypted, { mode: 0o600 });
+      try { fs.chmodSync(tokenFile, 0o600); } catch (_) {}
     }
     cachedToken = token;
     tokenLoaded = true;

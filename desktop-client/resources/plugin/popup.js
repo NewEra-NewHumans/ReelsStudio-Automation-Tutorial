@@ -89,6 +89,15 @@ function renderGlobalStatus() {
   }
 }
 
+
+function validHttpsUrl(raw) {
+  try {
+    const u = new URL(String(raw || '').trim());
+    return u.protocol === 'https:' && !!u.hostname && !u.username && !u.password;
+  } catch { return false; }
+}
+function showErr(msg) { globalMsgEl.style.color = '#9F1239'; globalMsgEl.textContent = msg; }
+
 async function loadState() {
   const res = await chrome.storage.local.get(['workspaceUrl', 'agentTabs', 'lastStatus']);
   state.workspaceUrl = res.workspaceUrl || '';
@@ -100,6 +109,7 @@ async function loadState() {
 }
 
 document.getElementById('save-cfg-btn').addEventListener('click', async () => {
+  if (!validHttpsUrl(workspaceInput.value)) { showErr('工作台地址必须是完整 https 网址（带域名、无账号密码）'); return; }
   state.workspaceUrl = workspaceInput.value.trim().replace(/\/+$/, '');
   await chrome.storage.local.set({ workspaceUrl: state.workspaceUrl, agentTabs: state.agentTabs });
   globalMsgEl.style.color = '#166534';
@@ -123,10 +133,11 @@ document.getElementById('add-binding-btn').addEventListener('click', async () =>
   const name = newAgentInput.value.trim();
   const prefix = newUrlInput.value.trim();
   if (!name || !prefix) {
-    globalMsgEl.style.color = '#9F1239';
-    globalMsgEl.textContent = '请填写 Muse 名称与网页 URL 前缀';
+    showErr('请填写 Muse 名称与网页 URL 前缀');
     return;
   }
+  if (!validHttpsUrl(prefix)) { showErr('Muse 网页地址必须是完整 https 网址（带域名），不能只填 https:// 这类前缀'); return; }
+  if (workspaceInput.value.trim() && !validHttpsUrl(workspaceInput.value)) { showErr('工作台地址必须是完整 https 网址'); return; }
   state.agentTabs[name] = prefix;
   await chrome.storage.local.set({ workspaceUrl: workspaceInput.value.trim().replace(/\/+$/, ''), agentTabs: state.agentTabs });
   newAgentInput.value = '';

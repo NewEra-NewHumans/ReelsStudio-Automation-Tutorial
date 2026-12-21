@@ -37,7 +37,8 @@ chrome.alarms.onAlarm.addListener((alarm) => {
   }
 });
 
-chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (sender.id !== chrome.runtime.id) return false; // 只接受本扩展页面消息
   if (msg?.type === 'POLL_NOW') {
     ensureAlarm();
     triggerPoll('manual')
@@ -214,6 +215,11 @@ async function injectedPageDriver(commandText) {
     };
   }
 
+  if (commandText && getComposerValue(initialComposer)) {
+    // 输入框有用户未发送草稿时绝不覆盖，排队等清空
+    return { logged_in: true, input_ready: true, busy: true, injected: false, reason: 'composer_not_empty' };
+  }
+
   if (busyNow) {
     // Muse 正在回复时绝不打断，也不消耗 inject_count；下一轮 15s 自动续发
     return {
@@ -333,7 +339,16 @@ async function pollAndInjectWakes(triggerSource = 'alarm') {
 
   for (const [agentName, urlPrefix] of agentEntries) {
     const cleanPrefix = String(urlPrefix || '').trim();
-    const matchedTabs = allTabs.filter((t) => String(t.url || '').startsWith(cleanPrefix));
+    // 按 origin+路径段边界匹配，防 claude.ai.evil.com / claude.ai@evil.com 前缀仿冒
+    const matchedTabs = allTabs.filter((t) => {
+      try {
+        const want = new URL(cleanPrefix);
+        const got = new URL(String(t.url || ''));
+        if (want.protocol !== 'https:' || got.origin !== want.origin) return false;
+        const wp = want.pathname.replace(/\/+$/, '');
+        return !wp || got.pathname === wp || got.pathname.startsWith(wp + '/');
+      } catch { return false; }
+    });
     const tab = matchedTabs.find((t) => t.active) || matchedTabs[0] || null;
     if (!tab?.id) {
       agentStates[agentName] = {
@@ -376,6 +391,7 @@ async function pollAndInjectWakes(triggerSource = 'alarm') {
     let alertReason = '';
     if (!loggedIn) alertReason = 'Muse 登录已过期';
     else if (!inputReady) alertReason = '未找到 Muse 对话输入框';
+    else if (probeRes?.reason === 'composer_not_empty' && cleanIds.length > 0) alertReason = 'Muse 输入框有未发送草稿，唤醒排队等待（不覆盖草稿）';
     else if (busy && cleanIds.length > 0) alertReason = `Muse 正在生成中，#${cleanIds.join('/#')} 排队等空闲自动发送`;
     else if (cleanIds.length > 0 && !injected && probeRes?.reason === 'not_cleared') alertReason = '发送唤醒句后输入框未清空，下轮重试';
 

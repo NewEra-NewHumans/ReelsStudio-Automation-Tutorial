@@ -4,6 +4,7 @@
 from __future__ import annotations
 import argparse
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -12,8 +13,8 @@ ROOT = Path(__file__).resolve().parent
 DEFAULT_ORIGIN = "https://reelsstudio-muse-harness.mmreels-studio.workers.dev"
 
 
-def _run(cmd: list[str], *, check: bool = True) -> int:
-    proc = subprocess.run(cmd, cwd=str(ROOT))
+def _run(cmd: list[str], *, check: bool = True, env: dict | None = None) -> int:
+    proc = subprocess.run(cmd, cwd=str(ROOT), env=env)
     if check and proc.returncode != 0:
         raise SystemExit(proc.returncode)
     return proc.returncode
@@ -78,34 +79,35 @@ def main() -> int:
     raw_url = (args.url or cfg.get("api_base") or cfg.get("url") or DEFAULT_ORIGIN).strip().rstrip("/")
     base_origin = raw_url[:-4] if raw_url.endswith("/api") else raw_url
     api_url = f"{base_origin}/api"
-    tok = (args.token or str(cfg.get("token") or "")).strip()
+    tok = (args.token or os.environ.get("MUSE_HARNESS_TOKEN", "") or str(cfg.get("token") or "")).strip()
     if tok.startswith("<"):
         tok = ""
 
     if tok:
         print("2/3 保存配置并绑定 Muse 身份...")
+        # 令牌走环境变量，不进命令行；login 落盘到 ~/.muse_harness/config.json（0600）
+        _env = dict(os.environ, MUSE_HARNESS_TOKEN=tok, MUSE_HARNESS_URL=base_origin)
         _run([
             sys.executable, "-X", "utf8", str(cli),
-            "login", "--url", api_url, "--token", tok, "--workflow-dir", str(ROOT),
-        ])
+            "login", "--url", api_url, "--workflow-dir", str(ROOT),
+        ], env=_env)
         (ROOT / "muse_config.json").write_text(
             json.dumps({
                 "url": base_origin,
                 "api_base": api_url,
                 "workflow_dir": str(ROOT),
-                "token": tok,
                 "zero_daemon": True,
             }, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
         print("3/3 验证身份与上传深度体检...")
-        _run([sys.executable, "-X", "utf8", str(cli), "whoami"])
+        _run([sys.executable, "-X", "utf8", str(cli), "whoami"], env=_env)
         if not args.skip_doctor:
-            _run([sys.executable, "-X", "utf8", str(cli), "doctor", "--full"], check=False)
+            _run([sys.executable, "-X", "utf8", str(cli), "doctor", "--full"], check=False, env=_env)
         print("\nMUSE_INSTALL_PASS: 接入与自检全部完成！后续更新只需运行: python3 harness_cli.py update")
     else:
         print("\nSELFTEST_OK: 离线包完好。请再运行下面 1 条命令完成 Token 绑定：")
-        print('   python3 install.py --token "<在网页 #/muse/manage 生成的 mh_agent_...>"')
+        print('   MUSE_HARNESS_TOKEN="<在网页 #/muse/manage 生成的 mh_agent_...>" python3 install.py')
     return 0
 
 

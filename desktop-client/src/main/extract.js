@@ -81,7 +81,7 @@ function ffmpegTail(result) {
 async function probeFile(ffprobe, file) {
   const result = await runCommand({
     cmd: ffprobe.cmd,
-    args: ['-v', 'error', '-show_format', '-show_streams', '-of', 'json', file],
+    args: ['-v', 'error', '-protocol_whitelist', 'file,pipe', '-show_format', '-show_streams', '-of', 'json', file],
     timeoutMs: 60000,
   });
   if (result.exitCode !== 0) {
@@ -105,7 +105,7 @@ function videoStream(probe) {
 
 async function decodePcm16k(ffmpeg, file) {
   const result = await runFfmpeg(ffmpeg, [
-    '-v', 'error', '-i', file, '-vn', '-ac', '1', '-ar', '16000', '-f', 's16le', '-',
+    '-v', 'error', '-protocol_whitelist', 'file,pipe', '-i', file, '-vn', '-ac', '1', '-ar', '16000', '-f', 's16le', '-',
   ], null, { binaryStdout: true });
   if (result.exitCode !== 0) {
     throw new Error(`音频解码失败（退出码 ${result.exitCode}）${ffmpegTail(result)}`);
@@ -219,7 +219,7 @@ async function extractFiles({ files, mode, semitones }, emitLog) {
 
       if (planned.originalMp3) {
         const r = await runFfmpeg(ffmpeg, [
-          '-y', '-v', 'error', '-i', file, '-vn', '-codec:a', 'libmp3lame', '-b:a', '192k', planned.originalMp3,
+          '-y', '-v', 'error', '-protocol_whitelist', 'file,pipe', '-i', file, '-vn', '-codec:a', 'libmp3lame', '-b:a', '192k', planned.originalMp3,
         ], emitLog);
         if (r.exitCode !== 0) throw new Error(`原声 MP3 提取失败（退出码 ${r.exitCode}）${ffmpegTail(r)}`);
         outputs.push(planned.originalMp3);
@@ -230,7 +230,7 @@ async function extractFiles({ files, mode, semitones }, emitLog) {
         const sampleRate = audio && audio.sample_rate ? Number(audio.sample_rate) : 44100;
         const filter = pitchFilter(semitones, sampleRate);
         const r = await runFfmpeg(ffmpeg, [
-          '-y', '-v', 'error', '-i', file, '-vn', '-af', filter,
+          '-y', '-v', 'error', '-protocol_whitelist', 'file,pipe', '-i', file, '-vn', '-af', filter,
           '-codec:a', 'libmp3lame', '-b:a', '192k', planned.shiftedMp3,
         ], emitLog);
         if (r.exitCode !== 0) throw new Error(`变音 MP3 生成失败（退出码 ${r.exitCode}）${ffmpegTail(r)}`);

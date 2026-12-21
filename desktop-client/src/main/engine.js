@@ -105,12 +105,19 @@ function engineInfo(engineDir) {
   };
 }
 
-function buildHarnessEnv(settings, token) {
+function buildHarnessEnv(settings, token, opts = {}) {
   const env = Object.assign({}, process.env, {
     PYTHONUTF8: '1',
     PYTHONIOENCODING: 'utf-8',
     NO_COLOR: '1',
+    // 桌面端不让引擎静默拉起常驻 watch（令牌进命令行+关软件仍常驻）
+    MUSE_NO_AUTO_WATCH: '1',
   });
+  // 剔除可劫持 Python 模块加载的变量
+  for (const k of ['PYTHONPATH', 'PYTHONSTARTUP', 'PYTHONHOME', 'PYTHONEXECUTABLE']) delete env[k];
+  // 除显式 update 外，禁止引擎自更新静默下载执行新代码（doctor/status 等只读命令不该换代码）
+  if (opts.allowSelfUpdate) delete env.HARNESS_NO_SELF_UPDATE;
+  else env.HARNESS_NO_SELF_UPDATE = '1';
   if (settings && settings.workbenchUrl) env.MUSE_HARNESS_URL = settings.workbenchUrl;
   if (token) env.MUSE_HARNESS_TOKEN = token;
   else delete env.MUSE_HARNESS_TOKEN;
@@ -137,7 +144,7 @@ async function runHarness({ engineDir, settings, token, args, emitLog, source = 
       cmd: python.cmd,
       args: fullArgs,
       cwd: path.dirname(harnessPath),
-      env: buildHarnessEnv(settings, token),
+      env: buildHarnessEnv(settings, token, { allowSelfUpdate: args[0] === 'update' }),
       timeoutMs,
       onLine: (line) => { if (emitLog) emitLog(source, redact(line, token)); },
     });

@@ -14,20 +14,20 @@
       <div class="brand-mark" aria-hidden="true">R</div>
       <div class="brand-text">
         <div class="brand-name">ReelsStudio</div>
-        <div class="brand-sub">桌面客户端 <span id="brandVersion"></span></div>
+        <div class="brand-sub"><span data-i18n="brand.sub">桌面客户端</span> <span id="brandVersion"></span></div>
       </div>
     </div>
-    <nav class="nav" aria-label="主导航">
-      <button class="nav-item active" data-page="home" type="button"><span class="nav-icon" aria-hidden="true">◉</span>首页</button>
-      <button class="nav-item" data-page="wizard" type="button"><span class="nav-icon" aria-hidden="true">➊</span>首次向导<span class="nav-badge" id="wizardBadge" hidden>待完成</span></button>
-      <button class="nav-item" data-page="extract" type="button"><span class="nav-icon" aria-hidden="true">⇩</span>本地提取</button>
-      <button class="nav-item" data-page="tasks" type="button"><span class="nav-icon" aria-hidden="true">▶</span>剪辑任务</button>
-      <button class="nav-item" data-page="outputs" type="button"><span class="nav-icon" aria-hidden="true">▦</span>成片管理</button>
-      <button class="nav-item" data-page="settings" type="button"><span class="nav-icon" aria-hidden="true">⚙</span>设置</button>
+    <nav class="nav" aria-label="主导航" data-i18n-aria="nav.aria">
+      <button class="nav-item active" data-page="home" type="button"><span class="nav-icon" aria-hidden="true">◉</span><span data-i18n="nav.home">首页</span></button>
+      <button class="nav-item" data-page="wizard" type="button"><span class="nav-icon" aria-hidden="true">➊</span><span data-i18n="nav.wizard">首次向导</span><span class="nav-badge" id="wizardBadge" data-i18n="nav.wizardBadge" hidden>待完成</span></button>
+      <button class="nav-item" data-page="extract" type="button"><span class="nav-icon" aria-hidden="true">⇩</span><span data-i18n="nav.extract">本地提取</span></button>
+      <button class="nav-item" data-page="tasks" type="button"><span class="nav-icon" aria-hidden="true">▶</span><span data-i18n="nav.tasks">剪辑任务</span></button>
+      <button class="nav-item" data-page="outputs" type="button"><span class="nav-icon" aria-hidden="true">▦</span><span data-i18n="nav.outputs">成片管理</span></button>
+      <button class="nav-item" data-page="settings" type="button"><span class="nav-icon" aria-hidden="true">⚙</span><span data-i18n="nav.settings">设置</span></button>
     </nav>
     <div class="sidebar-foot">
-      <div class="side-status" id="sideStatus">状态加载中…</div>
-      <p class="side-note">原片只在本机处理，不上传。</p>
+      <div class="side-status" id="sideStatus" data-i18n="side.loading">状态加载中…</div>
+      <p class="side-note" data-i18n="side.note">原片只在本机处理，不上传。</p>
     </div>
   </aside>
 
@@ -35,365 +35,374 @@
     <main class="main" id="mainScroll">
 
       <!-- ============ 首页 ============ -->
-      <section class="page active" id="page-home" aria-label="首页">
+      <section class="page active" id="page-home" aria-label="首页" data-i18n-aria="nav.home">
         <header class="page-head">
           <div>
-            <h1>首页</h1>
-            <p class="page-desc">连接、环境与引擎状态一览。黄色为待处理，灰色为待接入，红色为出错。</p>
+            <h1 data-i18n="home.title">首页</h1>
+            <p class="page-desc" data-i18n="home.desc">连接、环境与引擎状态一览。黄色为待处理，灰色为待接入，红色为出错。</p>
           </div>
-          <button class="btn btn-primary" id="btnRefreshStatus" type="button">刷新状态</button>
+          <button class="btn btn-primary" id="btnRefreshStatus" type="button" data-i18n="home.refresh">刷新状态</button>
         </header>
         <div id="homeError" class="alert alert-error" hidden></div>
         <div class="grid grid-2">
           <div class="card">
-            <h2>工作台连接</h2>
-            <div id="homeWorkbench" class="kv-list"><p class="muted">加载中…</p></div>
+            <h2 data-i18n="home.cardWorkbench">工作台连接</h2>
+            <div id="homeWorkbench" class="kv-list"><p class="muted" data-i18n="common.loading">加载中…</p></div>
             <div class="btn-row">
-              <button class="btn" id="btnOpenWorkbench" type="button">打开工作台</button>
-              <button class="btn btn-ghost" data-goto="wizard" type="button">去首次向导</button>
+              <button class="btn" id="btnOpenWorkbench" type="button" data-i18n="home.openWorkbench">打开工作台</button>
+              <button class="btn btn-ghost" data-goto="wizard" type="button" data-i18n="home.goWizard">去首次向导</button>
             </div>
           </div>
           <div class="card">
-            <h2>令牌与插件</h2>
-            <div id="homeTokenPlugin" class="kv-list"><p class="muted">加载中…</p></div>
+            <h2 data-i18n="home.cardTokenPlugin">令牌与插件</h2>
+            <div id="homeTokenPlugin" class="kv-list"><p class="muted" data-i18n="common.loading">加载中…</p></div>
           </div>
           <div class="card">
-            <h2>环境体检</h2>
-            <div id="homeEnv" class="kv-list"><p class="muted">加载中…</p></div>
+            <h2 data-i18n="home.cardEnv">环境体检</h2>
+            <div id="homeEnv" class="kv-list"><p class="muted" data-i18n="common.loading">加载中…</p></div>
             <div class="btn-row">
-              <button class="btn" id="btnCheckEnv" type="button">重新检测环境</button>
+              <button class="btn" id="btnCheckEnv" type="button" data-i18n="home.checkEnv">重新检测环境</button>
             </div>
           </div>
           <div class="card">
-            <h2>剪辑引擎与更新</h2>
-            <div id="homeEngine" class="kv-list"><p class="muted">加载中…</p></div>
+            <h2 data-i18n="home.cardEngine">剪辑引擎与更新</h2>
+            <div id="homeEngine" class="kv-list"><p class="muted" data-i18n="common.loading">加载中…</p></div>
             <div class="btn-row">
-              <button class="btn" id="btnOpenEngineDir" type="button">打开引擎目录</button>
-              <button class="btn btn-ghost" data-goto="settings" type="button">更新设置</button>
+              <button class="btn" id="btnOpenEngineDir" type="button" data-i18n="home.openEngineDir">打开引擎目录</button>
+              <button class="btn btn-ghost" data-goto="settings" type="button" data-i18n="home.updateSettings">更新设置</button>
             </div>
           </div>
         </div>
         <div class="card">
           <div class="card-head">
-            <h2>最近任务</h2>
+            <h2 data-i18n="home.cardRecent">最近任务</h2>
             <div class="btn-row">
-              <button class="btn" data-goto="tasks" type="button">去剪辑任务</button>
-              <button class="btn btn-primary" data-goto="outputs" type="button">查看成片</button>
+              <button class="btn" data-goto="tasks" type="button" data-i18n="home.goTasks">去剪辑任务</button>
+              <button class="btn btn-primary" data-goto="outputs" type="button" data-i18n="home.viewOutputs">查看成片</button>
             </div>
           </div>
-          <div id="homeRecentTasks"><p class="muted">加载中…</p></div>
+          <div id="homeRecentTasks"><p class="muted" data-i18n="common.loading">加载中…</p></div>
         </div>
       </section>
 
       <!-- ============ 首次向导 ============ -->
-      <section class="page" id="page-wizard" aria-label="首次向导">
+      <section class="page" id="page-wizard" aria-label="首次向导" data-i18n-aria="nav.wizard">
         <header class="page-head">
           <div>
-            <h1>首次向导</h1>
-            <p class="page-desc">五步完成环境检测、登录、令牌绑定与插件安装引导。</p>
+            <h1 data-i18n="wizard.title">首次向导</h1>
+            <p class="page-desc" data-i18n="wizard.desc">五步完成环境检测、登录、令牌绑定与插件安装引导。</p>
           </div>
         </header>
         <div id="wizardDoneBanner" class="alert alert-ok" hidden>
-          <span>向导已完成，日常使用可直接去「剪辑任务」或「本地提取」。</span>
-          <button class="btn btn-small" id="btnRerunWizard" type="button">重新跑一遍向导</button>
+          <span data-i18n="wizard.doneBanner">向导已完成，日常使用可直接去「剪辑任务」或「本地提取」。</span>
+          <button class="btn btn-small" id="btnRerunWizard" type="button" data-i18n="wizard.rerun">重新跑一遍向导</button>
         </div>
         <ol class="steps" id="wizardSteps">
-          <li data-step="1"><span class="step-dot">1</span><span>环境检测</span></li>
-          <li data-step="2"><span class="step-dot">2</span><span>打开工作台登录</span></li>
-          <li data-step="3"><span class="step-dot">3</span><span>粘贴令牌绑定</span></li>
-          <li data-step="4"><span class="step-dot">4</span><span>插件安装引导</span></li>
-          <li data-step="5"><span class="step-dot">5</span><span>体检完成</span></li>
+          <li data-step="1"><span class="step-dot">1</span><span data-i18n="wizard.step1">环境检测</span></li>
+          <li data-step="2"><span class="step-dot">2</span><span data-i18n="wizard.step2">打开工作台登录</span></li>
+          <li data-step="3"><span class="step-dot">3</span><span data-i18n="wizard.step3">粘贴令牌绑定</span></li>
+          <li data-step="4"><span class="step-dot">4</span><span data-i18n="wizard.step4">插件安装引导</span></li>
+          <li data-step="5"><span class="step-dot">5</span><span data-i18n="wizard.step5">体检完成</span></li>
         </ol>
 
         <div class="card wizard-panel" data-panel="1">
-          <h2>第 1 步 · 环境检测</h2>
-          <p>检测本机 Python、FFmpeg 与 Node。缺失的项需要先自行安装，装好后点「重新检测」。</p>
-          <div id="wizardEnv" class="kv-list"><p class="muted">尚未检测。</p></div>
+          <h2 data-i18n="wizard.s1Title">第 1 步 · 环境检测</h2>
+          <p data-i18n="wizard.s1Desc">检测本机 Python、FFmpeg 与 Node。缺失的项需要先自行安装，装好后点「重新检测」。</p>
+          <div id="wizardEnv" class="kv-list"><p class="muted" data-i18n="wizard.notCheckedYet">尚未检测。</p></div>
           <div class="btn-row">
-            <button class="btn" id="btnWizardCheckEnv" type="button">检测环境</button>
-            <button class="btn btn-primary" data-wizard-next="2" type="button">下一步</button>
+            <button class="btn" id="btnWizardCheckEnv" type="button" data-i18n="wizard.checkEnv">检测环境</button>
+            <button class="btn btn-primary" data-wizard-next="2" type="button" data-i18n="common.next">下一步</button>
           </div>
         </div>
 
         <div class="card wizard-panel" data-panel="2" hidden>
-          <h2>第 2 步 · 打开工作台登录</h2>
-          <p>在浏览器打开工作台并登录你的账号，登录后停留在令牌管理页，下一步要用到。</p>
-          <p class="path-line">将打开：<code id="wizardWorkbenchUrl">—</code></p>
+          <h2 data-i18n="wizard.s2Title">第 2 步 · 打开工作台登录</h2>
+          <p data-i18n="wizard.s2Desc">在浏览器打开工作台并登录你的账号，登录后停留在令牌管理页，下一步要用到。</p>
+          <p class="path-line"><span data-i18n="wizard.willOpen">将打开：</span><code id="wizardWorkbenchUrl">—</code></p>
           <div class="btn-row">
-            <button class="btn btn-primary" id="btnWizardOpenWorkbench" type="button">打开工作台登录</button>
-            <button class="btn btn-ghost" data-wizard-next="1" type="button">上一步</button>
-            <button class="btn" data-wizard-next="3" type="button">已登录，下一步</button>
+            <button class="btn btn-primary" id="btnWizardOpenWorkbench" type="button" data-i18n="wizard.openLogin">打开工作台登录</button>
+            <button class="btn btn-ghost" data-wizard-next="1" type="button" data-i18n="common.prev">上一步</button>
+            <button class="btn" data-wizard-next="3" type="button" data-i18n="wizard.loggedNext">已登录，下一步</button>
           </div>
         </div>
 
         <div class="card wizard-panel" data-panel="3" hidden>
-          <h2>第 3 步 · 粘贴令牌绑定</h2>
-          <p>在工作台令牌管理页生成一个以 <code>mh_agent_</code> 开头的令牌，粘贴到下面绑定。令牌只加密保存在本机，不会明文落盘，也不会回传显示。</p>
+          <h2 data-i18n="wizard.s3Title">第 3 步 · 粘贴令牌绑定</h2>
+          <p data-i18n-html="wizard.s3Desc">在工作台令牌管理页生成一个以 <code>mh_agent_</code> 开头的令牌，粘贴到下面绑定。令牌只加密保存在本机，不会明文落盘，也不会回传显示。</p>
           <div id="wizardTokenState" class="kv-list"></div>
           <label class="field">
-            <span>令牌</span>
+            <span data-i18n="wizard.tokenLabel">令牌</span>
             <input type="password" id="wizardTokenInput" placeholder="mh_agent_…" autocomplete="off" spellcheck="false">
           </label>
           <div id="wizardBindError" class="alert alert-error" hidden></div>
           <div id="wizardBindOk" class="alert alert-ok" hidden></div>
           <div class="btn-row">
-            <button class="btn btn-primary" id="btnBindToken" type="button">绑定令牌</button>
-            <button class="btn btn-ghost" data-wizard-next="2" type="button">上一步</button>
-            <button class="btn" data-wizard-next="4" type="button">下一步</button>
+            <button class="btn btn-primary" id="btnBindToken" type="button" data-i18n="wizard.bind">绑定令牌</button>
+            <button class="btn btn-ghost" data-wizard-next="2" type="button" data-i18n="common.prev">上一步</button>
+            <button class="btn" data-wizard-next="4" type="button" data-i18n="common.next">下一步</button>
           </div>
         </div>
 
         <div class="card wizard-panel" data-panel="4" hidden>
-          <h2>第 4 步 · 插件安装引导</h2>
-          <p>浏览器插件需要手动加载一次（软件暂不能代装）：</p>
+          <h2 data-i18n="wizard.s4Title">第 4 步 · 插件安装引导</h2>
+          <p data-i18n="wizard.s4Desc">浏览器插件需要手动加载一次（软件暂不能代装）：</p>
           <ol class="guide-list">
-            <li>打开 Chrome，在地址栏输入 <code>chrome://extensions</code> 进入扩展页。</li>
-            <li>在扩展页开启「开发者模式」。</li>
-            <li>点「加载已解压的扩展程序」，<strong>必须选下面这个文件夹本身</strong>，不要选它的上级目录，也不要选里面的单个文件。</li>
+            <li data-i18n-html="wizard.guide1">打开 Chrome，在地址栏输入 <code>chrome://extensions</code> 进入扩展页。</li>
+            <li data-i18n="wizard.guide2">在扩展页开启「开发者模式」。</li>
+            <li data-i18n-html="wizard.guide3">点「加载已解压的扩展程序」，<strong>必须选下面这个文件夹本身</strong>，不要选它的上级目录，也不要选里面的单个文件。</li>
           </ol>
-          <p class="path-line">插件文件夹：<code id="wizardPluginFolder">—</code></p>
-          <p class="muted">注意：插件在线状态暂时检测不到（待接入），装好后请在浏览器里确认插件图标出现。</p>
+          <p class="path-line"><span data-i18n="wizard.pluginFolder">插件文件夹：</span><code id="wizardPluginFolder">—</code></p>
+          <p class="muted" data-i18n="wizard.pluginNote">注意：插件在线状态暂时检测不到（待接入），装好后请在浏览器里确认插件图标出现。</p>
           <div class="btn-row">
-            <button class="btn" id="btnOpenPluginFolder" type="button">打开插件文件夹</button>
-            <button class="btn btn-ghost" data-wizard-next="3" type="button">上一步</button>
-            <button class="btn btn-primary" data-wizard-next="5" type="button">已加载，下一步</button>
+            <button class="btn" id="btnOpenPluginFolder" type="button" data-i18n="wizard.openPluginFolder">打开插件文件夹</button>
+            <button class="btn btn-ghost" data-wizard-next="3" type="button" data-i18n="common.prev">上一步</button>
+            <button class="btn btn-primary" data-wizard-next="5" type="button" data-i18n="wizard.loadedNext">已加载，下一步</button>
           </div>
         </div>
 
         <div class="card wizard-panel" data-panel="5" hidden>
-          <h2>第 5 步 · 体检完成</h2>
-          <p>最后跑一次引擎体检（doctor），过程日志在底部日志面板实时显示。体检通过后标记向导完成。</p>
+          <h2 data-i18n="wizard.s5Title">第 5 步 · 体检完成</h2>
+          <p data-i18n="wizard.s5Desc">最后跑一次引擎体检（doctor），过程日志在底部日志面板实时显示。体检通过后标记向导完成。</p>
           <div id="wizardDoctorResult"></div>
           <div class="btn-row">
-            <button class="btn btn-primary" id="btnWizardDoctor" type="button">运行体检并完成向导</button>
-            <button class="btn" id="btnWizardCompleteAnyway" type="button" hidden>体检未通过，仍完成向导</button>
-            <button class="btn btn-ghost" data-wizard-next="4" type="button">上一步</button>
+            <button class="btn btn-primary" id="btnWizardDoctor" type="button" data-i18n="wizard.runDoctor">运行体检并完成向导</button>
+            <button class="btn" id="btnWizardCompleteAnyway" type="button" data-i18n="wizard.completeAnyway" hidden>体检未通过，仍完成向导</button>
+            <button class="btn btn-ghost" data-wizard-next="4" type="button" data-i18n="common.prev">上一步</button>
           </div>
         </div>
       </section>
 
       <!-- ============ 本地提取 ============ -->
-      <section class="page" id="page-extract" aria-label="本地提取">
+      <section class="page" id="page-extract" aria-label="本地提取" data-i18n-aria="nav.extract">
         <header class="page-head">
           <div>
-            <h1>本地提取</h1>
-            <p class="page-desc">从本地视频/音频提取入库信息、原声与变音。原片只在本机读取，<strong>不上传</strong>，产物写到源文件同目录的「气口波谷提取结果」文件夹。</p>
+            <h1 data-i18n="extract.title">本地提取</h1>
+            <p class="page-desc" data-i18n-html="extract.desc">从本地视频/音频提取入库信息、原声与变音。原片只在本机读取，<strong>不上传</strong>，产物写到源文件同目录的「气口波谷提取结果」文件夹。</p>
           </div>
         </header>
         <div class="card">
-          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="拖拽文件到这里，或点击选择文件">
-            <div class="dropzone-title">把视频 / 音频文件拖到这里</div>
-            <div class="muted">或点击下方按钮选择文件，可多选</div>
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="拖拽文件到这里，或点击选择文件" data-i18n-aria="extract.dropAria">
+            <div class="dropzone-title" data-i18n="extract.dropTitle">把视频 / 音频文件拖到这里</div>
+            <div class="muted" data-i18n="extract.dropSub">或点击下方按钮选择文件，可多选</div>
           </div>
           <div class="btn-row">
-            <button class="btn" id="btnPickFiles" type="button">选择文件</button>
-            <button class="btn btn-ghost" id="btnClearFiles" type="button">清空列表</button>
-            <span class="muted" id="extractFileCount">尚未添加文件</span>
+            <button class="btn" id="btnPickFiles" type="button" data-i18n="extract.pickFiles">选择文件</button>
+            <button class="btn btn-ghost" id="btnClearFiles" type="button" data-i18n="extract.clearFiles">清空列表</button>
+            <span class="muted" id="extractFileCount" data-i18n="extract.noFiles">尚未添加文件</span>
           </div>
           <ul class="file-list" id="extractFileList"></ul>
         </div>
 
         <div class="card">
-          <h2>提取模式</h2>
-          <div class="mode-grid" id="modeGrid" role="radiogroup" aria-label="提取模式">
-            <label class="mode-item"><input type="radio" name="extractMode" value="1" checked><span><strong>模式 1</strong>入库信息 + 报告 + 原声 + 变音（推荐）</span></label>
-            <label class="mode-item"><input type="radio" name="extractMode" value="2"><span><strong>模式 2</strong>入库信息 + 变音</span></label>
-            <label class="mode-item"><input type="radio" name="extractMode" value="3"><span><strong>模式 3</strong>入库信息 + 原声</span></label>
-            <label class="mode-item"><input type="radio" name="extractMode" value="4"><span><strong>模式 4</strong>入库信息 + 报告</span></label>
-            <label class="mode-item"><input type="radio" name="extractMode" value="5"><span><strong>模式 5</strong>仅变音</span></label>
-            <label class="mode-item"><input type="radio" name="extractMode" value="6"><span><strong>模式 6</strong>仅原声</span></label>
-            <label class="mode-item"><input type="radio" name="extractMode" value="7"><span><strong>模式 7</strong>入库信息 + 报告 + 气口 CSV</span></label>
+          <h2 data-i18n="extract.modes">提取模式</h2>
+          <div class="mode-grid" id="modeGrid" role="radiogroup" aria-label="提取模式" data-i18n-aria="extract.modes">
+            <label class="mode-item"><input type="radio" name="extractMode" value="1" checked><span><strong data-i18n="extract.mode1t">模式 1</strong><span data-i18n="extract.mode1d">入库信息 + 报告 + 原声 + 变音（推荐）</span></span></label>
+            <label class="mode-item"><input type="radio" name="extractMode" value="2"><span><strong data-i18n="extract.mode2t">模式 2</strong><span data-i18n="extract.mode2d">入库信息 + 变音</span></span></label>
+            <label class="mode-item"><input type="radio" name="extractMode" value="3"><span><strong data-i18n="extract.mode3t">模式 3</strong><span data-i18n="extract.mode3d">入库信息 + 原声</span></span></label>
+            <label class="mode-item"><input type="radio" name="extractMode" value="4"><span><strong data-i18n="extract.mode4t">模式 4</strong><span data-i18n="extract.mode4d">入库信息 + 报告</span></span></label>
+            <label class="mode-item"><input type="radio" name="extractMode" value="5"><span><strong data-i18n="extract.mode5t">模式 5</strong><span data-i18n="extract.mode5d">仅变音</span></span></label>
+            <label class="mode-item"><input type="radio" name="extractMode" value="6"><span><strong data-i18n="extract.mode6t">模式 6</strong><span data-i18n="extract.mode6d">仅原声</span></span></label>
+            <label class="mode-item"><input type="radio" name="extractMode" value="7"><span><strong data-i18n="extract.mode7t">模式 7</strong><span data-i18n="extract.mode7d">入库信息 + 报告 + 气口 CSV</span></span></label>
           </div>
           <label class="field field-inline">
-            <span>变音半音（-12 ～ 12，正数升调）</span>
+            <span data-i18n="extract.semitones">变音半音（-12 ～ 12，正数升调）</span>
             <input type="number" id="semitonesInput" value="3.6" min="-12" max="12" step="0.1">
             <span class="muted" id="semitonesHint">当前模式含变音，时长保持不变。</span>
           </label>
           <div class="btn-row">
-            <button class="btn btn-primary btn-large" id="btnStartExtract" type="button">开始提取</button>
-            <span class="muted">提取过程看底部日志；原片不会被改名或删除。</span>
+            <button class="btn btn-primary btn-large" id="btnStartExtract" type="button" data-i18n="extract.start">开始提取</button>
+            <span class="muted" data-i18n="extract.startHint">提取过程看底部日志；原片不会被改名或删除。</span>
           </div>
           <div id="extractError" class="alert alert-error" hidden></div>
         </div>
 
         <div class="card" id="extractResultCard" hidden>
-          <h2>提取结果</h2>
+          <h2 data-i18n="extract.result">提取结果</h2>
           <div id="extractResults"></div>
         </div>
       </section>
 
       <!-- ============ 剪辑任务 ============ -->
-      <section class="page" id="page-tasks" aria-label="剪辑任务">
+      <section class="page" id="page-tasks" aria-label="剪辑任务" data-i18n-aria="nav.tasks">
         <header class="page-head">
           <div>
-            <h1>剪辑任务</h1>
-            <p class="page-desc">认领工作台任务并在本机串跑剪辑流水线，完成后自动回执。</p>
+            <h1 data-i18n="tasks.title">剪辑任务</h1>
+            <p class="page-desc" data-i18n="tasks.desc">认领工作台任务并在本机串跑剪辑流水线，完成后自动回执。</p>
           </div>
         </header>
         <div id="tasksTokenAlert" class="alert alert-warn" hidden>
-          <span>尚未绑定令牌，剪辑任务与引擎命令已禁用。请先完成首次向导的令牌绑定。</span>
-          <button class="btn btn-small" data-goto="wizard" type="button">去首次向导</button>
+          <span data-i18n="tasks.tokenAlert">尚未绑定令牌，剪辑任务与引擎命令已禁用。请先完成首次向导的令牌绑定。</span>
+          <button class="btn btn-small" data-goto="wizard" type="button" data-i18n="home.goWizard">去首次向导</button>
         </div>
         <div class="grid grid-3">
           <div class="card line-card">
-            <h2>自媒体线</h2>
-            <p>面向短视频自媒体内容的常规剪辑流水线。</p>
-            <p class="muted">适用素材：日常口播、分享类原片。</p>
+            <h2 data-i18n="tasks.line1t">自媒体线</h2>
+            <p data-i18n="tasks.line1d">面向短视频自媒体内容的常规剪辑流水线。</p>
+            <p class="muted" data-i18n="tasks.line1a">适用素材：日常口播、分享类原片。</p>
           </div>
           <div class="card line-card">
-            <h2>口播线</h2>
-            <p>以真人口播为主，侧重气口处理与字幕对齐。</p>
-            <p class="muted">适用素材：对镜讲述、讲解类原片。</p>
+            <h2 data-i18n="tasks.line2t">口播线</h2>
+            <p data-i18n="tasks.line2d">以真人口播为主，侧重气口处理与字幕对齐。</p>
+            <p class="muted" data-i18n="tasks.line2a">适用素材：对镜讲述、讲解类原片。</p>
           </div>
           <div class="card line-card">
-            <h2>祷告词线</h2>
-            <p>祷告词类内容的专用剪辑流水线。</p>
-            <p class="muted">适用素材：祷告、朗读类原片。</p>
+            <h2 data-i18n="tasks.line3t">祷告词线</h2>
+            <p data-i18n="tasks.line3d">祷告词类内容的专用剪辑流水线。</p>
+            <p class="muted" data-i18n="tasks.line3a">适用素材：祷告、朗读类原片。</p>
           </div>
         </div>
         <div class="card">
-          <h2>执行任务</h2>
+          <h2 data-i18n="tasks.exec">执行任务</h2>
           <label class="field">
-            <span>粘贴唤醒语（自动解析任务 ID）</span>
-            <textarea id="wakeText" rows="2" placeholder="例如：处理服务器任务 #123"></textarea>
+            <span data-i18n="tasks.wakeLabel">粘贴唤醒语（自动解析任务 ID）</span>
+            <textarea id="wakeText" rows="2" placeholder="例如：处理服务器任务 #123" data-i18n-placeholder="tasks.wakePh"></textarea>
           </label>
           <div class="btn-row">
-            <button class="btn" id="btnParseWake" type="button">解析任务 ID</button>
-            <span class="muted" id="parseWakeHint">也可以直接在下面填任务 ID。</span>
+            <button class="btn" id="btnParseWake" type="button" data-i18n="tasks.parse">解析任务 ID</button>
+            <span class="muted" id="parseWakeHint" data-i18n="tasks.parseHint">也可以直接在下面填任务 ID。</span>
           </div>
           <div class="field-row">
             <label class="field">
-              <span>任务 ID</span>
-              <input type="text" id="taskIdInput" inputmode="numeric" placeholder="例如 123" autocomplete="off">
+              <span data-i18n="tasks.taskId">任务 ID</span>
+              <input type="text" id="taskIdInput" inputmode="numeric" placeholder="例如 123" data-i18n-placeholder="tasks.taskIdPh" autocomplete="off">
             </label>
             <label class="field">
-              <span>回执摘要（可选）</span>
-              <input type="text" id="taskSummaryInput" placeholder="完成时随回执发送的一句话" autocomplete="off">
+              <span data-i18n="tasks.summary">回执摘要（可选）</span>
+              <input type="text" id="taskSummaryInput" placeholder="完成时随回执发送的一句话" data-i18n-placeholder="tasks.summaryPh" autocomplete="off">
             </label>
           </div>
           <div class="btn-row">
-            <button class="btn btn-primary btn-large" id="btnRunTask" type="button">一键执行任务</button>
-            <span class="muted">执行前会弹窗确认；任一步失败会停下报错，不会销单。</span>
+            <button class="btn btn-primary btn-large" id="btnRunTask" type="button" data-i18n="tasks.run">一键执行任务</button>
+            <span class="muted" data-i18n="tasks.runHint">执行前会弹窗确认；任一步失败会停下报错，不会销单。</span>
           </div>
           <div id="taskResult"></div>
         </div>
         <div class="card">
-          <h2>引擎工具</h2>
-          <p class="muted">命令在本机引擎目录执行，日志在底部面板实时显示。</p>
+          <h2 data-i18n="tasks.tools">引擎工具</h2>
+          <p class="muted" data-i18n="tasks.toolsDesc">命令在本机引擎目录执行，日志在底部面板实时显示。</p>
           <div class="btn-row wrap">
-            <button class="btn engine-btn" data-engine="selftest" type="button">一键自检</button>
-            <button class="btn engine-btn" data-engine="doctor" type="button">doctor 体检</button>
-            <button class="btn engine-btn" data-engine="doctor-full" type="button">深度体检</button>
-            <button class="btn engine-btn" data-engine="setup-aligner" type="button">安装对齐模型</button>
-            <button class="btn engine-btn" data-engine="update" type="button">更新引擎</button>
-            <button class="btn engine-btn" data-engine="status" type="button">查看状态</button>
+            <button class="btn engine-btn" data-engine="selftest" type="button" data-i18n="engine.selftest">一键自检</button>
+            <button class="btn engine-btn" data-engine="doctor" type="button" data-i18n="engine.doctor">doctor 体检</button>
+            <button class="btn engine-btn" data-engine="doctor-full" type="button" data-i18n="engine.doctorFull">深度体检</button>
+            <button class="btn engine-btn" data-engine="setup-aligner" type="button" data-i18n="engine.setupAligner">安装对齐模型</button>
+            <button class="btn engine-btn" data-engine="update" type="button" data-i18n="engine.update">更新引擎</button>
+            <button class="btn engine-btn" data-engine="status" type="button" data-i18n="engine.status">查看状态</button>
           </div>
           <div id="engineResult"></div>
         </div>
       </section>
 
       <!-- ============ 成片管理 ============ -->
-      <section class="page" id="page-outputs" aria-label="成片管理">
+      <section class="page" id="page-outputs" aria-label="成片管理" data-i18n-aria="nav.outputs">
         <header class="page-head">
           <div>
-            <h1>成片管理</h1>
-            <p class="page-desc">输出目录里的成片与交付文件。</p>
+            <h1 data-i18n="outputs.title">成片管理</h1>
+            <p class="page-desc" data-i18n="outputs.desc">输出目录里的成片与交付文件。</p>
           </div>
           <div class="btn-row">
-            <button class="btn" id="btnRefreshOutputs" type="button">刷新列表</button>
-            <button class="btn btn-primary" id="btnOpenOutputDir" type="button">打开输出文件夹</button>
+            <button class="btn" id="btnRefreshOutputs" type="button" data-i18n="outputs.refresh">刷新列表</button>
+            <button class="btn btn-primary" id="btnOpenOutputDir" type="button" data-i18n="outputs.openDir">打开输出文件夹</button>
           </div>
         </header>
-        <p class="path-line">输出目录：<code id="outputDirPath">—</code></p>
+        <p class="path-line"><span data-i18n="outputs.dir">输出目录：</span><code id="outputDirPath">—</code></p>
         <div id="outputsError" class="alert alert-error" hidden></div>
         <div class="card">
-          <div id="outputsList"><p class="muted">加载中…</p></div>
+          <div id="outputsList"><p class="muted" data-i18n="common.loading">加载中…</p></div>
         </div>
         <div class="card">
-          <h2>达芬奇交付引导</h2>
+          <h2 data-i18n="outputs.davinci">达芬奇交付引导</h2>
           <ol class="guide-list">
-            <li>在达芬奇（DaVinci Resolve）中导入交付的 7 轨 XML 时间线。</li>
-            <li>选中 V2 轨素材，添加 3D Keyer 并抠像。</li>
-            <li>把 <code>.setting</code> 文件拖到 V1 轨应用效果。</li>
-            <li>检查字幕轨内容与时码是否对齐。</li>
+            <li data-i18n="outputs.d1">在达芬奇（DaVinci Resolve）中导入交付的 7 轨 XML 时间线。</li>
+            <li data-i18n="outputs.d2">选中 V2 轨素材，添加 3D Keyer 并抠像。</li>
+            <li data-i18n-html="outputs.d3">把 <code>.setting</code> 文件拖到 V1 轨应用效果。</li>
+            <li data-i18n="outputs.d4">检查字幕轨内容与时码是否对齐。</li>
           </ol>
-          <div class="alert alert-warn">其中 V2 做 3D Keyer、拖 <code>.setting</code> 到 V1 这两步需在达芬奇里手动完成，软件暂不能代劳（自动导入待接入）。</div>
+          <div class="alert alert-warn" data-i18n-html="outputs.davinciWarn">其中 V2 做 3D Keyer、拖 <code>.setting</code> 到 V1 这两步需在达芬奇里手动完成，软件暂不能代劳（自动导入待接入）。</div>
         </div>
       </section>
 
       <!-- ============ 设置 ============ -->
-      <section class="page" id="page-settings" aria-label="设置">
+      <section class="page" id="page-settings" aria-label="设置" data-i18n-aria="nav.settings">
         <header class="page-head">
           <div>
-            <h1>设置</h1>
-            <p class="page-desc">工作台、输出目录、更新源与令牌。</p>
+            <h1 data-i18n="settings.title">设置</h1>
+            <p class="page-desc" data-i18n="settings.desc">界面语言、工作台、输出目录、更新源与令牌。</p>
           </div>
         </header>
         <div class="card">
-          <h2>基本设置</h2>
+          <h2 data-i18n="settings.basic">基本设置</h2>
           <label class="field">
-            <span>工作台网址（必须 https）</span>
+            <span data-i18n="settings.language">界面语言</span>
+            <select id="settingLanguage">
+              <option value="zh">中文</option>
+              <option value="en">English</option>
+              <option value="fil">Filipino</option>
+            </select>
+            <span class="field-hint" data-i18n="settings.languageHint">切换后立即生效，并保存在本机，重启后保留。</span>
+          </label>
+          <label class="field">
+            <span data-i18n="settings.workbenchUrl">工作台网址（必须 https）</span>
             <input type="url" id="settingWorkbenchUrl" placeholder="https://…" autocomplete="off" spellcheck="false">
           </label>
           <label class="field">
-            <span>输出目录</span>
+            <span data-i18n="settings.outputDir">输出目录</span>
             <span class="field-with-btn">
-              <input type="text" id="settingOutputDir" placeholder="成片输出到的文件夹" autocomplete="off" spellcheck="false">
-              <button class="btn" id="btnPickOutputDir" type="button">选择…</button>
+              <input type="text" id="settingOutputDir" placeholder="成片输出到的文件夹" data-i18n-placeholder="settings.outputDirPh" autocomplete="off" spellcheck="false">
+              <button class="btn" id="btnPickOutputDir" type="button" data-i18n="settings.pick">选择…</button>
             </span>
           </label>
           <label class="field">
-            <span>更新仓库（owner/repo，默认 NewEra-NewHumans/ReelsStudio-Automation-Tutorial，清空保存 = 恢复默认）</span>
+            <span data-i18n="settings.updateRepo">更新仓库（owner/repo，默认 NewEra-NewHumans/ReelsStudio-Automation-Tutorial，清空保存 = 恢复默认）</span>
             <input type="text" id="settingUpdateRepo" placeholder="NewEra-NewHumans/ReelsStudio-Automation-Tutorial" autocomplete="off" spellcheck="false">
           </label>
           <div id="settingsError" class="alert alert-error" hidden></div>
           <div id="settingsOk" class="alert alert-ok" hidden></div>
           <div class="btn-row">
-            <button class="btn btn-primary" id="btnSaveSettings" type="button">保存设置</button>
-            <button class="btn btn-ghost" id="btnReloadSettings" type="button">重新读取</button>
+            <button class="btn btn-primary" id="btnSaveSettings" type="button" data-i18n="settings.save">保存设置</button>
+            <button class="btn btn-ghost" id="btnReloadSettings" type="button" data-i18n="settings.reload">重新读取</button>
           </div>
         </div>
 
         <div class="card">
-          <h2>令牌</h2>
-          <div id="settingsTokenState" class="kv-list"><p class="muted">加载中…</p></div>
+          <h2 data-i18n="settings.token">令牌</h2>
+          <div id="settingsTokenState" class="kv-list"><p class="muted" data-i18n="common.loading">加载中…</p></div>
           <div class="btn-row">
-            <button class="btn btn-danger" id="btnUnbindToken" type="button">解绑令牌</button>
-            <button class="btn btn-ghost" data-goto="wizard" type="button">去向导绑定</button>
+            <button class="btn btn-danger" id="btnUnbindToken" type="button" data-i18n="settings.unbind">解绑令牌</button>
+            <button class="btn btn-ghost" data-goto="wizard" type="button" data-i18n="settings.goBind">去向导绑定</button>
           </div>
         </div>
 
         <div class="card">
-          <h2>浏览器插件</h2>
-          <p class="path-line">插件文件夹：<code id="settingsPluginFolder">—</code></p>
-          <p class="muted">在 Chrome 扩展页开启开发者模式，加载已解压的扩展程序，必须选这个文件夹本身。插件在线状态暂时检测不到（待接入）。</p>
+          <h2 data-i18n="settings.plugin">浏览器插件</h2>
+          <p class="path-line"><span data-i18n="settings.pluginFolder">插件文件夹：</span><code id="settingsPluginFolder">—</code></p>
+          <p class="muted" data-i18n="settings.pluginNote">在 Chrome 扩展页开启开发者模式，加载已解压的扩展程序，必须选这个文件夹本身。插件在线状态暂时检测不到（待接入）。</p>
           <div class="btn-row">
-            <button class="btn" id="btnOpenPluginFolder2" type="button">打开插件文件夹</button>
+            <button class="btn" id="btnOpenPluginFolder2" type="button" data-i18n="settings.openPluginFolder">打开插件文件夹</button>
           </div>
         </div>
 
         <div class="card">
-          <h2>软件更新</h2>
+          <h2 data-i18n="settings.update">软件更新</h2>
           <div id="updateState" class="kv-list"></div>
           <div id="updateResult"></div>
           <div class="btn-row">
-            <button class="btn" id="btnCheckUpdate" type="button">检查更新</button>
-            <button class="btn btn-primary" id="btnDownloadUpdate" type="button" hidden>下载更新包</button>
+            <button class="btn" id="btnCheckUpdate" type="button" data-i18n="settings.checkUpdate">检查更新</button>
+            <button class="btn btn-primary" id="btnDownloadUpdate" type="button" data-i18n="settings.downloadUpdate" hidden>下载更新包</button>
           </div>
-          <p class="muted">下载后会校验 SHA256，不会自动执行安装，需手动安装（自动安装待真机验证）。</p>
+          <p class="muted" data-i18n="settings.updateNote">下载后会校验 SHA256，不会自动执行安装，需手动安装（自动安装待真机验证）。</p>
         </div>
       </section>
     </main>
 
     <!-- ============ 全局日志 ============ -->
-    <section class="log-panel collapsed" id="logPanel" aria-label="日志面板">
+    <section class="log-panel collapsed" id="logPanel" aria-label="日志面板" data-i18n-aria="log.aria">
       <div class="log-head">
         <button class="log-toggle" id="btnToggleLog" type="button" aria-expanded="false">
-          <span class="log-chevron" aria-hidden="true">▸</span> 运行日志
+          <span class="log-chevron" aria-hidden="true">▸</span> <span data-i18n="log.title">运行日志</span>
           <span class="log-count" id="logCount">0 行</span>
         </button>
         <span class="log-last" id="logLast"></span>
-        <button class="btn btn-small btn-ghost" id="btnClearLog" type="button">清空</button>
+        <button class="btn btn-small btn-ghost" id="btnClearLog" type="button" data-i18n="log.clear">清空</button>
       </div>
       <div class="log-body" id="logBody" hidden>
         <pre class="log-lines" id="logLines"></pre>
@@ -406,15 +415,16 @@
 
 <div class="modal-backdrop" id="modalBackdrop" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <h2 id="modalTitle">确认</h2>
+    <h2 id="modalTitle" data-i18n="modal.title">确认</h2>
     <div class="modal-body" id="modalBody"></div>
     <div class="btn-row modal-actions">
-      <button class="btn btn-ghost" id="modalCancel" type="button">取消</button>
-      <button class="btn btn-primary" id="modalOk" type="button">确认执行</button>
+      <button class="btn btn-ghost" id="modalCancel" type="button" data-i18n="modal.cancel">取消</button>
+      <button class="btn btn-primary" id="modalOk" type="button" data-i18n="modal.ok">确认执行</button>
     </div>
   </div>
 </div>
 
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

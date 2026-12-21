@@ -69,7 +69,7 @@ function buildMenu() {
       label: '视图',
       submenu: [
         { role: 'reload', label: '重新加载' },
-        { role: 'toggleDevTools', label: '开发者工具' },
+        ...(app.isPackaged ? [] : [{ role: 'toggleDevTools', label: '开发者工具' }]),
         { type: 'separator' },
         { role: 'resetZoom', label: '实际大小' },
         { role: 'zoomIn', label: '放大' },
@@ -132,7 +132,7 @@ function createWindow() {
   mainWindow.webContents.on('will-navigate', (event, url) => {
     let parsed;
     try { parsed = new URL(url); } catch (_) { event.preventDefault(); return; }
-    if (parsed.protocol === 'file:') return; // 本地界面
+    if (parsed.protocol === 'file:' && decodeURIComponent(parsed.pathname).endsWith('/renderer/index.html')) return; // 仅本地界面本身
     event.preventDefault();
     if (parsed.protocol === 'https:' && !parsed.username && !parsed.password) {
       shell.openExternal(parsed.toString());

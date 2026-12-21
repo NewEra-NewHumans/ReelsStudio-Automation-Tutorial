@@ -2,3 +2,12 @@ node_modules/
 dist/
 *.log
 .DS_Store
+.env
+.env.*
+!.env.example
+muse_config.json
+token.bin
+gemini_api_key*
+*.pem
+*.key
+credentials*

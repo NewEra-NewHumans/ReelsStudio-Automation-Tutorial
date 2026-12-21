@@ -1,0 +1,6 @@
+# ReelsStudio 引擎可选 Python 依赖（核心链路纯标准库，以下为可选功能需要）
+# 安全下限：旧版 Pillow 有已知图片解码漏洞，勿装 <13 的版本。
+Pillow>=13.0.0,<14
+# 声学对齐（Silero VAD + MMS-FA）：版本需与本机 Python 匹配，装最新稳定版，勿装旧版。
+numpy>=1.26
+onnxruntime>=1.17

@@ -1,7 +1,11 @@
 'use strict';
 /* ReelsStudio 桌面客户端渲染进程：纯本地界面，数据全部经 window.api（preload IPC）。 */
 
-const api = window.api || null;
+// 注意：preload 用 contextBridge 把 window.api 设为不可配置的全局属性，
+/* 这里绝不能再声明 const api，否则整个脚本 SyntaxError、状态永远加载不完。 */
+const desktopApi = window.api || null;
+const i18n = window.I18N || null;
+function t(key, vars) { return i18n ? i18n.t(key, vars) : key; }
 
 const state = {
   status: null,          // getStatus() 缓存
@@ -24,7 +28,7 @@ function esc(s) {
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 function errMsg(e) {
-  if (!e) return '未知错误';
+  if (!e) return t('common.unknownError');
   return e.message ? String(e.message) : String(e);
 }
 function fmtBytes(n) {
@@ -37,7 +41,8 @@ function fmtBytes(n) {
 function fmtTime(mtime) {
   if (!mtime) return '—';
   const d = new Date(mtime);
-  return isNaN(d.getTime()) ? String(mtime) : d.toLocaleString('zh-CN', { hour12: false });
+  const locale = i18n && i18n.getLang() === 'en' ? 'en-US' : (i18n && i18n.getLang() === 'fil' ? 'fil-PH' : 'zh-CN');
+  return isNaN(d.getTime()) ? String(mtime) : d.toLocaleString(locale, { hour12: false });
 }
 function baseName(p) {
   const parts = String(p || '').split(/[\\/]/);
@@ -76,9 +81,26 @@ async function withLoading(btn, fn) {
   }
 }
 
+/* ---------------- 界面语言 ---------------- */
+function applyLanguage(lang) {
+  if (!i18n) return;
+  i18n.setLang(lang);
+  i18n.apply(document);
+  const sel = $('#settingLanguage');
+  if (sel) sel.value = i18n.getLang();
+  $('#logCount').textContent = t('log.count', { n: state.logLines });
+  syncSemitones();
+  renderExtractFiles();
+  if (state.status) {
+    renderStatus();
+    if (state.status.env) $('#wizardEnv').innerHTML = envRows(state.status.env);
+  }
+  if (state.outputsLoaded) loadOutputs(null);
+}
+
 function requireApi() {
-  if (api) return true;
-  toast('未检测到桌面端接口（window.api），请在 ReelsStudio 桌面客户端里打开本页。', 'error');
+  if (desktopApi) return true;
+  toast(t('common.noApi'), 'error');
   return false;
 }
 
@@ -109,7 +131,7 @@ $('#btnToggleLog').addEventListener('click', () => setLogExpanded(logBody.hidden
 $('#btnClearLog').addEventListener('click', () => {
   logLinesEl.textContent = '';
   state.logLines = 0;
-  $('#logCount').textContent = '0 行';
+  $('#logCount').textContent = t('log.count', { n: 0 });
   $('#logLast').textContent = '';
 });
 function appendLog(source, line) {
@@ -117,12 +139,12 @@ function appendLog(source, line) {
   span.innerHTML = '<span class="log-src">[' + esc(source || 'log') + ']</span> ' + esc(line) + '\n';
   logLinesEl.appendChild(span);
   state.logLines++;
-  $('#logCount').textContent = state.logLines + ' 行';
+  $('#logCount').textContent = t('log.count', { n: state.logLines });
   $('#logLast').textContent = String(line || '');
   if (!logBody.hidden) logBody.scrollTop = logBody.scrollHeight;
 }
-if (api && typeof api.onLog === 'function') {
-  api.onLog(payload => {
+if (desktopApi && typeof desktopApi.onLog === 'function') {
+  desktopApi.onLog(payload => {
     if (!payload) return;
     appendLog(payload.source, payload.line);
   });
@@ -135,7 +157,7 @@ function confirmModal(title, bodyHtml, okText) {
     modalResolve = resolve;
     $('#modalTitle').textContent = title;
     $('#modalBody').innerHTML = bodyHtml;
-    $('#modalOk').textContent = okText || '确认执行';
+    $('#modalOk').textContent = okText || t('modal.ok');
     $('#modalBackdrop').hidden = false;
     $('#modalOk').focus();
   });
@@ -153,17 +175,17 @@ document.addEventListener('keydown', e => {
 
 /* ---------------- 状态渲染 ---------------- */
 function envRows(env) {
-  if (!env) return '<p class="muted">暂无检测结果。</p>';
+  if (!env) return '<p class="muted">' + esc(t('env.none')) + '</p>';
   const items = [
     ['Python', env.python], ['FFmpeg', env.ffmpeg], ['Node', env.node],
   ];
   return items.map(([name, item]) => {
-    if (!item) return kv(name, pill('idle', '未检测'));
+    if (!item) return kv(name, pill('idle', t('env.notChecked')));
     if (item.ok) {
-      return kv(name, pill('ok', '正常') + ' ' + esc(item.version || '') +
+      return kv(name, pill('ok', t('env.ok')) + ' ' + esc(item.version || '') +
         (item.path ? '<span class="kv-sub">' + esc(item.path) + '</span>' : ''));
     }
-    return kv(name, pill('err', '未找到') + ' <span class="muted">请安装后重新检测</span>');
+    return kv(name, pill('err', t('env.notFound')) + ' <span class="muted">' + esc(t('env.installHint')) + '</span>');
   }).join('');
 }
 
@@ -181,67 +203,67 @@ function renderStatus() {
 
   // 首页：工作台连接（不假装实时在线检测，以地址配置 + 令牌绑定验证为准）
   $('#homeWorkbench').innerHTML =
-    kv('工作台地址', s.workbenchUrl ? esc(s.workbenchUrl) : pill('warn', '未配置')) +
-    kv('连接状态', s.tokenBound
-      ? pill('ok', '已绑定验证') + ' <span class="muted">令牌绑定时已向工作台验证</span>'
-      : pill('warn', '待绑定') + ' <span class="muted">完成向导绑定令牌后可用</span>') +
-    kv('首次向导', s.wizardDone ? pill('ok', '已完成') : pill('warn', '待完成'));
+    kv(t('st.workbenchAddr'), s.workbenchUrl ? esc(s.workbenchUrl) : pill('warn', t('st.notConfigured'))) +
+    kv(t('st.connState'), s.tokenBound
+      ? pill('ok', t('st.boundVerified')) + ' <span class="muted">' + esc(t('st.boundVerifiedNote')) + '</span>'
+      : pill('warn', t('st.pendingBind')) + ' <span class="muted">' + esc(t('st.pendingBindNote')) + '</span>') +
+    kv(t('st.wizard'), s.wizardDone ? pill('ok', t('st.done')) : pill('warn', t('st.pending')));
 
   // 首页：令牌与插件
   const plugin = s.plugin || {};
   $('#homeTokenPlugin').innerHTML =
-    kv('令牌绑定', s.tokenBound ? pill('ok', '已绑定') : pill('warn', '未绑定')) +
-    kv('插件状态', plugin.online == null
-      ? pill('idle', '待接入') + ' <span class="muted">暂时检测不到插件在线状态</span>'
-      : (plugin.online ? pill('ok', '在线') : pill('warn', '离线'))) +
-    kv('插件文件夹', plugin.folder ? esc(plugin.folder) : pill('idle', '未知')) +
-    (plugin.note ? kv('说明', '<span class="muted">' + esc(plugin.note) + '</span>') : '');
+    kv(t('st.tokenBoundLabel'), s.tokenBound ? pill('ok', t('st.bound')) : pill('warn', t('st.unbound'))) +
+    kv(t('st.pluginState'), plugin.online == null
+      ? pill('idle', t('st.pendingIntegration')) + ' <span class="muted">' + esc(t('st.pluginOnlineNote')) + '</span>'
+      : (plugin.online ? pill('ok', t('st.online')) : pill('warn', t('st.offline')))) +
+    kv(t('st.pluginFolder'), plugin.folder ? esc(plugin.folder) : pill('idle', t('common.unknown'))) +
+    (plugin.online == null ? kv(t('st.note'), '<span class="muted">' + esc(t('st.pluginNoteMain')) + '</span>') : (plugin.note ? kv(t('st.note'), '<span class="muted">' + esc(plugin.note) + '</span>') : ''));
 
   $('#homeEnv').innerHTML = envRows(s.env);
 
   const engine = s.engine || {};
   $('#homeEngine').innerHTML =
-    kv('引擎状态', engine.installed ? pill('ok', '已安装') : pill('warn', '未安装')) +
-    kv('引擎版本', engine.version ? esc(engine.version) : '<span class="muted">未知</span>') +
-    kv('引擎目录', engine.dir ? esc(engine.dir) : '<span class="muted">未知</span>') +
-    kv('更新源', s.updateRepo
-      ? pill('ok', '已配置') + ' ' + esc(s.updateRepo)
-      : pill('idle', '待配置更新源') + ' <span class="muted">在设置页填写 owner/repo</span>') +
-    kv('输出目录', s.outputDir ? esc(s.outputDir) : pill('warn', '未配置'));
+    kv(t('st.engineState'), engine.installed ? pill('ok', t('st.installed')) : pill('warn', t('st.notInstalled'))) +
+    kv(t('st.engineVersion'), engine.version ? esc(engine.version) : '<span class="muted">' + esc(t('common.unknown')) + '</span>') +
+    kv(t('st.engineDir'), engine.dir ? esc(engine.dir) : '<span class="muted">' + esc(t('common.unknown')) + '</span>') +
+    kv(t('st.updateSource'), s.updateRepo
+      ? pill('ok', t('st.configured')) + ' ' + esc(s.updateRepo)
+      : pill('idle', t('st.pendingUpdateSource')) + ' <span class="muted">' + esc(t('st.fillRepoHint')) + '</span>') +
+    kv(t('st.outputDir'), s.outputDir ? esc(s.outputDir) : pill('warn', t('st.notConfigured')));
   $('#btnOpenEngineDir').disabled = !engine.dir;
 
   // 最近任务（结构以主进程为准，做宽容渲染）
   const tasks = Array.isArray(s.recentTasks) ? s.recentTasks : [];
   $('#homeRecentTasks').innerHTML = tasks.length
-    ? '<div class="rows">' + tasks.map(t => {
-        if (t == null) return '';
-        if (typeof t !== 'object') {
-          return '<div class="row-item"><div class="row-main"><div class="row-name">' + esc(t) + '</div></div></div>';
+    ? '<div class="rows">' + tasks.map(task => {
+        if (task == null) return '';
+        if (typeof task !== 'object') {
+          return '<div class="row-item"><div class="row-main"><div class="row-name">' + esc(task) + '</div></div></div>';
         }
-        const title = t.title || t.name || t.summary || (t.taskId != null ? '任务 #' + t.taskId : (t.id != null ? '任务 #' + t.id : '任务'));
-        const meta = [t.status, t.line, t.time || t.updatedAt || t.createdAt].filter(Boolean).join(' · ');
+        const title = task.title || task.name || task.summary || (task.taskId != null ? t('st.taskNum', { id: task.taskId }) : (task.id != null ? t('st.taskNum', { id: task.id }) : t('st.task')));
+        const meta = [task.status, task.line, task.time || task.updatedAt || task.createdAt].filter(Boolean).join(' · ');
         return '<div class="row-item"><div class="row-main"><div class="row-name">' + esc(title) + '</div>' +
           (meta ? '<div class="row-meta">' + esc(meta) + '</div>' : '') + '</div></div>';
       }).join('') + '</div>'
-    : '<p class="empty-note">暂无最近任务记录。去「剪辑任务」执行第一条吧。</p>';
+    : '<p class="empty-note">' + esc(t('st.noRecent')) + '</p>';
 
   // 向导 / 设置页共用信息
-  $('#wizardWorkbenchUrl').textContent = workbenchManageUrl() || '（尚未配置工作台网址）';
-  $('#wizardPluginFolder').textContent = plugin.folder || '（未知）';
-  $('#settingsPluginFolder').textContent = plugin.folder || '（未知）';
-  $('#wizardTokenState').innerHTML = kv('当前状态',
-    s.tokenBound ? pill('ok', '已绑定') + ' <span class="muted">重新绑定会覆盖旧令牌</span>' : pill('warn', '未绑定'));
-  $('#settingsTokenState').innerHTML = kv('令牌状态',
-    s.tokenBound ? pill('ok', '已绑定') : pill('warn', '未绑定'));
+  $('#wizardWorkbenchUrl').textContent = workbenchManageUrl() || t('st.noWorkbenchUrl');
+  $('#wizardPluginFolder').textContent = plugin.folder || t('st.unknownParen');
+  $('#settingsPluginFolder').textContent = plugin.folder || t('st.unknownParen');
+  $('#wizardTokenState').innerHTML = kv(t('st.currentState'),
+    s.tokenBound ? pill('ok', t('st.bound')) + ' <span class="muted">' + esc(t('st.rebindNote')) + '</span>' : pill('warn', t('st.unbound')));
+  $('#settingsTokenState').innerHTML = kv(t('st.tokenState'),
+    s.tokenBound ? pill('ok', t('st.bound')) : pill('warn', t('st.unbound')));
   $('#btnUnbindToken').disabled = !s.tokenBound;
-  $('#outputDirPath').textContent = s.outputDir || '（尚未配置）';
+  $('#outputDirPath').textContent = s.outputDir || t('st.notConfiguredParen');
   $('#updateState').innerHTML =
-    kv('当前版本', esc(s.version || '未知')) +
-    kv('更新源', s.updateRepo ? esc(s.updateRepo) : pill('idle', '待配置更新源'));
+    kv(t('st.currentVersion'), esc(s.version || t('common.unknown'))) +
+    kv(t('st.updateSource'), s.updateRepo ? esc(s.updateRepo) : pill('idle', t('st.pendingUpdateSource')));
   $('#sideStatus').textContent =
-    (s.tokenBound ? '令牌已绑定' : '令牌未绑定') + ' · ' +
-    (engine.installed ? '引擎已安装' : '引擎未安装') + ' · ' +
-    (s.wizardDone ? '向导已完成' : '向导待完成');
+    (s.tokenBound ? t('st.sideBound') : t('st.sideUnbound')) + ' · ' +
+    (engine.installed ? t('st.sideEngineInstalled') : t('st.sideEngineNot')) + ' · ' +
+    (s.wizardDone ? t('st.sideWizardDone') : t('st.sideWizardPending'));
 
   refreshTaskButtons();
 }
@@ -259,12 +281,15 @@ async function refreshStatus(btn) {
   hideAlert($('#homeError'));
   try {
     await withLoading(btn, async () => {
-      state.status = await api.getStatus();
+      state.status = await Promise.race([
+        desktopApi.getStatus(),
+        new Promise((_, reject) => setTimeout(() => reject(new Error(t('st.timeout'))), 15000)),
+      ]);
     });
     renderStatus();
   } catch (e) {
-    showAlert($('#homeError'), '读取状态失败：' + errMsg(e));
-    toast('读取状态失败：' + errMsg(e), 'error');
+    showAlert($('#homeError'), t('st.loadFail', { msg: errMsg(e) }));
+    toast(t('st.loadFail', { msg: errMsg(e) }), 'error');
   }
 }
 $('#btnRefreshStatus').addEventListener('click', e => refreshStatus(e.currentTarget));
@@ -272,14 +297,14 @@ $('#btnRefreshStatus').addEventListener('click', e => refreshStatus(e.currentTar
 async function checkEnvInto(btn) {
   if (!requireApi()) return;
   try {
-    const env = await withLoading(btn, () => api.checkEnv());
+    const env = await withLoading(btn, () => desktopApi.checkEnv());
     if (state.status) state.status.env = env;
     $('#homeEnv').innerHTML = envRows(env);
     $('#wizardEnv').innerHTML = envRows(env);
     const allOk = env && ['python', 'ffmpeg', 'node'].every(k => env[k] && env[k].ok);
-    toast(allOk ? '环境检测通过：Python / FFmpeg / Node 均正常。' : '环境检测完成，有项目未找到，请看列表。', allOk ? 'ok' : 'warn');
+    toast(allOk ? t('env.pass') : t('env.partial'), allOk ? 'ok' : 'warn');
   } catch (e) {
-    toast('环境检测失败：' + errMsg(e), 'error');
+    toast(t('env.fail', { msg: errMsg(e) }), 'error');
   }
 }
 $('#btnCheckEnv').addEventListener('click', e => checkEnvInto(e.currentTarget));
@@ -288,11 +313,11 @@ $('#btnWizardCheckEnv').addEventListener('click', e => checkEnvInto(e.currentTar
 async function openWorkbench(btn) {
   if (!requireApi()) return;
   const url = workbenchManageUrl();
-  if (!url) { toast('尚未配置工作台网址，请先在设置页填写。', 'warn'); return; }
+  if (!url) { toast(t('wb.notConfigured'), 'warn'); return; }
   try {
-    await withLoading(btn, () => api.openExternal(url));
+    await withLoading(btn, () => desktopApi.openExternal(url));
   } catch (e) {
-    toast('打开工作台失败：' + errMsg(e), 'error');
+    toast(t('wb.openFail', { msg: errMsg(e) }), 'error');
   }
 }
 $('#btnOpenWorkbench').addEventListener('click', e => openWorkbench(e.currentTarget));
@@ -301,11 +326,11 @@ $('#btnWizardOpenWorkbench').addEventListener('click', e => openWorkbench(e.curr
 async function openPluginFolder(btn) {
   if (!requireApi()) return;
   const folder = state.status && state.status.plugin && state.status.plugin.folder;
-  if (!folder) { toast('插件文件夹位置未知，请先刷新状态。', 'warn'); return; }
+  if (!folder) { toast(t('plugin.folderUnknown'), 'warn'); return; }
   try {
-    await withLoading(btn, () => api.openPath(folder));
+    await withLoading(btn, () => desktopApi.openPath(folder));
   } catch (e) {
-    toast('打开插件文件夹失败：' + errMsg(e), 'error');
+    toast(t('plugin.openFail', { msg: errMsg(e) }), 'error');
   }
 }
 $('#btnOpenPluginFolder').addEventListener('click', e => openPluginFolder(e.currentTarget));
@@ -314,11 +339,11 @@ $('#btnOpenPluginFolder2').addEventListener('click', e => openPluginFolder(e.cur
 $('#btnOpenEngineDir').addEventListener('click', async e => {
   if (!requireApi()) return;
   const dir = state.status && state.status.engine && state.status.engine.dir;
-  if (!dir) { toast('引擎目录未知。', 'warn'); return; }
+  if (!dir) { toast(t('engine.dirUnknown'), 'warn'); return; }
   try {
-    await withLoading(e.currentTarget, () => api.openPath(dir));
+    await withLoading(e.currentTarget, () => desktopApi.openPath(dir));
   } catch (err) {
-    toast('打开引擎目录失败：' + errMsg(err), 'error');
+    toast(t('engine.openDirFail', { msg: errMsg(err) }), 'error');
   }
 });
 
@@ -344,7 +369,7 @@ $('#btnRerunWizard').addEventListener('click', () => {
   $('#btnWizardCompleteAnyway').hidden = true;
   $('#wizardDoctorResult').innerHTML = '';
   setWizardStep(1);
-  toast('已回到向导第 1 步，可重新走一遍。');
+  toast(t('wizard.rerunToast'));
 });
 
 $('#btnBindToken').addEventListener('click', async e => {
@@ -353,24 +378,24 @@ $('#btnBindToken').addEventListener('click', async e => {
   const token = input.value.trim();
   hideAlert($('#wizardBindError'));
   hideAlert($('#wizardBindOk'));
-  if (!token) { showAlert($('#wizardBindError'), '请先粘贴令牌再绑定。'); input.focus(); return; }
+  if (!token) { showAlert($('#wizardBindError'), t('wizard.pasteToken')); input.focus(); return; }
   try {
-    const res = await withLoading(e.currentTarget, () => api.bindToken(token));
+    const res = await withLoading(e.currentTarget, () => desktopApi.bindToken(token));
     input.value = '';
     const summary = res && res.whoamiSummary ? '（' + res.whoamiSummary + '）' : '';
-    showAlert($('#wizardBindOk'), '令牌绑定成功' + summary + '，可以继续下一步。');
-    toast('令牌绑定成功。', 'ok');
+    showAlert($('#wizardBindOk'), t('wizard.bindOk', { summary }));
+    toast(t('wizard.bindToast'), 'ok');
     await refreshStatus(null);
   } catch (err) {
     // 显示真实报错，不假装成功；令牌不回显
-    showAlert($('#wizardBindError'), '绑定失败：' + errMsg(err));
-    toast('令牌绑定失败，请看向导第 3 步的报错。', 'error');
+    showAlert($('#wizardBindError'), t('wizard.bindFail', { msg: errMsg(err) }));
+    toast(t('wizard.bindFailToast'), 'error');
   }
 });
 
 async function completeWizard(btn) {
-  await withLoading(btn, () => api.completeWizard());
-  toast('向导已完成，可以开始使用。', 'ok');
+  await withLoading(btn, () => desktopApi.completeWizard());
+  toast(t('wizard.doneToast'), 'ok');
   await refreshStatus(null);
   gotoPage('home');
 }
@@ -380,21 +405,20 @@ $('#btnWizardDoctor').addEventListener('click', async e => {
   resultEl.innerHTML = '';
   setLogExpanded(true);
   try {
-    const res = await withLoading(e.currentTarget, () => api.runEngine('doctor'));
+    const res = await withLoading(e.currentTarget, () => desktopApi.runEngine('doctor'));
     state.doctorAttempted = true;
     if (res && res.ok) {
-      resultEl.innerHTML = '<div class="alert alert-ok">体检通过，正在完成向导…</div>';
+      resultEl.innerHTML = '<div class="alert alert-ok">' + esc(t('wizard.doctorPass')) + '</div>';
       await completeWizard(null);
     } else {
       const tail = res && res.tail ? '：' + res.tail : '';
-      resultEl.innerHTML = '<div class="alert alert-warn">体检未通过（退出码 ' +
-        esc(res && res.exitCode != null ? res.exitCode : '未知') + '）' + esc(tail) +
-        '。请看底部日志处理后重试，或仍完成向导稍后再修。</div>';
+      resultEl.innerHTML = '<div class="alert alert-warn">' + esc(t('wizard.doctorFail', {
+        code: res && res.exitCode != null ? res.exitCode : t('common.unknown'), tail })) + '</div>';
       $('#btnWizardCompleteAnyway').hidden = false;
     }
   } catch (err) {
     state.doctorAttempted = true;
-    resultEl.innerHTML = '<div class="alert alert-error">体检运行失败：' + esc(errMsg(err)) + '</div>';
+    resultEl.innerHTML = '<div class="alert alert-error">' + esc(t('wizard.doctorRunFail', { msg: errMsg(err) })) + '</div>';
     $('#btnWizardCompleteAnyway').hidden = false;
   }
 });
@@ -403,7 +427,7 @@ $('#btnWizardCompleteAnyway').addEventListener('click', async e => {
   try {
     await completeWizard(e.currentTarget);
   } catch (err) {
-    toast('完成向导失败：' + errMsg(err), 'error');
+    toast(t('wizard.completeFail', { msg: errMsg(err) }), 'error');
   }
 });
 
@@ -416,9 +440,7 @@ function currentMode() {
 function syncSemitones() {
   const hasShift = MODES_WITH_SHIFT.has(currentMode());
   $('#semitonesInput').disabled = !hasShift;
-  $('#semitonesHint').textContent = hasShift
-    ? '当前模式含变音，时长保持不变。'
-    : '当前模式不含变音，此项不生效。';
+  $('#semitonesHint').textContent = hasShift ? t('extract.semShift') : t('extract.semNoShift');
 }
 $$('input[name="extractMode"]').forEach(r => r.addEventListener('change', syncSemitones));
 syncSemitones();
@@ -426,11 +448,11 @@ syncSemitones();
 function renderExtractFiles() {
   const list = $('#extractFileList');
   $('#extractFileCount').textContent = state.extractFiles.length
-    ? '已添加 ' + state.extractFiles.length + ' 个文件'
-    : '尚未添加文件';
+    ? t('extract.filesAdded', { n: state.extractFiles.length })
+    : t('extract.noFiles');
   list.innerHTML = state.extractFiles.map((f, i) =>
     '<li class="file-item"><span class="file-path" title="' + esc(f) + '">' + esc(f) + '</span>' +
-    '<button class="btn btn-small btn-ghost" type="button" data-remove-file="' + i + '">移除</button></li>'
+    '<button class="btn btn-small btn-ghost" type="button" data-remove-file="' + i + '">' + esc(t('extract.remove')) + '</button></li>'
   ).join('');
 }
 document.addEventListener('click', e => {
@@ -454,13 +476,13 @@ $('#btnClearFiles').addEventListener('click', () => {
 async function pickExtractFiles(btn) {
   if (!requireApi()) return;
   try {
-    const paths = await withLoading(btn, () => api.pickFiles());
+    const paths = await withLoading(btn, () => desktopApi.pickFiles());
     if (paths && paths.length) {
       const added = addExtractFiles(paths);
-      toast(added ? '已添加 ' + added + ' 个文件。' : '所选文件已在列表中。', added ? 'ok' : 'warn');
+      toast(added ? t('extract.addedToast', { n: added }) : t('extract.alreadyInList'), added ? 'ok' : 'warn');
     }
   } catch (e) {
-    toast('选择文件失败：' + errMsg(e), 'error');
+    toast(t('extract.pickFail', { msg: errMsg(e) }), 'error');
   }
 }
 $('#btnPickFiles').addEventListener('click', e => pickExtractFiles(e.currentTarget));
@@ -485,16 +507,16 @@ dropzone.addEventListener('drop', e => {
   const paths = [];
   files.forEach(f => {
     try {
-      const p = api.getPathForFile(f);
+      const p = desktopApi.getPathForFile(f);
       if (p) paths.push(p);
     } catch (err) { /* 单个文件取路径失败则跳过，下面统一提示 */ }
   });
   if (!paths.length) {
-    toast('没能读取拖入文件的路径，请改用「选择文件」按钮。', 'error');
+    toast(t('extract.dropNoPath'), 'error');
     return;
   }
   const added = addExtractFiles(paths);
-  toast(added ? '已添加 ' + added + ' 个文件。' : '拖入的文件已在列表中。', added ? 'ok' : 'warn');
+  toast(added ? t('extract.addedToast', { n: added }) : t('extract.dropAlready'), added ? 'ok' : 'warn');
 });
 // 防止拖到页面其他位置时浏览器直接打开文件
 ['dragover', 'drop'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
@@ -503,14 +525,14 @@ $('#btnStartExtract').addEventListener('click', async e => {
   if (!requireApi()) return;
   hideAlert($('#extractError'));
   if (!state.extractFiles.length) {
-    showAlert($('#extractError'), '请先添加要提取的文件（拖拽或选择文件）。');
+    showAlert($('#extractError'), t('extract.addFirst'));
     return;
   }
   const mode = currentMode();
   let semitones = Number($('#semitonesInput').value);
   if (MODES_WITH_SHIFT.has(mode)) {
     if (isNaN(semitones) || semitones < -12 || semitones > 12) {
-      showAlert($('#extractError'), '变音半音需在 -12 ～ 12 之间，当前填写无效。');
+      showAlert($('#extractError'), t('extract.semRange'));
       $('#semitonesInput').focus();
       return;
     }
@@ -520,15 +542,15 @@ $('#btnStartExtract').addEventListener('click', async e => {
   setLogExpanded(true);
   try {
     const res = await withLoading(e.currentTarget, () =>
-      api.extract({ files: state.extractFiles.slice(), mode, semitones }));
+      desktopApi.extract({ files: state.extractFiles.slice(), mode, semitones }));
     renderExtractResults(res);
     const results = (res && res.results) || [];
     const failed = results.filter(r => r && r.error).length;
-    if (res && res.ok && !failed) toast('提取完成，产物路径见结果列表。', 'ok');
-    else toast('提取结束，有 ' + failed + ' 个文件失败，请看结果列表与日志。', 'warn');
+    if (res && res.ok && !failed) toast(t('extract.done'), 'ok');
+    else toast(t('extract.partial', { n: failed }), 'warn');
   } catch (err) {
-    showAlert($('#extractError'), '提取失败：' + errMsg(err));
-    toast('提取失败：' + errMsg(err), 'error');
+    showAlert($('#extractError'), t('extract.fail', { msg: errMsg(err) }));
+    toast(t('extract.fail', { msg: errMsg(err) }), 'error');
   }
 });
 function renderExtractResults(res) {
@@ -536,22 +558,22 @@ function renderExtractResults(res) {
   const results = (res && res.results) || [];
   card.hidden = false;
   if (!results.length) {
-    $('#extractResults').innerHTML = '<p class="empty-note">没有返回结果，请看底部日志。</p>';
+    $('#extractResults').innerHTML = '<p class="empty-note">' + esc(t('extract.noResult')) + '</p>';
     return;
   }
   $('#extractResults').innerHTML = results.map(r => {
     const outputs = (r && r.outputs) || [];
     return '<div class="result-item">' +
       '<div class="result-file">' + esc(baseName(r && r.file)) + ' ' +
-        (r && r.error ? pill('err', '失败') : pill('ok', '完成')) + '</div>' +
+        (r && r.error ? pill('err', t('extract.failed')) : pill('ok', t('extract.finished'))) + '</div>' +
       (r && r.file ? '<div class="row-meta">' + esc(r.file) + '</div>' : '') +
       (r && r.error ? '<p class="result-error">' + esc(r.error) + '</p>' : '') +
       (outputs.length
         ? '<ul class="result-outputs">' + outputs.map(o =>
             '<li><span class="out-path">' + esc(o) + '</span>' +
-            '<button class="btn btn-small btn-ghost" type="button" data-copy-path="' + esc(o) + '">复制路径</button></li>'
+            '<button class="btn btn-small btn-ghost" type="button" data-copy-path="' + esc(o) + '">' + esc(t('extract.copyPath')) + '</button></li>'
           ).join('') + '</ul>'
-        : (r && r.error ? '' : '<p class="muted">无产物路径返回。</p>')) +
+        : (r && r.error ? '' : '<p class="muted">' + esc(t('extract.noOutputs')) + '</p>')) +
       '</div>';
   }).join('');
 }
@@ -561,9 +583,9 @@ document.addEventListener('click', async e => {
   const path = t.dataset.copyPath;
   try {
     await navigator.clipboard.writeText(path);
-    toast('路径已复制。', 'ok');
+    toast(t('extract.copied'), 'ok');
   } catch (err) {
-    toast('复制失败，请手动选中路径复制。', 'warn');
+    toast(t('extract.copyFail'), 'warn');
   }
 });
 
@@ -571,21 +593,21 @@ document.addEventListener('click', async e => {
 $('#btnParseWake').addEventListener('click', async e => {
   if (!requireApi()) return;
   const text = $('#wakeText').value.trim();
-  if (!text) { $('#parseWakeHint').textContent = '请先粘贴唤醒语。'; return; }
+  if (!text) { $('#parseWakeHint').textContent = t('wake.pasteFirst'); return; }
   try {
-    const res = await withLoading(e.currentTarget, () => api.parseWake(text));
+    const res = await withLoading(e.currentTarget, () => desktopApi.parseWake(text));
     const taskId = res && res.taskId;
     if (taskId != null && taskId !== '') {
       $('#taskIdInput').value = String(taskId);
-      $('#parseWakeHint').textContent = '已解析出任务 ID：' + taskId;
-      toast('已解析任务 ID：' + taskId, 'ok');
+      $('#parseWakeHint').textContent = t('wake.parsed', { id: taskId });
+      toast(t('wake.parsedToast', { id: taskId }), 'ok');
     } else {
-      $('#parseWakeHint').textContent = '没能从这段文字解析出任务 ID，请检查后重试，或直接手动填写。';
-      toast('解析不到任务 ID。', 'warn');
+      $('#parseWakeHint').textContent = t('wake.none');
+      toast(t('wake.noneToast'), 'warn');
     }
   } catch (err) {
-    $('#parseWakeHint').textContent = '解析失败：' + errMsg(err);
-    toast('解析失败：' + errMsg(err), 'error');
+    $('#parseWakeHint').textContent = t('wake.fail', { msg: errMsg(err) });
+    toast(t('wake.fail', { msg: errMsg(err) }), 'error');
   }
 });
 
@@ -594,61 +616,59 @@ $('#btnRunTask').addEventListener('click', async e => {
   const taskIdRaw = $('#taskIdInput').value.trim().replace(/^#/, '');
   const summary = $('#taskSummaryInput').value.trim();
   const resultEl = $('#taskResult');
-  if (!taskIdRaw) { toast('请先填写或解析任务 ID。', 'warn'); $('#taskIdInput').focus(); return; }
-  const ok = await confirmModal('确认执行任务 #' + taskIdRaw,
-    '<p>将依次执行：<strong>认领任务 → 串跑剪辑流水线 → 回执完成</strong>。</p>' +
-    '<p>任一步失败会停下报错且不销单，任务可重试。执行过程日志在底部面板实时显示，期间请勿关闭软件。</p>' +
-    (summary ? '<p>回执摘要：' + esc(summary) + '</p>' : ''),
-    '确认执行');
+  if (!taskIdRaw) { toast(t('task.fillId'), 'warn'); $('#taskIdInput').focus(); return; }
+  const ok = await confirmModal(t('task.confirmTitle', { id: taskIdRaw }),
+    t('task.confirmBody') +
+    (summary ? '<p>' + esc(t('task.confirmSummary', { summary })) + '</p>' : ''),
+    t('modal.ok'));
   if (!ok) return;
   resultEl.innerHTML = '';
   setLogExpanded(true);
   try {
     const res = await withLoading(e.currentTarget, () =>
-      api.runTask({ taskId: taskIdRaw, summary }));
+      desktopApi.runTask({ taskId: taskIdRaw, summary }));
     if (res && res.ok === false) {
-      resultEl.innerHTML = '<div class="alert alert-error">任务 #' + esc(taskIdRaw) + ' 未完成' +
-        (res.tail ? '：' + esc(res.tail) : '') + '。未销单，可看日志处理后重试。</div>';
-      toast('任务未完成，未销单。', 'error');
+      resultEl.innerHTML = '<div class="alert alert-error">' + esc(t('task.notDone', {
+        id: taskIdRaw, tail: res.tail ? '：' + res.tail : '' })) + '</div>';
+      toast(t('task.notDoneToast'), 'error');
     } else {
-      resultEl.innerHTML = '<div class="alert alert-ok">任务 #' + esc(taskIdRaw) + ' 已执行并回执。成片到「成片管理」查看。</div>';
-      toast('任务 #' + taskIdRaw + ' 执行完成。', 'ok');
+      resultEl.innerHTML = '<div class="alert alert-ok">' + esc(t('task.done', { id: taskIdRaw })) + '</div>';
+      toast(t('task.doneToast', { id: taskIdRaw }), 'ok');
       state.outputsLoaded = false;
       refreshStatus(null);
     }
   } catch (err) {
-    resultEl.innerHTML = '<div class="alert alert-error">任务 #' + esc(taskIdRaw) + ' 执行失败：' +
-      esc(errMsg(err)) + '。未销单，可看日志处理后重试。</div>';
-    toast('任务执行失败，未销单。', 'error');
+    resultEl.innerHTML = '<div class="alert alert-error">' + esc(t('task.fail', { id: taskIdRaw, msg: errMsg(err) })) + '</div>';
+    toast(t('task.failToast'), 'error');
   }
 });
 
-const ENGINE_LABELS = {
-  'selftest': '一键自检', 'doctor': 'doctor 体检', 'doctor-full': '深度体检',
-  'setup-aligner': '安装对齐模型', 'update': '更新引擎', 'status': '查看状态',
+const ENGINE_LABEL_KEYS = {
+  'selftest': 'engine.selftest', 'doctor': 'engine.doctor', 'doctor-full': 'engine.doctorFull',
+  'setup-aligner': 'engine.setupAligner', 'update': 'engine.update', 'status': 'engine.status',
 };
 $$('.engine-btn').forEach(btn => btn.addEventListener('click', async () => {
   if (!requireApi()) return;
   const cmd = btn.dataset.engine;
-  const label = ENGINE_LABELS[cmd] || cmd;
+  const label = ENGINE_LABEL_KEYS[cmd] ? t(ENGINE_LABEL_KEYS[cmd]) : cmd;
   const resultEl = $('#engineResult');
   resultEl.innerHTML = '';
   setLogExpanded(true);
   try {
-    const res = await withLoading(btn, () => api.runEngine(cmd));
+    const res = await withLoading(btn, () => desktopApi.runEngine(cmd));
     if (res && res.ok) {
-      resultEl.innerHTML = '<div class="alert alert-ok">' + esc(label) + '完成。</div>';
-      toast(label + '完成。', 'ok');
+      resultEl.innerHTML = '<div class="alert alert-ok">' + esc(t('engine.done', { label })) + '</div>';
+      toast(t('engine.doneToast', { label }), 'ok');
       if (cmd === 'update' || cmd === 'setup-aligner') refreshStatus(null);
     } else {
-      resultEl.innerHTML = '<div class="alert alert-warn">' + esc(label) + '未通过（退出码 ' +
-        esc(res && res.exitCode != null ? res.exitCode : '未知') + '）' +
-        (res && res.tail ? '：' + esc(res.tail) : '') + '。详情看底部日志。</div>';
-      toast(label + '未通过，请看日志。', 'warn');
+      resultEl.innerHTML = '<div class="alert alert-warn">' + esc(t('engine.notPassed', {
+        label, code: res && res.exitCode != null ? res.exitCode : t('common.unknown'),
+        tail: res && res.tail ? '：' + res.tail : '' })) + '</div>';
+      toast(t('engine.notPassedToast', { label }), 'warn');
     }
   } catch (err) {
-    resultEl.innerHTML = '<div class="alert alert-error">' + esc(label) + '失败：' + esc(errMsg(err)) + '</div>';
-    toast(label + '失败：' + errMsg(err), 'error');
+    resultEl.innerHTML = '<div class="alert alert-error">' + esc(t('engine.fail', { label, msg: errMsg(err) })) + '</div>';
+    toast(t('engine.failToast', { label, msg: errMsg(err) }), 'error');
   }
 }));
 
@@ -657,7 +677,7 @@ async function loadOutputs(btn) {
   if (!requireApi()) return;
   hideAlert($('#outputsError'));
   try {
-    const items = await withLoading(btn, () => api.listOutputs());
+    const items = await withLoading(btn, () => desktopApi.listOutputs());
     state.outputsLoaded = true;
     const list = Array.isArray(items) ? items : [];
     $('#outputsList').innerHTML = list.length
@@ -665,27 +685,27 @@ async function loadOutputs(btn) {
           '<div class="row-item">' +
             '<div class="row-main"><div class="row-name">' + esc(item.name) + '</div>' +
             '<div class="row-meta">' + esc(item.path) + '</div></div>' +
-            '<span class="tag">' + (item.isDir ? '文件夹' : fmtBytes(item.size)) + '</span>' +
+            '<span class="tag">' + (item.isDir ? esc(t('outputs.folder')) : fmtBytes(item.size)) + '</span>' +
             '<span class="tag">' + esc(fmtTime(item.mtime)) + '</span>' +
-            '<button class="btn btn-small" type="button" data-open-output="' + esc(item.path) + '">打开</button>' +
-            '<button class="btn btn-small btn-ghost" type="button" data-reveal-output="' + esc(item.path) + '">定位文件</button>' +
+            '<button class="btn btn-small" type="button" data-open-output="' + esc(item.path) + '">' + esc(t('outputs.open')) + '</button>' +
+            '<button class="btn btn-small btn-ghost" type="button" data-reveal-output="' + esc(item.path) + '">' + esc(t('outputs.reveal')) + '</button>' +
           '</div>'
         ).join('') + '</div>'
-      : '<p class="empty-note">输出目录暂无文件。剪辑任务完成后的成片会出现在这里。</p>';
+      : '<p class="empty-note">' + esc(t('outputs.empty')) + '</p>';
   } catch (e) {
-    showAlert($('#outputsError'), '读取输出目录失败：' + errMsg(e));
-    $('#outputsList').innerHTML = '<p class="empty-note">列表加载失败。</p>';
+    showAlert($('#outputsError'), t('outputs.readFail', { msg: errMsg(e) }));
+    $('#outputsList').innerHTML = '<p class="empty-note">' + esc(t('outputs.loadFail')) + '</p>';
   }
 }
 $('#btnRefreshOutputs').addEventListener('click', e => loadOutputs(e.currentTarget));
 $('#btnOpenOutputDir').addEventListener('click', async e => {
   if (!requireApi()) return;
   const dir = state.status && state.status.outputDir;
-  if (!dir) { toast('尚未配置输出目录，请先在设置页填写。', 'warn'); return; }
+  if (!dir) { toast(t('outputs.noDir'), 'warn'); return; }
   try {
-    await withLoading(e.currentTarget, () => api.openPath(dir));
+    await withLoading(e.currentTarget, () => desktopApi.openPath(dir));
   } catch (err) {
-    toast('打开输出文件夹失败：' + errMsg(err), 'error');
+    toast(t('outputs.openDirFail', { msg: errMsg(err) }), 'error');
   }
 });
 document.addEventListener('click', async e => {
@@ -696,9 +716,9 @@ document.addEventListener('click', async e => {
   const btn = openBtn || revealBtn;
   const path = openBtn ? openBtn.dataset.openOutput : revealBtn.dataset.revealOutput;
   try {
-    await withLoading(btn, () => openBtn ? api.openPath(path) : api.revealPath(path));
+    await withLoading(btn, () => openBtn ? desktopApi.openPath(path) : desktopApi.revealPath(path));
   } catch (err) {
-    toast((openBtn ? '打开' : '定位') + '失败：' + errMsg(err), 'error');
+    toast(t(openBtn ? 'outputs.openFail' : 'outputs.revealFail', { msg: errMsg(err) }), 'error');
   }
 });
 
@@ -708,14 +728,19 @@ async function loadSettings(btn) {
   hideAlert($('#settingsError'));
   hideAlert($('#settingsOk'));
   try {
-    const s = await withLoading(btn, () => api.getSettings());
+    const s = await withLoading(btn, () => desktopApi.getSettings());
     state.settings = s || {};
     state.settingsLoaded = true;
     $('#settingWorkbenchUrl').value = state.settings.workbenchUrl || '';
     $('#settingOutputDir').value = state.settings.outputDir || '';
     $('#settingUpdateRepo').value = state.settings.updateRepo || '';
+    if (i18n && i18n.normalize(state.settings.language) !== i18n.getLang()) {
+      applyLanguage(state.settings.language);
+    } else if ($('#settingLanguage')) {
+      $('#settingLanguage').value = i18n ? i18n.getLang() : 'zh';
+    }
   } catch (e) {
-    showAlert($('#settingsError'), '读取设置失败：' + errMsg(e));
+    showAlert($('#settingsError'), t('settings.readFail', { msg: errMsg(e) }));
   }
 }
 $('#btnReloadSettings').addEventListener('click', e => loadSettings(e.currentTarget));
@@ -723,13 +748,13 @@ $('#btnReloadSettings').addEventListener('click', e => loadSettings(e.currentTar
 $('#btnPickOutputDir').addEventListener('click', async e => {
   if (!requireApi()) return;
   try {
-    const path = await withLoading(e.currentTarget, () => api.pickFolder());
+    const path = await withLoading(e.currentTarget, () => desktopApi.pickFolder());
     if (path) {
       $('#settingOutputDir').value = path;
-      toast('已选择输出目录，记得点「保存设置」。');
+      toast(t('settings.pickedDir'));
     }
   } catch (err) {
-    toast('选择文件夹失败：' + errMsg(err), 'error');
+    toast(t('settings.pickFolderFail', { msg: errMsg(err) }), 'error');
   }
 });
 
@@ -741,42 +766,53 @@ $('#btnSaveSettings').addEventListener('click', async e => {
   const outputDir = $('#settingOutputDir').value.trim();
   const updateRepo = $('#settingUpdateRepo').value.trim();
   if (workbenchUrl && !/^https:\/\//i.test(workbenchUrl)) {
-    showAlert($('#settingsError'), '工作台网址必须以 https:// 开头。');
+    showAlert($('#settingsError'), t('settings.urlHttps'));
     $('#settingWorkbenchUrl').focus();
     return;
   }
   if (updateRepo && !/^[^/\s]+\/[^/\s]+$/.test(updateRepo)) {
-    showAlert($('#settingsError'), '更新仓库格式应为 owner/repo，或留空恢复默认更新源。');
+    showAlert($('#settingsError'), t('settings.repoFormat'));
     $('#settingUpdateRepo').focus();
     return;
   }
   try {
     const saved = await withLoading(e.currentTarget, () =>
-      api.saveSettings({ workbenchUrl, outputDir, updateRepo }));
-    state.settings = (saved && saved.settings) || saved || { workbenchUrl, outputDir, updateRepo };
+      desktopApi.saveSettings({ workbenchUrl, outputDir, updateRepo, language: $('#settingLanguage').value }));
+    state.settings = (saved && saved.settings) || saved || { workbenchUrl, outputDir, updateRepo, language: $('#settingLanguage').value };
     if (state.settings.updateRepo) $('#settingUpdateRepo').value = state.settings.updateRepo;
     state.outputsLoaded = false;
-    showAlert($('#settingsOk'), '设置已保存。' + (updateRepo ? '' : '更新仓库已恢复默认更新源。'));
-    toast('设置已保存。', 'ok');
+    showAlert($('#settingsOk'), t('settings.saved') + (updateRepo ? '' : t('settings.savedDefaultRepo')));
+    toast(t('settings.saved'), 'ok');
     await refreshStatus(null);
   } catch (err) {
-    showAlert($('#settingsError'), '保存失败：' + errMsg(err));
-    toast('保存设置失败：' + errMsg(err), 'error');
+    showAlert($('#settingsError'), t('settings.saveFail', { msg: errMsg(err) }));
+    toast(t('settings.saveFailToast', { msg: errMsg(err) }), 'error');
+  }
+});
+
+$('#settingLanguage').addEventListener('change', async e => {
+  const lang = e.currentTarget.value;
+  applyLanguage(lang); // 即时生效，不需重启
+  if (!desktopApi) return;
+  try {
+    const saved = await desktopApi.saveSettings({ language: lang });
+    state.settings = (saved && saved.settings) || saved || state.settings;
+    toast(t('settings.languageSaved'), 'ok');
+  } catch (err) {
+    toast(t('settings.saveFailToast', { msg: errMsg(err) }), 'error');
   }
 });
 
 $('#btnUnbindToken').addEventListener('click', async e => {
   if (!requireApi()) return;
-  const ok = await confirmModal('解绑令牌',
-    '<p>解绑后剪辑任务与引擎命令将不可用，需要重新走向导绑定才能恢复。确定解绑吗？</p>',
-    '确认解绑');
+  const ok = await confirmModal(t('token.unbindTitle'), t('token.unbindBody'), t('token.unbindOk'));
   if (!ok) return;
   try {
-    await withLoading(e.currentTarget, () => api.unbindToken());
-    toast('令牌已解绑。', 'ok');
+    await withLoading(e.currentTarget, () => desktopApi.unbindToken());
+    toast(t('token.unboundToast'), 'ok');
     await refreshStatus(null);
   } catch (err) {
-    toast('解绑失败：' + errMsg(err), 'error');
+    toast(t('token.unbindFail', { msg: errMsg(err) }), 'error');
   }
 });
 
@@ -786,27 +822,27 @@ $('#btnCheckUpdate').addEventListener('click', async e => {
   resultEl.innerHTML = '';
   $('#btnDownloadUpdate').hidden = true;
   try {
-    const res = await withLoading(e.currentTarget, () => api.checkUpdate());
+    const res = await withLoading(e.currentTarget, () => desktopApi.checkUpdate());
     if (!res || !res.configured) {
-      resultEl.innerHTML = '<div class="alert alert-warn">待配置更新源：请先在上方填写更新仓库（owner/repo）并保存，再检查更新。</div>';
+      resultEl.innerHTML = '<div class="alert alert-warn">' + esc(t('update.pendingSource')) + '</div>';
       return;
     }
     if (res.hasUpdate) {
       const assetName = res.asset && (res.asset.name || res.asset);
-      resultEl.innerHTML = '<div class="alert alert-ok">发现新版本 ' + esc(res.latest || '') +
-        '（当前 ' + esc(res.current || '未知') + '）' +
-        (assetName ? '，安装包：' + esc(assetName) : '') + '。</div>';
+      resultEl.innerHTML = '<div class="alert alert-ok">' + esc(t('update.found', {
+        latest: res.latest || '', current: res.current || t('common.unknown'),
+        asset: assetName ? t('update.asset', { name: assetName }) : '' })) + '</div>';
       $('#btnDownloadUpdate').hidden = false;
     } else {
-      resultEl.innerHTML = '<div class="alert alert-ok">已是最新版本（当前 ' +
-        esc(res.current || res.latest || '未知') + '）。</div>';
+      resultEl.innerHTML = '<div class="alert alert-ok">' + esc(t('update.latest', {
+        current: res.current || res.latest || t('common.unknown') })) + '</div>';
     }
     if (res.note) {
       resultEl.innerHTML += '<p class="muted">' + esc(res.note) + '</p>';
     }
   } catch (err) {
-    resultEl.innerHTML = '<div class="alert alert-error">检查更新失败：' + esc(errMsg(err)) + '</div>';
-    toast('检查更新失败：' + errMsg(err), 'error');
+    resultEl.innerHTML = '<div class="alert alert-error">' + esc(t('update.checkFail', { msg: errMsg(err) })) + '</div>';
+    toast(t('update.checkFail', { msg: errMsg(err) }), 'error');
   }
 });
 $('#btnDownloadUpdate').addEventListener('click', async e => {
@@ -814,29 +850,28 @@ $('#btnDownloadUpdate').addEventListener('click', async e => {
   const resultEl = $('#updateResult');
   setLogExpanded(true);
   try {
-    const res = await withLoading(e.currentTarget, () => api.downloadUpdate());
-    resultEl.innerHTML = '<div class="alert alert-ok">更新包已下载并通过 SHA256 校验：' +
-      esc((res && res.path) || '') + '。请手动运行安装（自动安装待真机验证，软件不会自动执行）。</div>';
-    toast('更新包下载完成，请手动安装。', 'ok');
+    const res = await withLoading(e.currentTarget, () => desktopApi.downloadUpdate());
+    resultEl.innerHTML = '<div class="alert alert-ok">' + esc(t('update.downloaded', { path: (res && res.path) || '' })) + '</div>';
+    toast(t('update.downloadToast'), 'ok');
   } catch (err) {
-    resultEl.innerHTML = '<div class="alert alert-error">下载更新失败：' + esc(errMsg(err)) + '</div>';
-    toast('下载更新失败：' + errMsg(err), 'error');
+    resultEl.innerHTML = '<div class="alert alert-error">' + esc(t('update.downloadFail', { msg: errMsg(err) })) + '</div>';
+    toast(t('update.downloadFail', { msg: errMsg(err) }), 'error');
   }
 });
 
 /* ---------------- 初始化 ---------------- */
 renderExtractFiles();
 setWizardStep(1);
-if (!api) {
-  showAlert($('#homeError'), '未检测到桌面端接口（window.api），请在 ReelsStudio 桌面客户端里打开本页。');
-  $('#sideStatus').textContent = '接口未接入';
+if (!desktopApi) {
+  showAlert($('#homeError'), t('common.noApi'));
+  $('#sideStatus').textContent = t('init.sideNoApi');
 } else {
-  refreshStatus(null).then(() => {
+  loadSettings(null).then(() => refreshStatus(null)).then(() => {
     if (state.status && state.status.env) {
       $('#wizardEnv').innerHTML = envRows(state.status.env);
     }
     if (state.status && !state.status.wizardDone) {
-      toast('首次使用建议先走一遍「首次向导」。', 'warn');
+      toast(t('init.firstWizard'), 'warn');
     }
   });
 }
