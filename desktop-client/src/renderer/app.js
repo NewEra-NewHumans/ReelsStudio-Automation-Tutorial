@@ -232,6 +232,12 @@ function renderStatus() {
       : pill('idle', t('st.pendingUpdateSource')) + ' <span class="muted">' + esc(t('st.fillRepoHint')) + '</span>') +
     kv(t('st.outputDir'), s.outputDir ? esc(s.outputDir) : pill('warn', t('st.notConfigured')));
   $('#btnOpenEngineDir').disabled = !engine.dir;
+  const langSel = $('#localLanguage');
+  if (langSel && Array.isArray(s.targetLanguages) && !langSel.options.length) {
+    langSel.innerHTML = s.targetLanguages.map(l =>
+      '<option value="' + esc(l.code) + '">' + esc(l.label) + (l.subtitleLibraryPending ? '（字幕库待补）' : '') + '</option>').join('');
+    langSel.value = 'my';
+  }
 
   // 最近任务（结构以主进程为准，做宽容渲染）
   const tasks = Array.isArray(s.recentTasks) ? s.recentTasks : [];
@@ -344,16 +350,22 @@ $('#btnWizardOpenWorkbench').addEventListener('click', e => openWorkbench(e.curr
 
 async function openPluginFolder(btn) {
   if (!requireApi()) return;
-  const folder = state.status && state.status.plugin && state.status.plugin.folder;
-  if (!folder) { toast(t('plugin.folderUnknown'), 'warn'); return; }
   try {
-    await withLoading(btn, () => desktopApi.openPath(folder));
+    const res = await withLoading(btn, () => desktopApi.openPluginFolder());
+    if (res && res.via === 'showItemInFolder') toast(t('plugin.openFail', { msg: res.path }), 'warn');
   } catch (e) {
     toast(t('plugin.openFail', { msg: errMsg(e) }), 'error');
   }
 }
 $('#btnOpenPluginFolder').addEventListener('click', e => openPluginFolder(e.currentTarget));
 $('#btnOpenPluginFolder2').addEventListener('click', e => openPluginFolder(e.currentTarget));
+async function copyPluginFolder() {
+  const folder = state.status && state.status.plugin && state.status.plugin.folder;
+  if (!folder) { toast(t('plugin.folderUnknown'), 'warn'); return; }
+  try { await navigator.clipboard.writeText(folder); toast(t('plugin.copied') + ': ' + folder, 'ok'); }
+  catch (_) { toast(folder, 'warn'); }
+}
+['btnCopyPluginFolder', 'btnCopyPluginFolder2'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('click', copyPluginFolder); });
 
 $('#btnOpenEngineDir').addEventListener('click', async e => {
   if (!requireApi()) return;
@@ -931,7 +943,7 @@ function renderLocalTasks(tasks) {
   const el = $('#localTaskList'); if (!el) return;
   el.innerHTML = (tasks && tasks.length)
     ? '<div class="rows">' + tasks.map(x => '<div class="row-item"><div class="row-main"><div class="row-name">' +
-      esc(x.title) + '</div><div class="row-meta">' + esc(x.line) + ' · ' + esc(x.status) + ' · ' + esc(x.id) + '</div></div>' +
+      esc(x.title) + '</div><div class="row-meta">' + esc(x.line) + ' · ' + esc(x.language || 'my') + ' · ' + esc(x.status) + ' · ' + esc(x.id) + '</div></div>' +
       '<button class="btn btn-small" data-local-pick="' + esc(x.id) + '" type="button">' + esc(t('local.run')) + '</button></div>').join('') + '</div>'
     : '';
   el.querySelectorAll('[data-local-pick]').forEach(b => b.addEventListener('click', () => { currentLocalTaskId = b.dataset.localPick; runLocal(); }));
@@ -954,7 +966,7 @@ if ($('#btnCreateLocal')) $('#btnCreateLocal').addEventListener('click', async e
   if (!requireApi()) return;
   try {
     const task = await withLoading(e.currentTarget, () => desktopApi.createLocalTask({
-      line: $('#localLine').value, title: $('#localTitle').value.trim(),
+      line: $('#localLine').value, language: ($('#localLanguage') && $('#localLanguage').value) || 'my', title: $('#localTitle').value.trim(),
       script: $('#localScript').value,
       materials: $('#localMaterials').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean),
     }));
@@ -1008,11 +1020,48 @@ async function loadModels() {
       kv(t('models.source'), esc(m.source)) +
       kv(t('models.hardware'), esc(m.hardware)) +
       kv(t('models.runtime'), esc(m.runtime)) +
+      (m.licenseWarning ? '<div class="alert alert-warn">' + esc(m.licenseWarning) + '</div>' : '') +
       (m.files || []).map(f => kv(f.name, 'SHA256 ' + esc(String(f.sha256).slice(0, 16)) + '… ' + fmtBytes(f.size))).join('') +
       '<div class="btn-row"><button class="btn btn-primary" data-model-dl="' + esc(m.id) + '" type="button"' +
       (online ? '' : ' disabled') + '>' + esc(t('models.download')) + '</button>' +
       '<button class="btn btn-ghost" data-model-del="' + esc(m.id) + '" type="button">' + esc(t('models.delete')) + '</button></div></div>'
     ).join('');
+    const rtEl = $('#runtimesList');
+    if (rtEl) {
+      rtEl.innerHTML = '<h2>' + esc(t('models.runtimes')) + '</h2>' + (data.runtimes || []).map(r =>
+        '<div class="card"><h2>' + esc(r.name) + ' ' + esc(r.version) + ' ' + pill(r.installed ? 'ok' : 'idle',
+          r.installed ? t('models.installed') : t('models.notInstalled')) + '</h2>' +
+        kv(t('models.source'), esc(r.source)) + kv('License', esc(r.license)) +
+        (r.package ? kv(r.package.file, fmtBytes(r.package.size) + ' · SHA256 ' + esc(r.package.sha256.slice(0, 16)) + '…') : '') +
+        (r.unavailableNote ? '<div class="alert alert-warn">' + esc(r.unavailableNote) + '</div>' : '') +
+        (r.installed ? kv(t('models.runtimePath'), esc(r.executable || r.dir)) + kv(t('models.runtimeDisk'), fmtBytes(r.diskSize)) : '') +
+        '<div class="btn-row"><button class="btn btn-primary" data-rt-dl="' + esc(r.id) + '" type="button"' +
+        ((online && r.package) ? '' : ' disabled') + '>' + esc(r.installed ? t('models.runtimeReinstall') : t('models.download')) + '</button>' +
+        '<button class="btn" data-rt-import="' + esc(r.id) + '" type="button">' + esc(t('models.runtimeImport')) + '</button>' +
+        '<button class="btn btn-ghost" data-rt-del="' + esc(r.id) + '" type="button">' + esc(t('models.delete')) + '</button></div></div>'
+      ).join('');
+      $$('[data-rt-dl]').forEach(b => b.addEventListener('click', async () => {
+        setLogExpanded(true);
+        try { await withLoading(b, () => desktopApi.downloadRuntime(b.dataset.rtDl)); loadModels(); }
+        catch (err) { toast(errMsg(err), 'error'); }
+      }));
+      $$('[data-rt-import]').forEach(b => b.addEventListener('click', async () => {
+        try {
+          const file = await desktopApi.pickPackageFile(); if (!file) return;
+          let res = await desktopApi.importRuntime(b.dataset.rtImport, file, {});
+          if (res && !res.ok && res.needsConfirm) {
+            const ok = await confirmModal(t('models.runtimeImport'), esc(res.message), t('modal.ok'));
+            if (!ok) return;
+            res = await desktopApi.importRuntime(b.dataset.rtImport, file, { confirmUnverified: true });
+          }
+          if (res && !res.ok) toast(res.message, 'error'); else { toast(t('models.installed'), 'ok'); loadModels(); }
+        } catch (err) { toast(errMsg(err), 'error'); }
+      }));
+      $$('[data-rt-del]').forEach(b => b.addEventListener('click', async () => {
+        try { await desktopApi.deleteRuntime(b.dataset.rtDel); loadModels(); }
+        catch (err) { toast(errMsg(err), 'error'); }
+      }));
+    }
     $$('[data-model-dl]').forEach(b => b.addEventListener('click', async () => {
       setLogExpanded(true);
       try { await withLoading(b, () => desktopApi.downloadModel(b.dataset.modelDl)); loadModels(); }

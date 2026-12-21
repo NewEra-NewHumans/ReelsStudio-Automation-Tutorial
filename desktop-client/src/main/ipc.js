@@ -10,7 +10,8 @@ const { engineInfo, runHarness, verifyTokenWithWhoami } = require('./engine');
 const { extractFiles } = require('./extract');
 const updater = require('./updater');
 const { createOffline } = require('./offline');
-const { canUseNetwork } = require('../lib/offline');
+const { canUseNetwork, TARGET_LANGUAGES } = require('../lib/offline');
+const { ensurePluginFolder, openFolderWithFallback } = require('./plugin');
 
 /**
  * IPC 契约实现（见 CONTRACT.md）。全部 handler 失败抛 Error 带中文消息，
@@ -58,9 +59,14 @@ function registerIpc(ctx) {
     return store.loadToken();
   }
 
+  function ensurePlugin() {
+    return ensurePluginFolder(ctx.pluginSourceDir, ctx.pluginFolder);
+  }
   function allowedRoots() {
     const settings = store.getSettings();
-    return [settings.outputDir, ctx.engineDir, ctx.pluginFolder, ctx.updatesDir];
+    return [settings.outputDir, ctx.engineDir, ctx.pluginFolder, ctx.updatesDir,
+      path.join(ctx.userDataDir, 'runtimes'), path.join(ctx.userDataDir, 'models'),
+      path.join(ctx.userDataDir, 'local-tasks'), path.join(ctx.userDataDir, 'handoff')];
   }
 
   // ---------- 状态 / 环境 ----------
@@ -72,11 +78,14 @@ function registerIpc(ctx) {
       version: ctx.version,
       workbenchUrl: settings.workbenchUrl,
       tokenBound: store.tokenBoundSync(),
-      plugin: {
-        folder: ctx.pluginFolder,
+      plugin: (() => { const info = ensurePlugin(); return {
+        folder: ctx.pluginFolder, manifestOk: info.manifestOk, version: info.version,
         online: null,
-        note: '待接入：桌面端检测不到 Chrome 插件在线状态，请在 Chrome 扩展页确认已加载该文件夹。',
-      },
+        note: info.manifestOk
+          ? '待接入：桌面端检测不到 Chrome 插件在线状态，请在 Chrome 扩展页确认已加载该文件夹。'
+          : '插件 manifest 异常：' + info.manifestError,
+      }; })(),
+      targetLanguages: TARGET_LANGUAGES,
       env: publicEnv(env),
       engine: { installed: engine.installed, version: engine.version, dir: engine.dir },
       updateRepo: settings.updateRepo,
@@ -364,9 +373,8 @@ function registerIpc(ctx) {
     if (['.exe', '.bat', '.cmd', '.lnk', '.scr', '.msi', '.ps1', '.sh', '.command', '.app', '.com', '.vbs', '.js', '.jar'].includes(ext)) {
       throw new Error('出于安全原因，软件内不直接运行可执行文件；请用「定位」在文件夹中确认后再手动打开。');
     }
-    const error = await shell.openPath(real);
-    if (error) throw new Error(`打开失败：${error}`);
-    return { ok: true };
+    if (real === path.resolve(ctx.pluginFolder)) ensurePlugin();
+    return openFolderWithFallback(shell, real);
   });
 
   handle('revealPath', async (target) => {
@@ -427,6 +435,14 @@ function registerIpc(ctx) {
   handle('listModels', async () => offline.listModels());
   handle('downloadModel', async (id) => { assertString(id, 'id', { max: 128 }); assertMuseMode('在线下载模型', 'modelDownload'); return offline.downloadModel(id); });
   handle('deleteModel', async (id) => { assertString(id, 'id', { max: 128 }); return offline.deleteModel(id); });
+  handle('listRuntimes', async () => offline.runtimes.listRuntimes());
+  handle('downloadRuntime', async (id) => { assertString(id, 'id', { max: 128 }); assertMuseMode('在线下载运行时', 'modelDownload'); return offline.runtimes.downloadRuntime(id); });
+  handle('importRuntime', async (id, file, opts) => {
+    assertString(id, 'id', { max: 128 }); assertString(file, 'file', { max: 8192 });
+    return offline.runtimes.importRuntime(id, file, { confirmUnverified: !!(opts && opts.confirmUnverified) });
+  });
+  handle('deleteRuntime', async (id) => { assertString(id, 'id', { max: 128 }); return offline.runtimes.deleteRuntime(id); });
+  handle('openPluginFolder', async () => { ensurePlugin(); return openFolderWithFallback(shell, ctx.pluginFolder); });
   handle('pickPackageFile', async () => {
     const win = ctx.getWindow && ctx.getWindow();
     const result = await dialog.showOpenDialog(win || undefined, {

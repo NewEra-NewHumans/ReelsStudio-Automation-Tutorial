@@ -9,6 +9,32 @@ const { assertSafeEntryName } = require('./zip');
 const MODES = ['offline', 'muse'];
 const DEFAULT_MODE = 'offline';
 const LINES = ['selfmedia', 'talking', 'prayer'];
+/** 目标语种（工作台截图 11 种 + 新增菲律宾语 = 12 种）。subtitleLibraryPending 为截图标注待补。 */
+const TARGET_LANGUAGES=[
+ {code:'en',label:'英语 (English) (EN)'},{code:'es',label:'西班牙语 (Español) (ES)'},
+ {code:'fr',label:'法语 (Français) (FR)'},{code:'hi',label:'印地语 (हिन्दी) (HI)',subtitleLibraryPending:true},
+ {code:'km',label:'高棉语 (ខ្មែរ) (KM)',subtitleLibraryPending:true},{code:'lo',label:'老挝语 (ລາວ) (LO)',subtitleLibraryPending:true},
+ {code:'my',label:'缅甸语 (မြန်မာ) (MY)'},{code:'ne',label:'尼泊尔语 (नेपाली) (NE)',subtitleLibraryPending:true},
+ {code:'pt',label:'葡萄牙语 (Português) (PT)'},{code:'th',label:'泰语 (ไทย) (TH)'},
+ {code:'vi',label:'越南语 (Tiếng Việt) (VI)'},{code:'fil',label:'菲律宾语 (Filipino) (FIL)'},
+];
+/** 语种归一：tl/fil-PH/tl-PH/tagalog/filipino -> fil；其余取主标签小写。 */
+function normalizeLanguage(raw){
+ const s=String(raw||'').trim().toLowerCase().replace('_','-');
+ if(!s)return 'my';
+ if(['tl','fil','tl-ph','fil-ph','tagalog','filipino'].includes(s))return 'fil';
+ const primary=s.split('-')[0];
+ return TARGET_LANGUAGES.some(l=>l.code===primary)?primary:primary;
+}
+/** ASR/whisper 语言码：菲律宾语 whisper 用 tl。 */
+function asrLanguageCode(code){const c=normalizeLanguage(code);return c==='fil'?'tl':c;}
+/** 渲染字体/TTS 语种提示：菲律宾语拉丁字母用随包拉丁字体，TTS 语种 fil-PH。 */
+function languageRenderProfile(code){
+ const c=normalizeLanguage(code);
+ if(c==='fil')return {code:c,script:'latin',font:'latin-sans',ttsLang:'fil-PH',linebreak:'tagalog-word',maxChars:32};
+ if(c==='my')return {code:c,script:'myanmar',font:'myanmar',ttsLang:'my-MM',linebreak:'burmese',maxChars:23};
+ return {code:c,script:'auto',font:'default',ttsLang:c,linebreak:'word',maxChars:32};
+}
 
 const MEDIA_EXTS = new Set(['mp4','mov','mkv','avi','webm','m4v','mpg','mpeg','wmv','flv','ts','mts','mp3','wav','m4a','aac','flac','ogg','opus','wma','aiff','png','jpg','jpeg','gif','webp','bmp','tif','tiff','heic','heif','avif']);
 const TEXT_EXTS = new Set(['txt','md','tsv','csv','json','srt','vtt','xml','setting','ini','yaml','yml','log']);
@@ -46,6 +72,7 @@ function sanitizeTaskForSync(task){
     id:String(task.id||''),line:LINES.includes(task.line)?task.line:'selfmedia',
     title:String(task.title||'').slice(0,200),status:String(task.status||''),
     materialNames:Array.isArray(task.materials)?task.materials.map(redactLocalPath):[],
+    language:normalizeLanguage(task.language||task.targetLanguage||'my'),
     createdAt:task.createdAt||null,updatedAt:task.updatedAt||null,
   };
 }
@@ -66,7 +93,9 @@ function validateLocalTask(input){
     if(/^\\\\/.test(m))throw new Error('不支持网络共享（UNC）素材路径，请先复制到本机');
     if(/^https?:\/\//i.test(m))throw new Error('素材必须是本机文件，不接受网络地址（媒体不联网）');
   }
-  return {line,title,script,materials:materials.slice()};
+  const language=normalizeLanguage(input.language||input.targetLanguage||'my');
+  if(!TARGET_LANGUAGES.some(l=>l.code===language))throw new Error('目标语种不支持：'+language+'（可选 '+TARGET_LANGUAGES.map(l=>l.code).join('/')+'）');
+  return {line,title,script,materials:materials.slice(),language};
 }
 
 /** 交接包清单 schema：kind=handoff|result，files 每项 {name,sha256,size}，且过媒体拦截。 */
@@ -96,7 +125,8 @@ function validateLocalTaskLoose(t){
   // 清单里的任务只带说明与脱敏素材名，不带本机完整路径
   if(!t||typeof t!=='object')return null;
   return {id:String(t.id||'').slice(0,64),line:LINES.includes(t.line)?t.line:'selfmedia',
-    title:String(t.title||'').slice(0,200),materialNames:Array.isArray(t.materialNames)?t.materialNames.map(redactLocalPath).slice(0,100):[]};
+    title:String(t.title||'').slice(0,200),language:normalizeLanguage(t.language||t.targetLanguage||'my'),
+    materialNames:Array.isArray(t.materialNames)?t.materialNames.map(redactLocalPath).slice(0,100):[]};
 }
 
 /** 更新包清单校验：{format:'reelsstudio-update-v1',version,files:[{name,sha256,size}]} */
@@ -139,7 +169,7 @@ const MODEL_CATALOG=[
   files:[{name:'DeepFilterNet3_onnx.tar.gz',size:7983136,sha256:'c94d91f70911001c946e0fabb4aa9adc37045f45a03b56008cb0c8244cb63616',
    url:'https://raw.githubusercontent.com/Rikorose/DeepFilterNet/978576aa8400552a4ce9730838c635aa30db5e61/models/DeepFilterNet3_onnx.tar.gz'}],
   source:'github.com/Rikorose/DeepFilterNet（官方仓库 v0.5.6）',hardware:'CPU 即可，内存 2GB+；需 deep-filter 运行时，缺失时用 FFmpeg 本地降噪回退（非 AI，已标注）',
-  runtime:'deep-filter（待安装）',license:'MIT OR Apache-2.0'},
+  runtime:'deep-filter（模型管理页一键安装运行时）',license:'MIT OR Apache-2.0'},
  {id:'vad-silero',group:'vad',name:'Silero VAD 语音活动检测',
   files:[{name:'silero-vad/model.onnx',size:2243022,sha256:'a4a068cd6cf1ea8355b84327595838ca748ec29a25bc91fc82e6c299ccdc5808',
    url:'https://huggingface.co/onnx-community/silero-vad/resolve/main/onnx/model.onnx'}],
@@ -153,12 +183,12 @@ const MODEL_CATALOG=[
     url:'https://huggingface.co/onnx-community/mms-300m-1130-forced-aligner-ONNX/resolve/main/vocab.json'}],
   source:'huggingface.co/onnx-community/mms-300m-1130-forced-aligner-ONNX（引擎既有清单）',
   hardware:'CPU 可跑，内存 4GB+ 建议；需 Python onnxruntime',runtime:'onnxruntime（Python 包）',
-  license:'CC-BY-NC-4.0（非商用，商用前须确认）'},
+  license:'CC-BY-NC-4.0（非商用，商用前须确认）',licenseWarning:'⚠️ MMS 模型为 CC-BY-NC-4.0 非商用许可：商用前须确认授权，不要擅自替换模型。'},
  {id:'asr-whisper-small',group:'asr',name:'Whisper small 多语言 ASR（ggml，含缅语 my）',
   files:[{name:'ggml-small.bin',size:487601967,sha256:'1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b',
    url:'https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin'}],
   source:'huggingface.co/ggerganov/whisper.cpp（whisper.cpp 官方模型仓）',
-  hardware:'CPU 可跑，内存 2GB+；缅语准确率待真机验证',runtime:'whisper-cli（待安装）',license:'MIT'},
+  hardware:'CPU 可跑，内存 2GB+；缅语准确率待真机验证',runtime:'whisper-cli（Windows 一键安装；macOS 官方无 CLI 包，待确认/可导入）',license:'MIT'},
  {id:'llm-qwen25-7b',group:'llm',name:'Qwen2.5-7B-Instruct Q4_K_M 本地 LLM（Stage B）',
   files:[
    {name:'qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf',size:3993201344,sha256:'dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db',
@@ -166,7 +196,7 @@ const MODEL_CATALOG=[
    {name:'qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf',size:689872288,sha256:'539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a',
     url:'https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/resolve/main/qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf'}],
   source:'huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF（Qwen 官方）',
-  hardware:'内存 8GB+ 建议（8GB 显存或统一内存更佳）；纯 CPU 可跑但慢',runtime:'llama-cli（待安装）',license:'Apache-2.0'},
+  hardware:'内存 8GB+ 建议（8GB 显存或统一内存更佳）；纯 CPU 可跑但慢',runtime:'llama-cli（模型管理页一键安装运行时）',license:'Apache-2.0'},
 ];
 
 /** 联网调用盘点（逐项处置）：offline=纯离线模式是否触发。 */
@@ -196,6 +226,6 @@ function canUseNetwork(settings,feature){
   if(feature==='autoUpdate'&&st.onlineUpdateCheck!==true)return {ok:false,reason:'sub-off',message:'「自动检查更新」子开关未开启'};
   return {ok:true,reason:'online',message:'联网协同已开启'};
 }
-module.exports={canUseNetwork,MODES,DEFAULT_MODE,LINES,MEDIA_EXTS,TEXT_EXTS,extOf,isMediaFile,isTextFile,isExecutableFile,
+module.exports={canUseNetwork,MODES,DEFAULT_MODE,LINES,TARGET_LANGUAGES,normalizeLanguage,asrLanguageCode,languageRenderProfile,MEDIA_EXTS,TEXT_EXTS,extOf,isMediaFile,isTextFile,isExecutableFile,
  auditHandoffEntries,redactLocalPath,sanitizeTaskForSync,validateLocalTask,validatePackageManifest,
  validateUpdateManifest,checkUpdateVersion,parseVersionFromFilename,parseSha256Sums,MODEL_CATALOG,NETWORK_INVENTORY};

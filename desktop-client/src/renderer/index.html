@@ -165,6 +165,7 @@
           <p class="muted" data-i18n="wizard.pluginNote">注意：插件在线状态暂时检测不到（待接入），装好后请在浏览器里确认插件图标出现。</p>
           <div class="btn-row">
             <button class="btn" id="btnOpenPluginFolder" type="button" data-i18n="wizard.openPluginFolder">打开插件文件夹</button>
+            <button class="btn btn-ghost" id="btnCopyPluginFolder" type="button" data-i18n="plugin.copyPath">复制插件路径</button>
             <button class="btn btn-ghost" data-wizard-next="3" type="button" data-i18n="common.prev">上一步</button>
             <button class="btn btn-primary" data-wizard-next="5" type="button" data-i18n="wizard.loadedNext">已加载，下一步</button>
           </div>
@@ -254,9 +255,12 @@
                 <option value="talking" data-i18n="local.lineTalk">口播线</option>
                 <option value="prayer" data-i18n="local.linePrayer">祷告词线</option>
               </select></label>
+            <label class="field"><span data-i18n="local.language">目标语种</span>
+              <select id="localLanguage"></select></label>
             <label class="field"><span data-i18n="local.taskTitle">任务标题</span>
               <input type="text" id="localTitle" autocomplete="off"></label>
           </div>
+          <p class="muted" data-i18n="local.languageHint">含菲律宾语 (Filipino) (FIL)。</p>
           <label class="field"><span data-i18n="local.script">文案（纯文本）</span>
             <textarea id="localScript" rows="4"></textarea></label>
           <label class="field"><span data-i18n="local.materials">本机素材路径（每行一个）</span>
@@ -365,6 +369,7 @@
           <p class="page-desc" data-i18n="models.desc">模型联网下载一次，之后完全离线。</p>
         </div></header>
         <div id="modelsOfflineHint" class="alert alert-warn" hidden data-i18n="models.offlineHint">当前离线本地：在线下载模型已停用。</div>
+        <div id="runtimesList"></div>
         <div id="modelsList"><p class="muted" data-i18n="common.loading">加载中…</p></div>
       </section>
 
@@ -438,6 +443,7 @@
           <p class="muted" data-i18n="settings.pluginNote">在 Chrome 扩展页开启开发者模式，加载已解压的扩展程序，必须选这个文件夹本身。插件在线状态暂时检测不到（待接入）。</p>
           <div class="btn-row">
             <button class="btn" id="btnOpenPluginFolder2" type="button" data-i18n="settings.openPluginFolder">打开插件文件夹</button>
+          <button class="btn btn-ghost" id="btnCopyPluginFolder2" type="button" data-i18n="plugin.copyPath">复制插件路径</button>
           </div>
         </div>
 

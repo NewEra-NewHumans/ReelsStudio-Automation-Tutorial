@@ -19,6 +19,7 @@ def main() -> int:
     ap.add_argument("--transcript-file", default="")
     ap.add_argument("--out-json", default="")
     ap.add_argument("--min-sim", type=float, default=0.55)
+    ap.add_argument("--runtime-dir", default="", help="userData/runtimes 目录")
     args = ap.parse_args()
     script_text = Path(args.script).read_text(encoding="utf-8", errors="ignore")
     transcript = ""
@@ -28,7 +29,14 @@ def main() -> int:
     else:
         model_dir = Path(args.model_dir) if args.model_dir else None
         model = model_dir / "ggml-small.bin" if model_dir else None
-        cli = shutil.which("whisper-cli") or shutil.which("whisper-cpp")
+        cli = None
+        if args.runtime_dir:
+            root = Path(args.runtime_dir) / "whisper-cli"
+            if root.is_dir():
+                for cand in sorted(root.rglob("whisper-cli*")):
+                    if cand.is_file() and cand.name in ("whisper-cli", "whisper-cli.exe"):
+                        cli = str(cand); break
+        if not cli: cli = shutil.which("whisper-cli") or shutil.which("whisper-cpp")
         if not cli or not model or not model.is_file():
             print("[本地ASR] 待安装：需要 whisper-cli 运行时 + ggml-small.bin 模型（模型管理页下载模型；缅语准确率待真机验证）", file=sys.stderr)
             return 3
@@ -45,7 +53,8 @@ def main() -> int:
                                capture_output=True, text=True)
             if r.returncode != 0:
                 print(f"[本地ASR] 转码失败：{r.stderr[-500:]}", file=sys.stderr); return 3
-            r = subprocess.run([cli, "-m", str(model), "-l", args.lang, "-f", str(wav), "-otxt", "-of", str(Path(td) / "out"), "-nt"],
+            whisper_lang = "tl" if args.lang.lower() in ("fil", "fil-ph", "tl-ph", "tagalog", "filipino") else args.lang
+            r = subprocess.run([cli, "-m", str(model), "-l", whisper_lang, "-f", str(wav), "-otxt", "-of", str(Path(td) / "out"), "-nt"],
                                capture_output=True, text=True)
             txt = Path(td) / "out.txt"
             if r.returncode != 0 or not txt.is_file():

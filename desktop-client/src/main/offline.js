@@ -5,6 +5,7 @@ const fs=require('fs');const path=require('path');const crypto=require('crypto')
 const {createZip,readZipFile,sha256}=require('../lib/zip');
 const offlineLib=require('../lib/offline');
 const {atomicWriteFile,runCommand}=require('./util');
+const {createRuntimes}=require('./runtimes');
 
 function sha256File(file){return new Promise((resolve,reject)=>{const h=crypto.createHash('sha256');
  const s=fs.createReadStream(file);s.on('data',d=>h.update(d));s.on('end',()=>resolve(h.digest('hex')));s.on('error',reject);});}
@@ -14,6 +15,7 @@ function createOffline(ctx){
  const tasksFile=path.join(ctx.userDataDir,'local-tasks.json');
  const modelsDir=path.join(ctx.userDataDir,'models');
  const handoffDir=path.join(ctx.userDataDir,'handoff');
+ const runtimes=createRuntimes({userDataDir:ctx.userDataDir,emitLog:ctx.emitLog,platform:ctx.platform,arch:ctx.arch});
  function readTasks(){try{const d=JSON.parse(fs.readFileSync(tasksFile,'utf8'));return Array.isArray(d)?d:[];}catch(_){return[];}}
  function writeTasks(list){atomicWriteFile(tasksFile,JSON.stringify(list,null,2)+'\n');}
  function listLocalTasks(){return readTasks();}
@@ -59,7 +61,7 @@ function createOffline(ctx){
        if(/\.(mp3|wav|m4a|aac|flac|ogg|mp4|mov|mkv|webm)$/i.test(m)){
          const out=path.join(workDir,path.basename(m).replace(/\.[^.]+$/,'')+'-denoised.wav');
          await runPy('A0 本地降噪 '+offlineLib.redactLocalPath(m),'local_denoise.py',
-           ['--input',m,'--out',out,'--model-dir',modelsDir]);
+           ['--input',m,'--out',out,'--model-dir',modelsDir,'--runtime-dir',runtimes.runtimesDir]);
        }
      }
      // Stage B 本地语义填表（本地 LLM 或规则草稿，明确标注）
@@ -68,7 +70,15 @@ function createOffline(ctx){
        const lines=task.script.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
        fs.writeFileSync(cuesFile,JSON.stringify(lines.map((text,i)=>({index:i+1,text,start_sec:i*3,end_sec:i*3+3})),null,2),'utf8');
        await runPy('Stage B 本地语义填表','local_stage_b.py',
-         ['--cues',cuesFile,'--out-dir',path.join(workDir,'stage-b'),'--video-id',task.id,'--model-dir',modelsDir]);
+         ['--cues',cuesFile,'--out-dir',path.join(workDir,'stage-b'),'--video-id',task.id,'--model-dir',modelsDir,
+          '--runtime-dir',runtimes.runtimesDir,'--lang',task.language||'my']);
+       // 字幕断行（目标语种规则；菲律宾语 Tagalog 按词断行）
+       await runPy('字幕断行','burmese_linebreak.py',['--input',scriptFile,'--lang',task.language||'my']);
+       // 本地 ASR 核对（有音频素材时；缺运行时明确标注待安装，不联网）
+       const audio=media.find(m=>/\.(mp3|wav|m4a|aac|flac|ogg)$/i.test(m));
+       if(audio)await runPy('A2 本地 ASR 核对','local_asr_check.py',
+         ['--audio',audio,'--script',scriptFile,'--model-dir',modelsDir,'--runtime-dir',runtimes.runtimesDir,
+          '--lang',offlineLib.asrLanguageCode(task.language||'my'),'--out-json',path.join(workDir,'asr-check.json')]);
      }else steps.push({label:'Stage B',ok:false,note:'缺文案，未运行'});
    }
    const ok=steps.length>0&&steps.every(s=>s.ok);
@@ -97,10 +107,10 @@ function createOffline(ctx){
        files.push({name:f.name,size:f.size,sha256:f.sha256,url:f.url,installed,sizeOk,shaOk});
      }
      out.push({id:m.id,group:m.group,name:m.name,source:m.source,hardware:m.hardware,runtime:m.runtime,
-       license:m.license,files,installed:files.every(f=>f.installed&&f.sizeOk&&f.shaOk===true),
+       license:m.license,licenseWarning:m.licenseWarning||null,files,installed:files.every(f=>f.installed&&f.sizeOk&&f.shaOk===true),
        totalSize:m.files.reduce((a,f)=>a+f.size,0)});
    }
-   return {modelsDir,models:out,note:'模型只需联网下载一次（点下载时），之后完全离线；下载后校验 SHA256，不符即删除。'};
+   return {modelsDir,models:out,runtimes:runtimes.listRuntimes(),note:'模型与运行时只需联网下载一次（点下载时），之后完全离线；下载后校验 SHA256，不符即删除。离线时可导入本地运行时包。'};
  }
  function downloadHttps(url,dest,expectedSize){
    return new Promise((resolve,reject)=>{
@@ -155,7 +165,7 @@ function createOffline(ctx){
      '# ReelsStudio 离线交接包','',
      '隐私边界：自媒体素材仅本地处理，不上传 Muse/云端。本包不含任何视频/音频/图片媒体，',
      '只含任务说明与下方列明的纯文本。真正的 Muse 是云端服务，需联网时再交给它处理文本部分。','',
-     `- 任务：${task.title}`,`- 线：${task.line}`,`- 素材（仅文件名，媒体留在本机）：${task.materials.map(offlineLib.redactLocalPath).join('、')||'无'}`,'',
+     `- 任务：${task.title}`,`- 线：${task.line}`,`- 目标语种：${task.language||'my'}（language=${task.language||'my'}；工作台服务端下拉若未更新可能不认 fil，本地任务仍可离线跑）`,`- 素材（仅文件名，媒体留在本机）：${task.materials.map(offlineLib.redactLocalPath).join('、')||'无'}`,'',
    ].join('\n');
    entries.push({name:'README-handoff.md',data:Buffer.from(readme,'utf8')});
    if(includeScript&&task.script)entries.push({name:'script.txt',data:Buffer.from(task.script,'utf8')});
@@ -252,6 +262,6 @@ function createOffline(ctx){
  }
 
  return {listLocalTasks,createLocalTask,runLocalTask,listModels,downloadModel,deleteModel,
-   exportHandoff,importResultPackage,importUpdatePackage,offlineEnv,modelsDir,handoffDir};
+   exportHandoff,importResultPackage,importUpdatePackage,offlineEnv,modelsDir,handoffDir,runtimes};
 }
 module.exports={createOffline,sha256File};

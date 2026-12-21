@@ -54,26 +54,43 @@ def rule_draft(cues, video_id, srt_sha):
           "bgm": {"track_path": "", "mood": "待选", "relative_db": -18, "duck_note": "待复核", "banned_checked": True}}
     return {"b1": b1, "b2": b2, "b3": b3, "b4": b4, "b5": b5}
 
-def try_llm(cues, video_id, srt_sha, model_dir):
-    cli = shutil.which("llama-cli") or shutil.which("llama")
+LANG_NAMES = {"fil": "菲律宾语 (Filipino/Taglish)", "my": "缅甸语", "en": "英语"}
+def try_llm(cues, video_id, srt_sha, model_dir, runtime_dir="", lang="my"):
+    cli = None
+    if runtime_dir:
+        root = Path(runtime_dir) / "llama-cli"
+        if root.is_dir():
+            for cand in sorted(root.rglob("llama-cli*")):
+                if cand.is_file() and cand.name in ("llama-cli", "llama-cli.exe"):
+                    cli = str(cand); break
+    if not cli: cli = shutil.which("llama-cli") or shutil.which("llama")
     model = None
     if model_dir:
         cands = sorted(Path(model_dir).glob("qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf"))
         model = cands[0] if cands else None
     if not cli or not model:
         return None, "llama-cli 运行时或 Qwen GGUF 模型待安装"
-    prompt = ("你是本地剪辑语义填表助手。只输出一个 JSON 对象，键 b1,b2,b3,b4,b5，"
-              "结构必须符合给定示例的字段与枚举，不要解释。video_id=" + video_id +
+    lang_name = LANG_NAMES.get(lang, lang)
+    prompt = (f"你是本地剪辑语义填表助手。目标语种：{lang_name}（language={lang}）。"
+              + ("菲律宾语按 Tagalog/Taglish 理解：拉丁字母、按词断行、小词（ang/ng/sa/na/ay/mga 等）不单独起行、"
+                 "标题与经文卡用菲律宾语、数字与经文章节按菲律宾语习惯转写。" if lang == "fil" else "")
+              + "只输出一个 JSON 对象，键 b1,b2,b3,b4,b5，并用 <<<JSON>>> 与 <<<END>>> 包裹，不要解释，"
+              "结构必须符合给定示例的字段与枚举，不要解释。示例骨架（照此字段与枚举填，内容按 cues 改）："
+              + json.dumps(rule_draft(cues, video_id, srt_sha), ensure_ascii=False)[:6000]
+              + " video_id=" + video_id +
               " srt_sha256=" + srt_sha + " cues=" + json.dumps(cues, ensure_ascii=False)[:12000])
     for attempt in range(2):
         try:
-            cmd = [cli, "-m", str(model), "-p", prompt, "-n", "2048", "--temp", "0.2", "-no-cnv"] \
+            cmd = [cli, "-m", str(model), "-sys", "You output only the requested JSON wrapped in <<<JSON>>> and <<<END>>>.",
+                   "-p", prompt, "-n", "2048", "--temp", "0.2", "-st", "--no-display-prompt"] \
                 if Path(cli).name.startswith("llama-cli") else [cli, "cli", "-m", str(model), "-p", prompt, "-n", "2048"]
-            r = subprocess.run(cmd, capture_output=True, text=True, timeout=900)
+            r = subprocess.run(cmd, capture_output=True, text=True, errors="replace", timeout=900)
             text = r.stdout or ""
-            start, end = text.find("{"), text.rfind("}")
+            m = re.search(r"<<<JSON>>>(.*?)<<<END>>>", text, re.S)
+            payload = m.group(1) if m else text[text.rfind("\n{") + 1:] if "\n{" in text else ""
+            start, end = payload.find("{"), payload.rfind("}")
             if start < 0 or end <= start: raise ValueError("LLM 未输出 JSON")
-            out = json.loads(text[start:end+1])
+            out = json.loads(payload[start:end+1])
             validate_all(out, len(cues))
             return out, f"llama.cpp 本地 LLM（第 {attempt+1} 次通过 schema 校验）"
         except Exception as e:
@@ -86,7 +103,10 @@ def main() -> int:
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--video-id", default="local")
     ap.add_argument("--model-dir", default="")
+    ap.add_argument("--runtime-dir", default="")
+    ap.add_argument("--lang", default="my", help="目标语种 fil/my/en…（tl 归一为 fil）")
     args = ap.parse_args()
+    lang = "fil" if args.lang.lower() in ("tl", "fil", "tl-ph", "fil-ph", "tagalog", "filipino") else args.lang.lower()
     raw = Path(args.cues).read_bytes()
     cues = json.loads(raw.decode("utf-8"))
     if not isinstance(cues, list) or not cues:
@@ -94,7 +114,7 @@ def main() -> int:
     for i, c in enumerate(cues):
         c.setdefault("index", i + 1); c.setdefault("text", ""); c.setdefault("start_sec", i * 3); c.setdefault("end_sec", i * 3 + 3)
     srt_sha = hashlib.sha256(raw).hexdigest()
-    out, note = try_llm(cues, args.video_id, srt_sha, args.model_dir)
+    out, note = try_llm(cues, args.video_id, srt_sha, args.model_dir, args.runtime_dir, lang)
     engine = "local-llm"
     needs_review = False
     if out is None:
@@ -116,7 +136,9 @@ def main() -> int:
         b2 = b2map.get(c["index"], {})
         rows.append(f"{c['index']}\t{c.get('section_type','')}\t{c.get('sentence_role','')}\t{b2.get('s_code','')}\t{b2.get('keyword','')}")
     (out_dir / "b_table.tsv").write_text("\n".join(rows) + "\n", encoding="utf-8")
-    meta = {"video_id": args.video_id, "srt_sha256": srt_sha, "engine": engine,
+    meta = {"video_id": args.video_id, "srt_sha256": srt_sha, "engine": engine, "language": lang,
+            "render_profile": ({"script": "latin", "font": "latin-sans", "tts_lang": "fil-PH", "linebreak": "tagalog-word", "max_chars": 32}
+                               if lang == "fil" else {"script": "auto", "font": "default", "tts_lang": lang}),
             "needs_review": needs_review, "uploaded": False, "note": note}
     (out_dir / "b_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[StageB本地] engine={engine} needs_review={needs_review} {note}（未上传）")

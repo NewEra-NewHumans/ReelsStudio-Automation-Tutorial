@@ -307,7 +307,29 @@ def bind_burmese_atoms(atom_list: list[str], max_chars: int = MAX_BURMESE_CODEPO
 
     prof = resolve_linebreak_profile(lang)
     if not prof.get("is_burmese", True):
-        return list(atom_list)
+        # 菲律宾语 (Tagalog/Taglish)：小词与后词绑定不单独起行/落行尾；
+        # 经文章节引用（如 Juan 3:16）不拆；数字与量词尽量同行。
+        TL_SMALL = {"ang", "ng", "sa", "na", "ay", "at", "o", "ni", "si", "mga", "kay", "para", "dahil", "kung", "nang", "pa", "rin", "din", "lang", "ba", "po"}
+        out_tl: list[str] = []
+        i = 0
+        atoms = list(atom_list)
+        while i < len(atoms):
+            t = atoms[i]
+            while i + 1 < len(atoms):
+                word = t.strip().strip(",.!?;:").lower().split()[-1] if t.strip() else ""
+                nxt = atoms[i + 1]
+                scripture_ref = bool(re.search(r"\d+:\d+\s*$", nxt)) and bool(re.search(r"[A-Za-zÀ-ÿ]+\s*$", t.rstrip()))
+                if (word in TL_SMALL or scripture_ref) and count_burmese_codepoints(t + nxt) <= max_chars:
+                    i += 1; t += atoms[i]; continue
+                break
+            # 小词开头的绑定组尽量并入前一原子，避免新行以小词起行
+            first_word = t.strip().strip(",.!?;:").lower().split()[0] if t.strip() else ""
+            if out_tl and first_word in TL_SMALL and count_burmese_codepoints(out_tl[-1] + t) <= max_chars:
+                out_tl[-1] += t
+            else:
+                out_tl.append(t)
+            i += 1
+        return out_tl
 
     step1: list[str] = []
     for t in atom_list:

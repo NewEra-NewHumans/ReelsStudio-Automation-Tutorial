@@ -263,6 +263,16 @@
       "models.runtime": "运行时",
       "models.size": "大小",
       "models.offlineHint": "当前离线本地：在线下载模型已停用，切到联网协同后可下载；已装模型离线可用。",
+      "local.language": "目标语种",
+      "local.languageHint": "含菲律宾语 (Filipino) (FIL)；工作台服务端下拉若未更新可能不认 fil，本地任务仍可离线跑。",
+      "models.runtimes": "本地 AI 运行时（一键安装）",
+      "models.runtimeImport": "导入本地运行时包",
+      "models.runtimeReinstall": "重装",
+      "models.runtimePath": "安装路径",
+      "models.runtimeDisk": "占用",
+      "models.runtimeUnavailable": "官方无当前平台包（待确认）",
+      "plugin.copyPath": "复制插件路径",
+      "plugin.copied": "插件路径已复制",
       'init.sideNoApi': '接口未接入', 'init.firstWizard': '首次使用建议先走一遍「首次向导」。'
     },
     en: {
@@ -524,6 +534,16 @@
       "models.runtime": "Runtime",
       "models.size": "Size",
       "models.offlineHint": "Currently offline local: online model download is off; switch to online collaboration to download. Installed models work offline.",
+      "local.language": "Target language",
+      "local.languageHint": "Includes Filipino (FIL); if the workbench server list is not updated it may not accept fil yet, local tasks still run offline.",
+      "models.runtimes": "Local AI runtimes (one-click install)",
+      "models.runtimeImport": "Import local runtime package",
+      "models.runtimeReinstall": "Reinstall",
+      "models.runtimePath": "Install path",
+      "models.runtimeDisk": "Disk use",
+      "models.runtimeUnavailable": "No official package for this platform (to confirm)",
+      "plugin.copyPath": "Copy plugin path",
+      "plugin.copied": "Plugin path copied",
 'init.sideNoApi': 'Interface not connected', 'init.firstWizard': 'First time here? We recommend running the “First-time guide” once.'
     },
     fil: {
@@ -785,6 +805,16 @@
       "models.runtime": "Runtime",
       "models.size": "Laki",
       "models.offlineHint": "Offline local ngayon: naka-off ang online model download; lumipat sa online collaboration para mag-download. Gumagana offline ang naka-install na models.",
+      "local.language": "Target na wika",
+      "local.languageHint": "Kasama ang Filipino (FIL); kung hindi pa updated ang workbench server list, maaaring hindi pa nito tanggapin ang fil, pero tatakbo pa rin offline ang local tasks.",
+      "models.runtimes": "Local AI runtimes (one-click install)",
+      "models.runtimeImport": "Mag-import ng local runtime package",
+      "models.runtimeReinstall": "I-reinstall",
+      "models.runtimePath": "Install path",
+      "models.runtimeDisk": "Disk use",
+      "models.runtimeUnavailable": "Walang official package para sa platform na ito (kukumpirmahin)",
+      "plugin.copyPath": "Kopyahin ang plugin path",
+      "plugin.copied": "Nakopya ang plugin path",
 'init.sideNoApi': 'Hindi nakakabit ang interface', 'init.firstWizard': 'Unang gamit mo ba? Iminumungkahi naming daanan muna ang “Gabay sa unang gamit”.'
     }
   };

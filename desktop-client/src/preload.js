@@ -35,6 +35,11 @@ contextBridge.exposeInMainWorld('api', {
   downloadModel: (id) => invoke('downloadModel', id),
   deleteModel: (id) => invoke('deleteModel', id),
   pickPackageFile: () => invoke('pickPackageFile'),
+  listRuntimes: () => invoke('listRuntimes'),
+  downloadRuntime: (id) => invoke('downloadRuntime', id),
+  importRuntime: (id, file, opts) => invoke('importRuntime', id, file, opts),
+  deleteRuntime: (id) => invoke('deleteRuntime', id),
+  openPluginFolder: () => invoke('openPluginFolder'),
 
   onLog: (cb) => {
     if (typeof cb !== 'function') throw new Error('onLog 需要传入回调函数');

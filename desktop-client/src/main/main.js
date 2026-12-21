@@ -171,7 +171,8 @@ if (!gotLock) {
     const userDataDir = app.getPath('userData');
     const engineDir = path.join(userDataDir, 'engine');
     const updatesDir = path.join(userDataDir, 'updates');
-    const pluginFolder = path.join(resourcesDir, 'plugin');
+    const pluginFolder = path.join(userDataDir, 'plugin');
+    const pluginSourceDir = path.join(resourcesDir, 'plugin');
 
     let documentsDir = userDataDir;
     try { documentsDir = app.getPath('documents'); } catch (_) {}
@@ -186,6 +187,7 @@ if (!gotLock) {
       version: getVersion(),
       engineDir,
       pluginFolder,
+      pluginSourceDir,
       updatesDir,
       userDataDir,
       getWindow: () => mainWindow,
