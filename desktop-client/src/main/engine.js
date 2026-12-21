@@ -118,6 +118,11 @@ function buildHarnessEnv(settings, token, opts = {}) {
   // 除显式 update 外，禁止引擎自更新静默下载执行新代码（doctor/status 等只读命令不该换代码）
   if (opts.allowSelfUpdate) delete env.HARNESS_NO_SELF_UPDATE;
   else env.HARNESS_NO_SELF_UPDATE = '1';
+  if (settings && settings.mode !== 'muse') {
+    // 纯离线：引擎子进程零联网守卫 + 不注入令牌/Gemini Key
+    env.REELS_OFFLINE = '1'; env.BURMESE_ASR_NO_AUTO_GEMINI = '1';
+    delete env.GEMINI_API_KEY; delete env.GOOGLE_API_KEY;
+  }
   if (settings && settings.workbenchUrl) env.MUSE_HARNESS_URL = settings.workbenchUrl;
   if (token) env.MUSE_HARNESS_TOKEN = token;
   else delete env.MUSE_HARNESS_TOKEN;

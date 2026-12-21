@@ -44,8 +44,8 @@ function resolveAutoPackEngine(item, args) {
 }
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DEFAULT_BASE_URL = 'https://mmreels-studio.mmreels-studio.workers.dev';
-const TL_BASE_URL = 'https://tl-subtitle-cloud.wheeler2026.workers.dev';
+const DEFAULT_BASE_URL = process.env.REELS_OFFLINE === '1' ? '' : 'https://mmreels-studio.mmreels-studio.workers.dev';
+const TL_BASE_URL = process.env.REELS_OFFLINE === '1' ? '' : 'https://tl-subtitle-cloud.wheeler2026.workers.dev';
 const LATIN_STUDIO_LANGS = new Set(['tl', 'vi', 'en', 'es', 'pt', 'fr']);
 const PENDING_STUDIO_LANGS = new Set(['ne', 'km', 'lo', 'hi']);
 const CACHE_ROOT = path.join(os.homedir(), '.cache', 'mm-subtitle-cloud');
@@ -560,7 +560,8 @@ async function fetchBuffer(url, noCache = false) {
   }
   const headers = { 'User-Agent': 'vn-sub-render/5.0' };
   if (noCache) headers['Cache-Control'] = 'no-cache, no-store';
-  const resp = await fetch(url, { headers });
+  if (process.env.REELS_OFFLINE === '1') throw new Error('离线模式：字幕云服务已停用，用随包样式');
+      const resp = await fetch(url, { headers });
   if (!resp.ok) throw new Error(`HTTP ${resp.status} fetching ${url}`);
   return Buffer.from(await resp.arrayBuffer());
 }
@@ -1380,7 +1381,7 @@ async function reportTrackUse(baseUrl, code, event = 'render_complete') {
   try {
     const ac = new AbortController();
     const timer = setTimeout(() => ac.abort(), 5000);
-    await fetch(`${baseUrl.replace(/\/+$/, '')}/api/v1/items/${encodeURIComponent(code)}/track-use`, {
+    if (process.env.REELS_OFFLINE !== '1') await fetch(`${baseUrl.replace(/\/+$/, '')}/api/v1/items/${encodeURIComponent(code)}/track-use`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'User-Agent': 'vn-sub-render/4.5' },
       body: JSON.stringify({ event, client: 'vn_sub_render' }),

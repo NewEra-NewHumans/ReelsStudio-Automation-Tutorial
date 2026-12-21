@@ -111,6 +111,7 @@ function gotoPage(page) {
   $('#mainScroll').scrollTop = 0;
   if (page === 'outputs' && !state.outputsLoaded) loadOutputs();
   if (page === 'settings' && !state.settingsLoaded) loadSettings();
+  if (page === 'models') loadModels();
 }
 $$('.nav-item').forEach(b => b.addEventListener('click', () => gotoPage(b.dataset.page)));
 document.addEventListener('click', e => {
@@ -265,15 +266,33 @@ function renderStatus() {
     (engine.installed ? t('st.sideEngineInstalled') : t('st.sideEngineNot')) + ' · ' +
     (s.wizardDone ? t('st.sideWizardDone') : t('st.sideWizardPending'));
 
+  renderMode();
   refreshTaskButtons();
 }
 
 function refreshTaskButtons() {
   const bound = !!(state.status && state.status.tokenBound);
-  $('#tasksTokenAlert').hidden = bound || !state.status;
+  const online = !!(state.status && state.status.mode === 'muse');
+  $('#tasksTokenAlert').hidden = (bound && online) || !state.status;
   const runBtn = $('#btnRunTask');
-  if (!runBtn.querySelector('.spinner')) runBtn.disabled = !bound;
-  $$('.engine-btn').forEach(b => { if (!b.querySelector('.spinner')) b.disabled = !bound; });
+  if (!runBtn.querySelector('.spinner')) runBtn.disabled = !(bound && online);
+  $$('.engine-btn').forEach(b => {
+    if (b.querySelector('.spinner')) return;
+    const localCmd = ['selftest', 'doctor', 'doctor-full'].includes(b.dataset.engine);
+    b.disabled = localCmd ? false : !(bound && online);
+  });
+}
+function renderMode() {
+  const st = state.status || state.settings || {};
+  const online = st.mode === 'muse';
+  ['btnModeOffline', 'btnModeOffline2'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle('active', !online); });
+  ['btnModeOnline', 'btnModeOnline2'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle('active', online); });
+  const note = online ? t('mode.onlineNote') : t('mode.offlineNote');
+  if ($('#modeState')) $('#modeState').textContent = (online ? t('mode.online') : t('mode.offline')) + ' · ' + note;
+  if ($('#modeNote')) $('#modeNote').textContent = note;
+  const subs = [['subWorkbench', st.workbenchSync], ['subMuse', st.museCollab], ['subUpdate', st.onlineUpdateCheck]];
+  subs.forEach(([id, v]) => { const el = document.getElementById(id); if (el) { el.checked = !!v && online; el.disabled = !online; } });
+  if ($('#modelsOfflineHint')) $('#modelsOfflineHint').hidden = online;
 }
 
 async function refreshStatus(btn) {
@@ -734,6 +753,7 @@ async function loadSettings(btn) {
     $('#settingWorkbenchUrl').value = state.settings.workbenchUrl || '';
     $('#settingOutputDir').value = state.settings.outputDir || '';
     $('#settingUpdateRepo').value = state.settings.updateRepo || '';
+    renderMode();
     if (i18n && i18n.normalize(state.settings.language) !== i18n.getLang()) {
       applyLanguage(state.settings.language);
     } else if ($('#settingLanguage')) {
@@ -875,3 +895,133 @@ if (!desktopApi) {
     }
   });
 }
+
+/* ---------------- v0.2.0 联网模式 / 本地任务 / 模型 ---------------- */
+let currentLocalTaskId = null;
+async function setMode(mode) {
+  if (!requireApi()) return;
+  const cur = (state.status && state.status.mode) || (state.settings && state.settings.mode) || 'offline';
+  if (cur === mode) { renderMode(); return; }
+  if (mode === 'muse') {
+    const ok = await confirmModal(t('mode.confirmTitle'), t('mode.confirmBody'), t('mode.confirmOk'));
+    if (!ok) { renderMode(); return; }
+  }
+  try {
+    const patch = mode === 'muse'
+      ? { mode, workbenchSync: true, museCollab: true, onlineUpdateCheck: true }
+      : { mode };
+    const saved = await desktopApi.saveSettings(patch);
+    state.settings = (saved && saved.settings) || saved || state.settings;
+    toast(mode === 'muse' ? t('mode.switchedOnline') : t('mode.switchedOffline'), 'ok');
+    await refreshStatus(null);
+    if (state.settingsLoaded) loadSettings(null);
+  } catch (err) { toast(errMsg(err), 'error'); renderMode(); }
+}
+['btnModeOffline', 'btnModeOffline2'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('click', () => setMode('offline')); });
+['btnModeOnline', 'btnModeOnline2'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('click', () => setMode('muse')); });
+[['subWorkbench', 'workbenchSync'], ['subMuse', 'museCollab'], ['subUpdate', 'onlineUpdateCheck']].forEach(([id, key]) => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('change', async () => {
+    try { await desktopApi.saveSettings({ [key]: el.checked }); await refreshStatus(null); }
+    catch (err) { toast(errMsg(err), 'error'); }
+  });
+});
+
+function renderLocalTasks(tasks) {
+  const el = $('#localTaskList'); if (!el) return;
+  el.innerHTML = (tasks && tasks.length)
+    ? '<div class="rows">' + tasks.map(x => '<div class="row-item"><div class="row-main"><div class="row-name">' +
+      esc(x.title) + '</div><div class="row-meta">' + esc(x.line) + ' · ' + esc(x.status) + ' · ' + esc(x.id) + '</div></div>' +
+      '<button class="btn btn-small" data-local-pick="' + esc(x.id) + '" type="button">' + esc(t('local.run')) + '</button></div>').join('') + '</div>'
+    : '';
+  el.querySelectorAll('[data-local-pick]').forEach(b => b.addEventListener('click', () => { currentLocalTaskId = b.dataset.localPick; runLocal(); }));
+}
+async function refreshLocalTasks() {
+  if (!desktopApi || !desktopApi.listLocalTasks) return;
+  try { renderLocalTasks(await desktopApi.listLocalTasks()); } catch (_) {}
+}
+async function runLocal() {
+  if (!requireApi() || !currentLocalTaskId) { toast(t('local.create'), 'warn'); return; }
+  setLogExpanded(true);
+  try {
+    const res = await desktopApi.runLocalTask(currentLocalTaskId);
+    $('#localResult').innerHTML = '<div class="alert ' + (res && res.ok ? 'alert-ok' : 'alert-warn') + '">' +
+      esc(t('local.done')) + ' ' + esc((res && res.note) || '') + '</div>';
+    await refreshLocalTasks();
+  } catch (err) { toast(errMsg(err), 'error'); }
+}
+if ($('#btnCreateLocal')) $('#btnCreateLocal').addEventListener('click', async e => {
+  if (!requireApi()) return;
+  try {
+    const task = await withLoading(e.currentTarget, () => desktopApi.createLocalTask({
+      line: $('#localLine').value, title: $('#localTitle').value.trim(),
+      script: $('#localScript').value,
+      materials: $('#localMaterials').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean),
+    }));
+    currentLocalTaskId = task.id;
+    toast(t('local.created'), 'ok');
+    await refreshLocalTasks();
+  } catch (err) { toast(errMsg(err), 'error'); }
+});
+if ($('#btnRunLocal')) $('#btnRunLocal').addEventListener('click', runLocal);
+if ($('#btnExportHandoff')) $('#btnExportHandoff').addEventListener('click', async () => {
+  if (!requireApi() || !currentLocalTaskId) { toast(t('local.create'), 'warn'); return; }
+  try {
+    const res = await desktopApi.exportHandoff({ taskId: currentLocalTaskId, includeScript: true });
+    $('#localResult').innerHTML = '<div class="alert alert-ok">' + esc(t('local.exported', { path: res.path })) +
+      '<br>' + esc((res.contents || []).join('、')) + '</div>';
+  } catch (err) { toast(errMsg(err), 'error'); }
+});
+if ($('#btnImportResult')) $('#btnImportResult').addEventListener('click', async () => {
+  if (!requireApi()) return;
+  try {
+    const file = await desktopApi.pickPackageFile(); if (!file) return;
+    const res = await desktopApi.importResultPackage(file);
+    $('#localResult').innerHTML = '<div class="alert alert-ok">' + esc(t('local.imported', { path: res.dir })) + '</div>';
+  } catch (err) { toast(errMsg(err), 'error'); }
+});
+if ($('#btnImportUpdate')) $('#btnImportUpdate').addEventListener('click', async e => {
+  if (!requireApi()) return;
+  try {
+    const file = await desktopApi.pickPackageFile(); if (!file) return;
+    let res = await withLoading(e.currentTarget, () => desktopApi.importUpdatePackage(file, {}));
+    if (res && !res.ok && res.needsConfirm) {
+      const ok = await confirmModal(t('settings.importUpdate'), esc(res.message), t('modal.ok'));
+      if (!ok) return;
+      res = await desktopApi.importUpdatePackage(file, { confirmDowngrade: true });
+    }
+    $('#updateResult').innerHTML = '<div class="alert ' + (res && res.ok ? 'alert-ok' : 'alert-warn') + '">' +
+      esc((res && (res.message || res.note)) || '') + ' ' + esc((res && res.path) || '') + '</div>';
+  } catch (err) { toast(errMsg(err), 'error'); }
+});
+
+async function loadModels() {
+  if (!requireApi()) return;
+  renderMode();
+  try {
+    const data = await desktopApi.listModels();
+    const online = state.status && state.status.mode === 'muse';
+    $('#modelsList').innerHTML = (data.models || []).map(m =>
+      '<div class="card"><h2>' + esc(m.name) + ' ' + pill(m.installed ? 'ok' : 'idle',
+        m.installed ? t('models.installed') : t('models.notInstalled')) + '</h2>' +
+      kv(t('models.size'), fmtBytes(m.totalSize)) +
+      kv(t('models.source'), esc(m.source)) +
+      kv(t('models.hardware'), esc(m.hardware)) +
+      kv(t('models.runtime'), esc(m.runtime)) +
+      (m.files || []).map(f => kv(f.name, 'SHA256 ' + esc(String(f.sha256).slice(0, 16)) + '… ' + fmtBytes(f.size))).join('') +
+      '<div class="btn-row"><button class="btn btn-primary" data-model-dl="' + esc(m.id) + '" type="button"' +
+      (online ? '' : ' disabled') + '>' + esc(t('models.download')) + '</button>' +
+      '<button class="btn btn-ghost" data-model-del="' + esc(m.id) + '" type="button">' + esc(t('models.delete')) + '</button></div></div>'
+    ).join('');
+    $$('[data-model-dl]').forEach(b => b.addEventListener('click', async () => {
+      setLogExpanded(true);
+      try { await withLoading(b, () => desktopApi.downloadModel(b.dataset.modelDl)); loadModels(); }
+      catch (err) { toast(errMsg(err), 'error'); }
+    }));
+    $$('[data-model-del]').forEach(b => b.addEventListener('click', async () => {
+      try { await desktopApi.deleteModel(b.dataset.modelDel); loadModels(); }
+      catch (err) { toast(errMsg(err), 'error'); }
+    }));
+  } catch (err) { $('#modelsList').innerHTML = '<div class="alert alert-error">' + esc(errMsg(err)) + '</div>'; }
+}
+refreshLocalTasks();

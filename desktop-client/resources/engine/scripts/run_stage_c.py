@@ -14,6 +14,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 import json
 import os
+if (os.environ.get("REELS_OFFLINE") or "") in ("1","true","yes"):
+    os.environ.pop("VN_SUB_BASE_URL", None); os.environ.pop("STUDIO_WORKER_URL", None)  # v0.2.0 离线守卫：字幕云服务停用，用随包样式/字体
 from pathlib import Path
 import shutil
 import subprocess
@@ -54,6 +56,8 @@ def _resolve_base_url_for_lang(base_url: str, lang: str) -> str:
         or os.environ.get("VN_SUB_BASE_URL")
         or ""
     ).strip()
+    if (os.environ.get("REELS_OFFLINE") or "") in ("1", "true", "yes"):
+        return ""  # 离线守卫
     if explicit:
         return explicit
     return TL_BASE_URL if lang == "tl" else ""

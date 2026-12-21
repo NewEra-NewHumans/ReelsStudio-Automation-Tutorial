@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import re
 import urllib.parse
+import os
 import urllib.request
 from functools import lru_cache
 from pathlib import Path
@@ -63,6 +64,8 @@ def resolve_combo_pack(
     local = _load_local_combo_catalog()
     if clean in local:
         return local[clean]
+    if (os.environ.get("REELS_OFFLINE") or "") in ("1", "true", "yes"):
+        offline = True  # v0.2.0 离线守卫：云端素材包查询停用
     if COMBO_CODE_RE.match(clean) and (not offline) and base_url:
         try:
             url = f"{base_url.rstrip('/')}/api/v1/items/{urllib.parse.quote(clean)}"

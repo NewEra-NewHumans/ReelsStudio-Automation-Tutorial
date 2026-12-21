@@ -15,6 +15,8 @@ import argparse
 import json
 import math
 import os
+if (os.environ.get("REELS_OFFLINE") or "") in ("1","true","yes"):
+    os.environ.pop("VN_SUB_BASE_URL", None); os.environ.pop("STUDIO_WORKER_URL", None)  # v0.2.0 离线守卫：字幕云服务停用，用随包样式/字体
 import shutil
 import subprocess
 import sys
@@ -298,7 +300,7 @@ def build_vn_render_cmd(
         base_url
         or os.environ.get("STUDIO_WORKER_URL")
         or os.environ.get("VN_SUB_BASE_URL")
-        or ("https://tl-subtitle-cloud.wheeler2026.workers.dev" if eff_lang == "tl" else "")
+        or ("https://tl-subtitle-cloud.wheeler2026.workers.dev" if eff_lang == "tl" and (os.environ.get("REELS_OFFLINE") or "") not in ("1","true","yes") else "")
     ).strip()
     if eff_base:
         cmd.extend(["--base-url", eff_base])
@@ -665,7 +667,7 @@ def run_prayer_render(
         or layout.get("base_url")
         or os.environ.get("STUDIO_WORKER_URL")
         or os.environ.get("VN_SUB_BASE_URL")
-        or ("https://tl-subtitle-cloud.wheeler2026.workers.dev" if eff_lang == "tl" else "")
+        or ("https://tl-subtitle-cloud.wheeler2026.workers.dev" if eff_lang == "tl" and (os.environ.get("REELS_OFFLINE") or "") not in ("1","true","yes") else "")
     ).strip()
 
     eff_code = _clean_arg(style_code) or _clean_arg(layout.get("style_code")) or _clean_arg(assets_obj.get("style_code"))

@@ -379,6 +379,8 @@ def _read_key_from_file(key_path: Path) -> str | None:
 
 
 def resolve_gemini_api_key(explicit_key_file: str | Path | None = None) -> str | None:
+    if (os.environ.get("REELS_OFFLINE") or "").strip() in ("1", "true", "yes"):
+        return None  # v0.2.0 离线守卫：Gemini 联网双检已移除，改本地 ASR/声学核对，音频不上传
     """Resolve Gemini API key without ever printing or logging secret values."""
     if explicit_key_file is not None and str(explicit_key_file).strip():
         exp_path = Path(explicit_key_file).expanduser()

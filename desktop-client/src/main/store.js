@@ -24,6 +24,10 @@ function createStore(ctx) {
     updateRepo: DEFAULT_UPDATE_REPO,
     wizardDone: false,
     language: 'zh',
+    mode: 'offline', // v0.2.0 默认纯离线本地 AI；muse=Muse 协同（需联网）
+    onlineUpdateCheck: false, // 自动检查更新子开关，默认关
+    workbenchSync: false,
+    museCollab: false,
   };
 
   let settingsCache = null;
@@ -57,6 +61,10 @@ function createStore(ctx) {
         updateRepo: typeof saved.updateRepo === 'string' && saved.updateRepo.trim() ? saved.updateRepo.trim() : defaults.updateRepo,
         wizardDone: saved.wizardDone === true,
         language: ['zh', 'en', 'fil'].includes(saved.language) ? saved.language : 'zh',
+        mode: ['offline', 'muse'].includes(saved.mode) ? saved.mode : 'offline',
+        onlineUpdateCheck: saved.onlineUpdateCheck === true,
+        workbenchSync: saved.workbenchSync === true,
+        museCollab: saved.museCollab === true,
       };
     }
     return Object.assign({}, settingsCache);
@@ -104,6 +112,20 @@ function createStore(ctx) {
         if (!ok) throw new Error('更新仓库格式应为 owner/repo，或留空');
       }
       next.updateRepo = normalized || defaults.updateRepo;
+    }
+    if (patch.mode !== undefined) {
+      if (!['offline', 'muse'].includes(patch.mode)) throw new Error('模式只支持 offline / muse');
+      next.mode = patch.mode;
+    }
+    if (patch.onlineUpdateCheck !== undefined) {
+      if (typeof patch.onlineUpdateCheck !== 'boolean') throw new Error('onlineUpdateCheck 应为布尔值');
+      next.onlineUpdateCheck = patch.onlineUpdateCheck;
+    }
+    for (const k of ['workbenchSync', 'museCollab']) {
+      if (patch[k] !== undefined) {
+        if (typeof patch[k] !== 'boolean') throw new Error(k + ' 应为布尔值');
+        next[k] = patch[k];
+      }
     }
     if (patch.language !== undefined) {
       if (!['zh', 'en', 'fil'].includes(patch.language)) throw new Error('界面语言只支持 zh / en / fil');

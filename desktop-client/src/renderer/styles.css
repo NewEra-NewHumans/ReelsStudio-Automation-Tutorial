@@ -201,3 +201,12 @@ button{font-family:inherit}
 }
 /* hidden 属性必须压过 .alert/.modal-backdrop 等 display:flex，否则空提示条与遮罩常驻挡点击 */
 [hidden]{display:none!important}
+
+/* ---------- v0.2.0 联网模式 ---------- */
+.mode-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px;background:#fff;border-bottom:1px solid var(--border-soft)}
+.mode-label{font-weight:700}
+.mode-switch{display:inline-flex;background:#eef3f5;border:1px solid var(--border-soft);border-radius:999px;padding:3px;gap:3px}
+.mode-btn{border:none;background:transparent;padding:7px 16px;border-radius:999px;cursor:pointer;font-weight:650;color:var(--muted)}
+.mode-btn.active{background:var(--accent);color:#fff}
+.mode-state{color:var(--muted);font-size:13px}
+.mode-privacy{margin-left:auto;color:#078f84;font-weight:650;font-size:13px}

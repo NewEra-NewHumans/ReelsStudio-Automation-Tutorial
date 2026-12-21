@@ -124,6 +124,8 @@ def download_fresh(url: str, dest: Path) -> Path:
             "Cache-Control": "no-cache",
         },
     )
+    if (os.environ.get("REELS_OFFLINE") or "") in ("1","true","yes"):
+        raise RuntimeError("离线模式：字幕云服务已停用")
     with urllib.request.urlopen(req, timeout=90) as resp:
         chunks = []
         while True:
@@ -196,6 +198,8 @@ def fetch_json_fresh(url: str, method: str = "GET", payload: dict = None, bust_c
         headers["Content-Type"] = "application/json; charset=utf-8"
         data_bytes = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     req = urllib.request.Request(target_url, data=data_bytes, headers=headers, method=method)
+    if (os.environ.get("REELS_OFFLINE") or "") in ("1","true","yes"):
+        raise RuntimeError("离线模式：字幕云服务已停用")
     with urllib.request.urlopen(req, timeout=90) as resp:
         return json.loads(resp.read().decode("utf-8"))
 

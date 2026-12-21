@@ -26,7 +26,7 @@ function getVersion() {
     const v = app.getVersion();
     if (v && v !== '0.0.0') return v;
   } catch (_) {}
-  return '0.1.1';
+  return '0.2.0';
 }
 
 function buildMenu() {
@@ -187,6 +187,7 @@ if (!gotLock) {
       engineDir,
       pluginFolder,
       updatesDir,
+      userDataDir,
       getWindow: () => mainWindow,
     });
 

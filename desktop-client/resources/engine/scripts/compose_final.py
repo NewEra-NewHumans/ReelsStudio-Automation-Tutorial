@@ -28,6 +28,8 @@ import argparse
 import json
 import math
 import os
+if (os.environ.get("REELS_OFFLINE") or "") in ("1","true","yes"):
+    os.environ.pop("VN_SUB_BASE_URL", None); os.environ.pop("STUDIO_WORKER_URL", None)  # v0.2.0 离线守卫：字幕云服务停用，用随包样式/字体
 import re
 import shutil
 import subprocess
@@ -1104,7 +1106,7 @@ def compose_final(
         base_url
         or os.environ.get("STUDIO_WORKER_URL")
         or os.environ.get("VN_SUB_BASE_URL")
-        or ("https://tl-subtitle-cloud.wheeler2026.workers.dev" if eff_lang == "tl" else "")
+        or ("https://tl-subtitle-cloud.wheeler2026.workers.dev" if eff_lang == "tl" and (os.environ.get("REELS_OFFLINE") or "") not in ("1","true","yes") else "")
     ).strip() or None
 
     eff_code = (code or master_data.get("main_s_code") or "").strip()

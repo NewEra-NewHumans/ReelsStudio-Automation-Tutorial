@@ -9,6 +9,8 @@ const { checkEnv, publicEnv } = require('./env');
 const { engineInfo, runHarness, verifyTokenWithWhoami } = require('./engine');
 const { extractFiles } = require('./extract');
 const updater = require('./updater');
+const { createOffline } = require('./offline');
+const { canUseNetwork } = require('../lib/offline');
 
 /**
  * IPC 契约实现（见 CONTRACT.md）。全部 handler 失败抛 Error 带中文消息，
@@ -40,6 +42,18 @@ function registerIpc(ctx) {
     });
   }
 
+  const offline = createOffline({
+    userDataDir: ctx.userDataDir, engineDir: ctx.engineDir, version: ctx.version,
+    emitLog, checkEnvFn: checkEnv,
+  });
+  function isOfflineMode() { return store.getSettings().mode !== 'muse'; }
+  function assertMuseMode(what, feature) {
+    const gate = canUseNetwork(store.getSettings(), feature || 'museCollab');
+    if (!gate.ok) {
+      throw new Error(`${what}已停用：${gate.message}。切到顶部「联网协同」并开启对应子开关后可用。自媒体原视频、音频、帧、成片在任何模式下都不上传。`);
+    }
+  }
+
   async function currentToken() {
     return store.loadToken();
   }
@@ -69,12 +83,19 @@ function registerIpc(ctx) {
       outputDir: settings.outputDir,
       recentTasks: store.getRecent(),
       wizardDone: settings.wizardDone,
+      mode: settings.mode,
+      onlineUpdateCheck: settings.onlineUpdateCheck,
+      workbenchSync: settings.workbenchSync,
+      museCollab: settings.museCollab,
+      localTasks: offline.listLocalTasks().slice(0, 20),
+      privacyNote: '自媒体素材仅本地处理，不上传 Muse/云端',
     };
   });
 
   handle('checkEnv', async () => publicEnv(await checkEnv(true)));
 
   handle('openExternal', async (url) => {
+    assertMuseMode('打开工作台链接', 'workbenchSync');
     assertString(url, 'url', { max: 4096 });
     let parsed;
     try { parsed = new URL(url.trim()); } catch (_) { throw new Error('网址不合法'); }
@@ -86,6 +107,7 @@ function registerIpc(ctx) {
 
   // ---------- 令牌绑定 ----------
   handle('bindToken', async (token) => {
+    assertMuseMode('绑定工作台令牌', 'museCollab');
     assertString(token, 'token', { max: 1024 });
     const trimmed = token.trim();
     if (!store.isValidTokenFormat(trimmed)) {
@@ -142,7 +164,8 @@ function registerIpc(ctx) {
     if (opts && opts.mirror !== undefined && typeof opts.mirror !== 'boolean') {
       throw new Error('参数不合法：mirror 应为布尔值');
     }
-    const token = await currentToken();
+    if (['update', 'whoami', 'status', 'setup-aligner'].includes(cmd)) assertMuseMode('该引擎联网命令', cmd === 'setup-aligner' ? 'modelDownload' : 'workbenchSync');
+    const token = isOfflineMode() ? null : await currentToken();
     if (cmd === 'whoami' && !token) {
       throw new Error('尚未绑定令牌，请先在向导或设置里绑定 mh_agent 令牌。');
     }
@@ -204,6 +227,7 @@ function registerIpc(ctx) {
   });
 
   handle('runTask', async (input) => {
+    assertMuseMode('领取工作台任务', 'workbenchSync');
     assertPlainObject(input, 'task');
     let taskId = input.taskId;
     if (typeof taskId === 'number') taskId = String(taskId);
@@ -357,7 +381,7 @@ function registerIpc(ctx) {
   handle('saveSettings', async (patch) => {
     assertPlainObject(patch, 'settings');
     const allowed = {};
-    for (const key of ['workbenchUrl', 'outputDir', 'updateRepo', 'language']) {
+    for (const key of ['workbenchUrl', 'outputDir', 'updateRepo', 'language', 'mode', 'onlineUpdateCheck', 'workbenchSync', 'museCollab']) {
       if (patch[key] !== undefined) allowed[key] = patch[key];
     }
     return store.saveSettings(allowed);
@@ -366,17 +390,53 @@ function registerIpc(ctx) {
   handle('completeWizard', async () => store.completeWizard());
 
   // ---------- 更新 ----------
-  handle('checkUpdate', async () => updater.checkUpdate({
+  handle('checkUpdate', async () => {
+    if (!canUseNetwork(store.getSettings(), 'autoUpdate').ok) {
+      return { configured: true, disabled: true, current: ctx.version, latest: null, hasUpdate: false, asset: null,
+        note: '联网更新检查已关闭（零联网）。可下载更新包后在设置里导入更新，或开启联网检查。' };
+    }
+    return updater.checkUpdate({
     settings: store.getSettings(),
     currentVersion: ctx.version,
-  }));
+    });
+  });
 
-  handle('downloadUpdate', async () => updater.downloadUpdate({
+  handle('downloadUpdate', async () => {
+    if (!canUseNetwork(store.getSettings(), 'autoUpdate').ok) throw new Error('自动检查更新未开启（离线本地或子开关关闭），已拦截下载。请导入本地更新包，或切到联网协同并开启自动检查更新。');
+    return updater.downloadUpdate({
     settings: store.getSettings(),
     currentVersion: ctx.version,
     updatesDir: ctx.updatesDir,
     emitLog,
-  }));
+    });
+  });
+
+  // ---------- v0.2.0 离线：本地任务 / 模型 / 交接包 / 导入更新 ----------
+  handle('listLocalTasks', async () => offline.listLocalTasks());
+  handle('createLocalTask', async (input) => { assertPlainObject(input, 'task'); return offline.createLocalTask(input); });
+  handle('runLocalTask', async (id) => { assertString(id, 'id', { max: 128 }); return offline.runLocalTask(id); });
+  handle('exportHandoff', async (opts) => {
+    assertPlainObject(opts || {}, 'handoff');
+    return offline.exportHandoff(opts || {});
+  });
+  handle('importResultPackage', async (file) => { assertString(file, 'file', { max: 8192 }); return offline.importResultPackage(file); });
+  handle('importUpdatePackage', async (file, opts) => {
+    assertString(file, 'file', { max: 8192 });
+    return offline.importUpdatePackage(file, { confirmDowngrade: !!(opts && opts.confirmDowngrade) });
+  });
+  handle('listModels', async () => offline.listModels());
+  handle('downloadModel', async (id) => { assertString(id, 'id', { max: 128 }); assertMuseMode('在线下载模型', 'modelDownload'); return offline.downloadModel(id); });
+  handle('deleteModel', async (id) => { assertString(id, 'id', { max: 128 }); return offline.deleteModel(id); });
+  handle('pickPackageFile', async () => {
+    const win = ctx.getWindow && ctx.getWindow();
+    const result = await dialog.showOpenDialog(win || undefined, {
+      title: '选择更新包 / 结果包',
+      properties: ['openFile'],
+      filters: [{ name: '包文件', extensions: ['zip', 'exe', 'dmg', 'pkg', 'msi'] }, { name: '所有文件', extensions: ['*'] }],
+    });
+    if (result.canceled || !result.filePaths.length) return null;
+    return result.filePaths[0];
+  });
 
   return { emitLog };
 }

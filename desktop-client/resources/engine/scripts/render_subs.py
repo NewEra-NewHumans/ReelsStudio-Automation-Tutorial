@@ -13,6 +13,8 @@ import argparse
 import json
 import math
 import os
+if (os.environ.get("REELS_OFFLINE") or "") in ("1","true","yes"):
+    os.environ.pop("VN_SUB_BASE_URL", None); os.environ.pop("STUDIO_WORKER_URL", None)  # v0.2.0 离线守卫：字幕云服务停用，用随包样式/字体
 import shutil
 import subprocess
 import sys
@@ -230,8 +232,8 @@ def render_subtitles(
         raise RuntimeError("Lock pre-check failed: " + "; ".join(lock_errs))
     manifest = json.loads(sha_p.read_text(encoding="utf-8"))
     eff_lang = str(lang or manifest.get("lang") or os.environ.get("REELS_LANG") or "my").strip().lower() or "my"
-    eff_base_url = str(base_url or os.environ.get("STUDIO_WORKER_URL") or os.environ.get("VN_SUB_BASE_URL") or "").strip()
-    if not eff_base_url and eff_lang in ("tl", "fil", "tl-ph", "fil-ph"):
+    eff_base_url = "" if (os.environ.get("REELS_OFFLINE") or "") in ("1","true","yes") else str(base_url or os.environ.get("STUDIO_WORKER_URL") or os.environ.get("VN_SUB_BASE_URL") or "").strip()
+    if not eff_base_url and eff_lang in ("tl", "fil", "tl-ph", "fil-ph") and (os.environ.get("REELS_OFFLINE") or "") not in ("1","true","yes"):
         eff_base_url = "https://tl-subtitle-cloud.wheeler2026.workers.dev"
 
     eff_mode = mode or ("burn" if video_path else "green")

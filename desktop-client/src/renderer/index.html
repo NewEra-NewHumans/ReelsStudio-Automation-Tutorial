@@ -23,6 +23,7 @@
       <button class="nav-item" data-page="extract" type="button"><span class="nav-icon" aria-hidden="true">⇩</span><span data-i18n="nav.extract">本地提取</span></button>
       <button class="nav-item" data-page="tasks" type="button"><span class="nav-icon" aria-hidden="true">▶</span><span data-i18n="nav.tasks">剪辑任务</span></button>
       <button class="nav-item" data-page="outputs" type="button"><span class="nav-icon" aria-hidden="true">▦</span><span data-i18n="nav.outputs">成片管理</span></button>
+      <button class="nav-item" data-page="models" type="button"><span class="nav-icon" aria-hidden="true">⬇</span><span data-i18n="nav.models">模型管理</span></button>
       <button class="nav-item" data-page="settings" type="button"><span class="nav-icon" aria-hidden="true">⚙</span><span data-i18n="nav.settings">设置</span></button>
     </nav>
     <div class="sidebar-foot">
@@ -32,6 +33,15 @@
   </aside>
 
   <div class="main-wrap">
+    <div class="mode-bar" id="modeBar">
+      <span class="mode-label" data-i18n="mode.current">当前模式</span>
+      <div class="mode-switch" role="group" aria-label="mode">
+        <button class="mode-btn active" id="btnModeOffline" type="button" data-i18n="mode.offline">离线本地</button>
+        <button class="mode-btn" id="btnModeOnline" type="button" data-i18n="mode.online">联网协同</button>
+      </div>
+      <span class="mode-state" id="modeState"></span>
+      <span class="mode-privacy" data-i18n="mode.privacy">自媒体素材仅本地处理，不上传 Muse/云端</span>
+    </div>
     <main class="main" id="mainScroll">
 
       <!-- ============ 首页 ============ -->
@@ -234,6 +244,33 @@
           <span data-i18n="tasks.tokenAlert">尚未绑定令牌，剪辑任务与引擎命令已禁用。请先完成首次向导的令牌绑定。</span>
           <button class="btn btn-small" data-goto="wizard" type="button" data-i18n="home.goWizard">去首次向导</button>
         </div>
+        <div class="card">
+          <h2 data-i18n="local.title">本地任务（离线）</h2>
+          <p class="muted" data-i18n="local.desc">不连工作台也能建任务。</p>
+          <div class="field-row">
+            <label class="field"><span data-i18n="local.line">任务线</span>
+              <select id="localLine">
+                <option value="selfmedia" data-i18n="local.lineSelf">自媒体线</option>
+                <option value="talking" data-i18n="local.lineTalk">口播线</option>
+                <option value="prayer" data-i18n="local.linePrayer">祷告词线</option>
+              </select></label>
+            <label class="field"><span data-i18n="local.taskTitle">任务标题</span>
+              <input type="text" id="localTitle" autocomplete="off"></label>
+          </div>
+          <label class="field"><span data-i18n="local.script">文案（纯文本）</span>
+            <textarea id="localScript" rows="4"></textarea></label>
+          <label class="field"><span data-i18n="local.materials">本机素材路径（每行一个）</span>
+            <textarea id="localMaterials" rows="2" spellcheck="false"></textarea></label>
+          <div class="btn-row wrap">
+            <button class="btn btn-primary" id="btnCreateLocal" type="button" data-i18n="local.create">创建本地任务</button>
+            <button class="btn" id="btnRunLocal" type="button" data-i18n="local.run">运行本地流程</button>
+            <button class="btn" id="btnExportHandoff" type="button" data-i18n="local.handoff">导出离线交接包</button>
+            <button class="btn" id="btnImportResult" type="button" data-i18n="local.importResult">导入结果包</button>
+          </div>
+          <p class="muted" data-i18n="local.handoffHint">只含纯文本，媒体会被拦截。</p>
+          <div id="localResult"></div>
+          <div id="localTaskList"></div>
+        </div>
         <div class="grid grid-3">
           <div class="card line-card">
             <h2 data-i18n="tasks.line1t">自媒体线</h2>
@@ -321,6 +358,16 @@
         </div>
       </section>
 
+      <!-- ============ 模型管理 ============ -->
+      <section class="page" id="page-models" aria-label="模型管理" data-i18n-aria="nav.models">
+        <header class="page-head"><div>
+          <h1 data-i18n="models.title">模型管理</h1>
+          <p class="page-desc" data-i18n="models.desc">模型联网下载一次，之后完全离线。</p>
+        </div></header>
+        <div id="modelsOfflineHint" class="alert alert-warn" hidden data-i18n="models.offlineHint">当前离线本地：在线下载模型已停用。</div>
+        <div id="modelsList"><p class="muted" data-i18n="common.loading">加载中…</p></div>
+      </section>
+
       <!-- ============ 设置 ============ -->
       <section class="page" id="page-settings" aria-label="设置" data-i18n-aria="nav.settings">
         <header class="page-head">
@@ -329,6 +376,19 @@
             <p class="page-desc" data-i18n="settings.desc">界面语言、工作台、输出目录、更新源与令牌。</p>
           </div>
         </header>
+        <div class="card">
+          <h2 data-i18n="settings.mode">联网模式</h2>
+          <div class="mode-switch">
+            <button class="mode-btn active" id="btnModeOffline2" type="button" data-i18n="mode.offline">离线本地</button>
+            <button class="mode-btn" id="btnModeOnline2" type="button" data-i18n="mode.online">联网协同</button>
+          </div>
+          <p class="muted" id="modeNote"></p>
+          <label class="field field-inline"><input type="checkbox" id="subWorkbench"><span data-i18n="settings.subWorkbench">工作台同步</span></label>
+          <label class="field field-inline"><input type="checkbox" id="subMuse"><span data-i18n="settings.subMuse">Muse 协同（令牌/插件唤醒）</span></label>
+          <label class="field field-inline"><input type="checkbox" id="subUpdate"><span data-i18n="settings.subUpdate">自动检查更新</span></label>
+          <p class="muted" data-i18n="settings.subNote">总开关为离线本地时，三个子开关全部强制关闭。</p>
+          <p class="mode-privacy" data-i18n="mode.privacy">自媒体素材仅本地处理，不上传 Muse/云端</p>
+        </div>
         <div class="card">
           <h2 data-i18n="settings.basic">基本设置</h2>
           <label class="field">
@@ -389,6 +449,10 @@
             <button class="btn" id="btnCheckUpdate" type="button" data-i18n="settings.checkUpdate">检查更新</button>
             <button class="btn btn-primary" id="btnDownloadUpdate" type="button" data-i18n="settings.downloadUpdate" hidden>下载更新包</button>
           </div>
+          <div class="btn-row">
+            <button class="btn" id="btnImportUpdate" type="button" data-i18n="settings.importUpdate">导入本地更新包</button>
+          </div>
+          <p class="muted" data-i18n="settings.importUpdateHint">选择下载好的 zip/安装包，校验后手动安装。</p>
           <p class="muted" data-i18n="settings.updateNote">下载后会校验 SHA256，不会自动执行安装，需手动安装（自动安装待真机验证）。</p>
         </div>
       </section>

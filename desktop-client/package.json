@@ -99,7 +99,7 @@
       ]
     }
   },
-  "description": "ReelsStudio 合一桌面客户端：工作台连接、本地提取、剪辑工作流与成片管理合一",
+  "description": "ReelsStudio 合一桌面客户端：离线本地 AI / 联网协同双模式，自媒体素材仅本地处理不上传",
   "devDependencies": {
     "electron": "44.13.3",
     "electron-builder": "^26.18.0"
@@ -117,7 +117,7 @@
     "start": "electron .",
     "test": "node --test \"test/**/*.test.js\""
   },
-  "version": "0.1.1",
+  "version": "0.2.0",
   "overrides": {
     "app-builder-lib": {
       "semver": "^7.8.6"

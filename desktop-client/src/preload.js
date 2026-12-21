@@ -25,6 +25,16 @@ contextBridge.exposeInMainWorld('api', {
   checkUpdate: () => invoke('checkUpdate'),
   downloadUpdate: () => invoke('downloadUpdate'),
   completeWizard: () => invoke('completeWizard'),
+  listLocalTasks: () => invoke('listLocalTasks'),
+  createLocalTask: (task) => invoke('createLocalTask', task),
+  runLocalTask: (id) => invoke('runLocalTask', id),
+  exportHandoff: (opts) => invoke('exportHandoff', opts),
+  importResultPackage: (file) => invoke('importResultPackage', file),
+  importUpdatePackage: (file, opts) => invoke('importUpdatePackage', file, opts),
+  listModels: () => invoke('listModels'),
+  downloadModel: (id) => invoke('downloadModel', id),
+  deleteModel: (id) => invoke('deleteModel', id),
+  pickPackageFile: () => invoke('pickPackageFile'),
 
   onLog: (cb) => {
     if (typeof cb !== 'function') throw new Error('onLog 需要传入回调函数');
