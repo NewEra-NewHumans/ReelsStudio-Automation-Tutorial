@@ -16,7 +16,7 @@ code{background:#eef1f6;padding:1px 6px;border-radius:6px;font-size:.92em;word-b
 pre{background:#16181d;color:#e8eaf0;padding:16px;border-radius:12px;overflow:auto} pre code{background:none;color:inherit;padding:0}
 table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px} th,td{border:1px solid #e2e6ee;padding:8px 12px;text-align:left;vertical-align:top}
 th{background:#f0f3f9} .callout{background:#fff8e6;border:1px solid #f0dfae;border-radius:12px;padding:12px 16px;margin:14px 0}
-a{color:#0b57d0} li{margin:4px 0}
+a{color:#0b57d0} li{margin:4px 0} img{max-width:100%;border-radius:14px;border:1px solid #e2e6ee;margin:10px 0}
 @media(max-width:820px){nav{display:none} main{margin:0;border-radius:0;padding:24px 18px}}
 </style></head><body><div class="layout">
 <nav><div class="brand">ReelsStudio 教程</div><a href="#ch1">第一章 这是什么</a>
@@ -44,15 +44,18 @@ a{color:#0b57d0} li{margin:4px 0}
 <p><strong>先说清三件事：</strong></p>
 <ul><li>工作台要登录；Muse 部署包要一个专属令牌（<code>mh_agent_...</code>）才能联网接入，令牌在工作台网页里生成，不要发给别人。</li><li>自媒体线原片永远留在你电脑上，上传的只是脱敏音频和入库信息。</li><li>没有常驻后台程序：Muse 不挂机轮询，靠呼叫插件在有任务时唤醒。</li></ul>
 </section>
+<p><img src="images/fig1-four-parts.png" alt="图 1｜四件套怎么配合：工作台下单、Muse 干活、插件唤醒、本地工具备料（示意图）"></p>
 <section id="ch2"><h2>第二章 安装总览（顺序别乱）</h2>
 <ol><li>先能登录工作台网站（第三章）。</li><li>给 Muse 装部署包并绑令牌（第四章）。</li><li>Chrome 装呼叫插件并绑定 Muse 对话页（第五章）。</li><li>你的电脑放本地提取工具（第六章，自媒体线必备）。</li><li>跑一条测试任务验收（第七章）。</li></ol>
 <p>只想先看效果：跳过 3、4，手动在 Muse 对话里发「处理服务器任务 #编号」也能跑，插件只是省得你守着。</p>
 </section>
+<p><img src="images/fig2-install-order.png" alt="图 2｜安装顺序五步：登录工作台、装部署包绑令牌、装插件、放提取工具、跑测试任务（示意图）"></p>
 <section id="ch3"><h2>第三章 工作台网站</h2>
 <p>工作台地址：<a href="https://reelsstudio-muse-harness.mmreels-studio.workers.dev">https://reelsstudio-muse-harness.mmreels-studio.workers.dev</a></p>
 <ol><li>用 Chrome 打开，未登录直接是登录页：填「用户名」和「密码」，点「登录工作台」。没有注册入口，账号由管理员开通；用户名分 owner / editor / viewer 三种角色，用管理员给你的那个。</li><li>登录页标题下写着 Engine v2.8.14，和部署包版本对得上就是对的站。</li><li>登录后先去 Muse 管理页（地址后面加 <code>#/muse/manage</code>），这里生成 Muse 的专属令牌，第四章要用。</li><li>日常下单、看进度、审听交付都在这个网站里，不用装任何东西。</li></ol>
 <div class="callout">登录后的具体菜单以你账号实际显示为准；本教程编写时实测了登录页，登录后界面未实测。</div>
 </section>
+<p><img src="images/fig3-login.png" alt="图 3｜工作台登录页：用户名/密码登录，没有注册入口（示意图）"></p>
 <section id="ch4"><h2>第四章 安装 Muse 部署包</h2>
 <h3>4.1 先备好环境</h3>
 <p>Muse 所在电脑需要：</p>
@@ -80,12 +83,14 @@ python3 harness_cli.py setup-aligner   # 下载校验声学对齐模型（首次
 python3 harness_cli.py update</code></pre>
 <p>自动拉增量包、校验哈希、跑自检，<code>项目/</code> 目录保留不动。不用重新解压整包，也不用重新绑令牌。</p>
 </section>
+<p><img src="images/fig4-install-cmd.png" alt="图 4｜部署包一条命令安装：自检、绑身份、体检自动三步（示意图）"></p>
 <section id="ch5"><h2>第五章 安装 Muse 呼叫插件（Chrome）</h2>
 <p>插件作用：工作台有新任务时，自动在 Muse 对话页发「处理服务器任务 #编号」唤醒 Muse；Muse 正忙就排队，标签页关了或登录失效会向工作台告警。</p>
 <ol><li>解压出 <code>muse呼叫插件</code> 文件夹（里面有 <code>manifest.json</code>、<code>popup.html</code> 等 5 个文件），放固定位置别删。</li><li>Chrome 打开 <code>chrome://extensions</code>，右上角打开「开发者模式」。</li><li>点「加载已解压的扩展程序」，选 <code>muse呼叫插件</code> 文件夹。</li><li>在 Chrome 里正常登录一次工作台网站，再打开 Muse 对话网页并登录。</li><li>点浏览器右上角插件图标，弹出配置面板： - 填工作台网址，点「保存配置」； - 切到 Muse 对话页，点「用当前标签页」，填 Muse 名称（必须和工作台里令牌的名称一致，如 <code>muse-alpha</code>），点「+ 添加绑定」； - 点「立即探活检查」，看到绿色「就绪空闲」就是上线了。</li></ol>
 <p><strong>先说清：</strong></p>
 <ul><li>插件权限里有访问所有 https 网站一项，这是它能在任意 Muse 对话页注入唤醒句的代价；它实际只连你填的工作台网址，唤醒内容只有任务编号。介意的话可以不装，手动发唤醒句效果一样。</li><li>多个 Muse 就绑多个标签页，按名称路由，互不串单。</li><li>插件文件夹删了或移动了，Chrome 里插件会失效，重新加载一次并重新绑定。</li></ul>
 </section>
+<p><img src="images/fig5-plugin.png" alt="图 5｜呼叫插件配置面板：填工作台网址、绑 Muse 标签页、探活看状态灯（示意图）"></p>
 <section id="ch6"><h2>第六章 本地提取工具（你的电脑）</h2>
 <p>自媒体线第一步在你自己电脑上做：原片不上传，工具批量产出入库信息 + 原声 MP3 + 变音脱敏 MP3。</p>
 <h3>6.1 Windows</h3>
@@ -102,10 +107,12 @@ python3 harness_cli.py update</code></pre>
 <h3>6.5 可调参数（一般不用动）</h3>
 <p>用记事本/文本编辑打开脚本，顶部参数区可改：气口阈值（漏检调高到 -30dB，误检多调低到 -40dB）、最短气口秒数、MP3 码率、变音半音数、默认模式。改之前先复制一份备份，改错格式它会报错拦下。</p>
 </section>
+<p><img src="images/fig6-extractor.png" alt="图 6｜本地提取工具产出：原声/变音 MP3、入库 JSON、体检报告，原片不上传（示意图）"></p>
 <section id="ch7"><h2>第七章 快速上手：跑通第一条任务</h2>
 <ol><li><strong>备素材</strong>：自媒体线先在本地跑提取工具模式 1，拿到入库 JSON + MP3；口播线备好 Flow 切片；祷告线备好文案和背景素材。</li><li><strong>工作台下单</strong>：登录工作台，建批次/加视频，选对制作线，填视频编号、文案、样式编号（S 编号字幕样式、O 编号经文卡）等需求，提交。</li><li><strong>唤醒 Muse</strong>：装了插件会自动唤醒；没装就到 Muse 对话页发「处理服务器任务 #编号」。</li><li><strong>Muse 干活</strong>：它会认领任务、按任务卡一步步跑（预检 → 粗剪 → 字幕锁定 → 语义规划 → 渲染合成 → 质检），进度在工作台能看；需要你确认的节点（如切片排序、字幕核对）会停下来等你。</li><li><strong>验收交付</strong>：工作台看交付件。自媒体线下载达芬奇素材包导入，做手动两步（第八章）；口播线直接拿成片；祷告线拿滚动成片。</li><li><strong>回执销单</strong>：Muse 完成后自动回工作台销单，你不用管。</li></ol>
 <p>第一条建议拿一条短的、素材齐全的练手，跑通再批量下单。</p>
 </section>
+<p><img src="images/fig7-task-flow.png" alt="图 7｜一条任务全流程：备素材、下单、唤醒、干活、验收、销单（示意图）"></p>
 <section id="ch8"><h2>第八章 三条制作线详解</h2>
 <h3>8.1 自媒体线（真人实拍 → 达芬奇 7 轨 + 单件）</h3>
 <p>输入：本地提取的音频 + 入库信息 + 文案（原片不上云）。 流程：立项预检 → 气口粗剪 → 缅语字幕（单行 ≤23 码位）→ 你在达芬奇核对字幕后锁定 → 语义规划（结构/样式/特效/经文卡/标题配乐）→ 并行渲染经文卡、绿背字幕、特效标题 → 多轨合成质检打包。 交付：7 轨 XML + 单件素材包。导入达芬奇后你手动两步：</p>
@@ -114,6 +121,8 @@ python3 harness_cli.py update</code></pre>
 <p>输入：Flow 切片（多片段或 zip）+ 文案。 流程：预检（含人设闭眼检查）→ 切片拼接（排序要你确认一次）→ 字幕直接锁定（免达芬奇核对）→ 语义规划 → 一键合成成片 + 质检拼图 + 伴随 7 轨 XML。 交付：成片 MP4。这条线不出绿背字幕套件，别拿自媒体线的交付标准套它。</p>
 <h3>8.3 祷告词线（文案 → 滚动渲染）</h3>
 <p>输入：祷告文案 + 背景素材（静图转动态或现成动态视频）+ 样式编号。 可调：分辨率 720×1280（默认）/1080×1920、滚动或逐条动画、双角色样式、装饰元素。交付滚动成片。</p>
+<p><img src="images/fig8-three-lines.png" alt="图 8｜三条制作线：自媒体交付 7 轨、口播交付成片、祷告滚动渲染（示意图）"></p>
+<p><img src="images/fig9-davinci.png" alt="图 9｜达芬奇 7 轨交付：V2 抠绿、V1 拖特效，手动两步（示意图）"></p>
 <h3>8.4 工作表（23 页）怎么用</h3>
 <p>部署包里的 <code>自动剪辑工作流_表技一体工作表.xlsx</code> 是规则真源：</p>
 <ul><li><code>00A_需求表_真人线</code> / <code>00B_需求表_FlowAI线</code>：下单需求填这里（样式编号、底图、链接等）。</li><li><code>03</code>–<code>05</code> 规则页：段落策略、密度冲突、轨道规范；改了规则要同步回部署包才生效，别只改表不通知 Muse。</li><li><code>06</code>–<code>18</code> 任务卡页：每一步的执行说明，排查时对照看。</li><li><code>19_素材索引</code>：BGM、音效、经文底图编号在这查。</li></ul>
@@ -126,6 +135,7 @@ python3 harness_cli.py update</code></pre>
 <section id="ch10"><h2>第十章 安全与隐私</h2>
 <ul><li><strong>原片不上云</strong>：自媒体线只上传脱敏/纯音频与入库信息；成品走下载链接或达芬奇离线包交付。</li><li><strong>令牌</strong>：明文存在本机配置文件，别外发别截图；泄露就作废重生成。</li><li><strong>插件权限</strong>：能访问所有 https 网站、能读写标签页，这是唤醒注入必需的；只装这一份官方包，别装来路不明的改版。</li><li><strong>联网范围</strong>：工作台域名、官方字幕样式库、对齐模型下载源（HuggingFace/镜像）、提取工具装 FFmpeg 时的 ffmpeg.org。更新包带哈希校验，对不上会拒绝。</li><li><strong>无常驻</strong>：不装 cron/systemd 后台轮询；Muse 不在对话页开着，任务就等着，不会自己乱跑。</li><li><strong>本地脚本</strong>：bat/.command 都是明文脚本，运行前可打开检查；SmartScreen/Gatekeeper 拦截是未签名自制脚本的正常现象，只对确认来源的文件放行。</li></ul>
 </section>
+<p><img src="images/fig10-security.png" alt="图 10｜安全边界：原片和令牌留在本机，任务进度和脱敏音频联网（示意图）"></p>
 <section id="ch11"><h2>第十一章 常见问题</h2>
 <table><thead><tr><th>问题</th><th>原因与处理</th></tr></thead><tbody><tr><td>自检不过</td><td>多半缺 Pillow/ffmpeg/node，看报错补装；或解压不完整，重新完整解压</td></tr><tr><td><code>whoami</code> 失败</td><td>令牌填错或已作废，去工作台重新生成再绑；或网络连不上工作台</td></tr><tr><td>插件不唤醒</td><td>Muse 对话页关了/登录失效；插件里名称和令牌名称对不上；先点「立即探活检查」看状态灯</td></tr><tr><td>Muse 忙时不响应</td><td>正常，它排队不打断当前生成，空闲自动发</td></tr><tr><td>提取工具没产出</td><td>素材格式不支持或文件夹选错；看窗口最后的完成/报错行</td></tr><tr><td>变音 MP3 声音怪</td><td>默认 +3.6 半音脱敏就是这样，要原声用原声 MP3</td></tr><tr><td>字幕单行超长被拦</td><td>缅语单行 ≤23 码位是铁律，长单词独占一条，不要手动硬拆词</td></tr><tr><td>自媒体线交付没有成片</td><td>正常，交付是达芬奇 7 轨 + 单件，手动两步后自己导出</td></tr><tr><td>口播线没有绿背字幕</td><td>正常，口播线直接烧录成片，不出绿背套件</td></tr><tr><td>更新后项目没了</td><td>更新保留 <code>项目/</code> 目录；真没了先别重跑，查是不是装到了另一个目录</td></tr></tbody></table>
 </section>
