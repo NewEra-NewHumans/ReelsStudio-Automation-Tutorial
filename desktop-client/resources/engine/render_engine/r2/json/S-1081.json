@@ -1,0 +1,28 @@
+{
+  "selection": "C02",
+  "tags": "十字架 · 三行滚读 固定目光在中间一行。旧句退到上方，下一句提前显现，烛火轻晃。 主啊，夜幕降临时，请守护我的家人，赐他们平安。 天主教 祷告",
+  "id": "S-1081",
+  "title": "守夜烛光",
+  "engine": "advent-1",
+  "renderer": "/advent/player.js",
+  "layout": {
+    "pos_x_norm": 0.5,
+    "pos_y_norm": 0.533
+  },
+  "typography": {
+    "font_family": "Noto Sans Myanmar UI ExtraBold"
+  },
+  "effects": {
+    "scrolling_mode": false
+  },
+  "stage_bg": "photo-dark",
+  "name": "S-1081_守夜烛光",
+  "category": "字幕组合",
+  "kind": "subtitle",
+  "language": "my",
+  "source_vn_id": "S-1078",
+  "font_family": "Noto Sans Myanmar UI ExtraBold",
+  "font_keys_json": "[\"fonts/NotoSansMyanmarUI-ExtraBold.ttf\"]",
+  "font_profile_id": "noto-ui",
+  "sample_text_my": "ဘုရားသခင် သင့်ကို ကောင်းချီးပေးပါစေ၊ “အာမင်”"
+}

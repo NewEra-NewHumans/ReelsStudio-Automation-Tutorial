@@ -1,0 +1,28 @@
+{
+  "selection": "C04",
+  "tags": "新年 · 上下对句 上句定住，下句在星光下接入。烟花和浮灯分居画面两端。 新的一年，愿天主赐福每个家庭。 天主教 祷告",
+  "id": "S-1080",
+  "title": "河上灯愿",
+  "engine": "advent-1",
+  "renderer": "/advent/player.js",
+  "layout": {
+    "pos_x_norm": 0.5,
+    "pos_y_norm": 0.533
+  },
+  "typography": {
+    "font_family": "Noto Sans Myanmar UI ExtraBold"
+  },
+  "effects": {
+    "scrolling_mode": false
+  },
+  "stage_bg": "photo-dark",
+  "name": "S-1080_河上灯愿",
+  "category": "字幕组合",
+  "kind": "subtitle",
+  "language": "my",
+  "source_vn_id": "S-1080",
+  "font_family": "Noto Sans Myanmar UI ExtraBold",
+  "font_keys_json": "[\"fonts/NotoSansMyanmarUI-ExtraBold.ttf\"]",
+  "font_profile_id": "noto-ui",
+  "sample_text_my": "ဘုရားသခင် သင့်ကို ကောင်းချီးပေးပါစေ၊ “အာမင်”"
+}

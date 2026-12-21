@@ -1,0 +1,28 @@
+{
+  "selection": "C08",
+  "tags": "圣母侧身祷告 · 整页伴读 保留整页让观众自己阅读。页边金星跟随人声，读到阿们时落下。 圣母玛利亚，求你今日及永远为我们祈祷。阿们。 天主教 祷告",
+  "id": "S-1076",
+  "title": "圣母祷笺",
+  "engine": "advent-1",
+  "renderer": "/advent/player.js",
+  "layout": {
+    "pos_x_norm": 0.5,
+    "pos_y_norm": 0.533
+  },
+  "typography": {
+    "font_family": "Noto Sans Myanmar UI ExtraBold"
+  },
+  "effects": {
+    "scrolling_mode": false
+  },
+  "stage_bg": "photo",
+  "name": "S-1076_圣母祷笺",
+  "category": "字幕组合",
+  "kind": "subtitle",
+  "language": "my",
+  "source_vn_id": "S-1084",
+  "font_family": "Noto Sans Myanmar UI ExtraBold",
+  "font_keys_json": "[\"fonts/NotoSansMyanmarUI-ExtraBold.ttf\"]",
+  "font_profile_id": "noto-ui",
+  "sample_text_my": "ဘုရားသခင် သင့်ကို ကောင်းချီးပေးပါစေ၊ “အာမင်”"
+}

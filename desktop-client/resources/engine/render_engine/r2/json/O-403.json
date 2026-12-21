@@ -1,0 +1,27 @@
+{
+  "selection": "R11",
+  "tags": "天主教 十字架 祷告 圣光",
+  "id": "O-403",
+  "title": "光墙推进",
+  "engine": "advent-1",
+  "renderer": "/advent/player.js",
+  "layout": {
+    "pos_x_norm": 0.5,
+    "pos_y_norm": 0.533
+  },
+  "typography": {
+    "font_family": "Noto Sans Myanmar UI ExtraBold"
+  },
+  "effects": {
+    "scrolling_mode": true
+  },
+  "stage_bg": "photo-dark",
+  "name": "O-403_光墙推进",
+  "category": "覆层",
+  "kind": "overlay",
+  "language": "my",
+  "source_vn_id": "O-407",
+  "font_family": "Noto Sans Myanmar UI ExtraBold",
+  "font_keys_json": "[\"fonts/NotoSansMyanmarUI-ExtraBold.ttf\"]",
+  "font_profile_id": "noto-ui"
+}

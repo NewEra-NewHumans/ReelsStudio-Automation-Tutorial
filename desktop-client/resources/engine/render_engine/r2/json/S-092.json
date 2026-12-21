@@ -1,0 +1,90 @@
+{
+  "schema": "universal-subtitle-style/1.0",
+  "id": "S-092",
+  "name": "S-092_逐个出字大小-爆贴",
+  "category": "01_VideoKit全套35动效与22笔刷官方原型(277款)",
+  "source": "VideoKit-se-20",
+  "language": "my",
+  "software_independent": true,
+  "canvas": {
+    "width": 1080,
+    "height": 1920
+  },
+  "region": "half_bottom_dual_safe",
+  "typography": {
+    "font_family": "Noto Sans Myanmar UI",
+    "fontsize_1080p": 84,
+    "ass_fontsize_1080p": 108,
+    "bold": true,
+    "italic": false,
+    "uppercase": false,
+    "letter_spacing": 0,
+    "line_spacing": 42,
+    "orig_vn_font_family": "Open Sans"
+  },
+  "colors": {
+    "text": "#FFFFFF",
+    "highlight": "#fff701",
+    "highlight_bg": "#c61e00",
+    "outline": "#2D1B4E",
+    "outline_width_px": 6,
+    "shadow": "#000000",
+    "shadow_blur": 0,
+    "box_bg": null,
+    "box_opacity_0_255": 0,
+    "box_radius_px": 14,
+    "box_brush_style": "rect",
+    "gradient_text_enabled": false,
+    "gradient_colors": null
+  },
+  "layout": {
+    "pos_x_norm": 0.5,
+    "pos_y_norm": 0.5,
+    "wrap_width_percent": 84,
+    "mixed_layout": null,
+    "global_mask": {
+      "enabled": false,
+      "color": "#05070B",
+      "opacity": 0
+    }
+  },
+  "effects": {
+    "animation": "pop",
+    "dynamic_box": true,
+    "karaoke_word_highlight": true,
+    "extrude_3d": false,
+    "stroke_expand": false,
+    "fullpage_typewriter": false,
+    "scrolling_mode": false,
+    "spectrum_bars": false,
+    "ambient_lighting": false,
+    "use_underline": false
+  },
+  "raw_style_params": {
+    "karaoke_highlight": true,
+    "font_family": "Noto Sans Myanmar UI",
+    "fontsize": 84,
+    "color_text": "#FFFFFF",
+    "color_high": "#fff701",
+    "use_box": false,
+    "use_stroke": true,
+    "border_width": 6,
+    "color_outline": "#2D1B4E",
+    "opacity_outline": 255,
+    "dynamic_box": true,
+    "color_high_bg": "#c61e00",
+    "opacity_high_bg": 255,
+    "dynamic_radius": 8,
+    "line_spacing": 42,
+    "font_weight": 900,
+    "letter_spacing": 0,
+    "uppercase": false,
+    "text_transform": "none",
+    "pos_y": 0.5
+  },
+  "title": "逐个出字大小-爆贴",
+  "font_family": "Noto Sans Myanmar UI",
+  "font_profile_id": "noto-sans-mm-ui",
+  "font_keys_json": "[\"fonts/NotoSansMyanmarUI-Bold.ttf\"]",
+  "sample_text_my": "ဘုရားသခင် သင့်ကို ကောင်းချီးပေးပါစေ၊ အာမင်။"
+}

@@ -1,0 +1,27 @@
+{
+  "selection": "R12",
+  "tags": "天主教 十字架 祷告 圣光",
+  "id": "O-402",
+  "title": "圣阶升降",
+  "engine": "advent-1",
+  "renderer": "/advent/player.js",
+  "layout": {
+    "pos_x_norm": 0.5,
+    "pos_y_norm": 0.533
+  },
+  "typography": {
+    "font_family": "Noto Sans Myanmar UI ExtraBold"
+  },
+  "effects": {
+    "scrolling_mode": true
+  },
+  "stage_bg": "photo",
+  "name": "O-402_圣阶升降",
+  "category": "覆层",
+  "kind": "overlay",
+  "language": "my",
+  "source_vn_id": "O-408",
+  "font_family": "Noto Sans Myanmar UI ExtraBold",
+  "font_keys_json": "[\"fonts/NotoSansMyanmarUI-ExtraBold.ttf\"]",
+  "font_profile_id": "noto-ui"
+}

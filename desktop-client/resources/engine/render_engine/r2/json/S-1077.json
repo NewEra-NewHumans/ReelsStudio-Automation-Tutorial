@@ -1,0 +1,28 @@
+{
+  "selection": "C07",
+  "tags": "越南新年 · 翻页短句 随每句祈愿翻过一天。桃花飘落，落笔停在句尾。 新年来了！愿我把过去的忧虑交托在主手中。 天主教 祷告",
+  "id": "S-1077",
+  "title": "桃花翻历",
+  "engine": "advent-1",
+  "renderer": "/advent/player.js",
+  "layout": {
+    "pos_x_norm": 0.5,
+    "pos_y_norm": 0.533
+  },
+  "typography": {
+    "font_family": "Noto Sans Myanmar UI ExtraBold"
+  },
+  "effects": {
+    "scrolling_mode": false
+  },
+  "stage_bg": "photo",
+  "name": "S-1077_桃花翻历",
+  "category": "字幕组合",
+  "kind": "subtitle",
+  "language": "my",
+  "source_vn_id": "S-1083",
+  "font_family": "Noto Sans Myanmar UI ExtraBold",
+  "font_keys_json": "[\"fonts/NotoSansMyanmarUI-ExtraBold.ttf\"]",
+  "font_profile_id": "noto-ui",
+  "sample_text_my": "ဘုရားသခင် သင့်ကို ကောင်းချီးပေးပါစေ၊ “အာမင်”"
+}

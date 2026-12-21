@@ -1,0 +1,27 @@
+{
+  "selection": "R09",
+  "tags": "圣诞",
+  "id": "O-409",
+  "title": "左右交接",
+  "engine": "advent-1",
+  "renderer": "/advent/player.js",
+  "layout": {
+    "pos_x_norm": 0.5,
+    "pos_y_norm": 0.533
+  },
+  "typography": {
+    "font_family": "Noto Sans Myanmar UI ExtraBold"
+  },
+  "effects": {
+    "scrolling_mode": true
+  },
+  "stage_bg": "photo",
+  "name": "O-409_左右交接",
+  "category": "覆层",
+  "kind": "overlay",
+  "language": "my",
+  "source_vn_id": "O-406",
+  "font_family": "Noto Sans Myanmar UI ExtraBold",
+  "font_keys_json": "[\"fonts/NotoSansMyanmarUI-ExtraBold.ttf\"]",
+  "font_profile_id": "noto-ui"
+}

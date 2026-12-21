@@ -1,0 +1,28 @@
+{
+  "selection": "B04",
+  "tags": "圣诞 铃铛 滚动",
+  "id": "S-1083",
+  "title": "圣诞双铃 · 金线领唱",
+  "engine": "advent-1",
+  "renderer": "/advent/player.js",
+  "layout": {
+    "pos_x_norm": 0.5,
+    "pos_y_norm": 0.533
+  },
+  "typography": {
+    "font_family": "Noto Sans Myanmar UI ExtraBold"
+  },
+  "effects": {
+    "scrolling_mode": false
+  },
+  "stage_bg": "photo",
+  "name": "S-1083_圣诞双铃 · 金线领唱",
+  "category": "字幕组合",
+  "kind": "subtitle",
+  "language": "my",
+  "source_vn_id": "S-1076",
+  "font_family": "Noto Sans Myanmar UI ExtraBold",
+  "font_keys_json": "[\"fonts/NotoSansMyanmarUI-ExtraBold.ttf\"]",
+  "font_profile_id": "noto-ui",
+  "sample_text_my": "ဘုရားသခင် သင့်ကို ကောင်းချီးပေးပါစေ၊ “အာမင်”"
+}

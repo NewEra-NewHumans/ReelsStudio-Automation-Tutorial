@@ -1,0 +1,27 @@
+{
+  "selection": "R01",
+  "tags": "圣诞",
+  "id": "O-401",
+  "title": "积雪红牌",
+  "engine": "advent-1",
+  "renderer": "/advent/player.js",
+  "layout": {
+    "pos_x_norm": 0.5,
+    "pos_y_norm": 0.533
+  },
+  "typography": {
+    "font_family": "Noto Sans Myanmar UI ExtraBold"
+  },
+  "effects": {
+    "scrolling_mode": true
+  },
+  "stage_bg": "photo-light",
+  "name": "O-401_积雪红牌",
+  "category": "覆层",
+  "kind": "overlay",
+  "language": "my",
+  "source_vn_id": "O-401",
+  "font_family": "Noto Sans Myanmar UI ExtraBold",
+  "font_keys_json": "[\"fonts/NotoSansMyanmarUI-ExtraBold.ttf\"]",
+  "font_profile_id": "noto-ui"
+}

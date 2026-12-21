@@ -1,0 +1,28 @@
+{
+  "selection": "C09",
+  "tags": "圣诞 · 逐词跟读 歌词保持整行，音符跳至当前词，星光在下方谱线上呼应。 钟声响起，庆祝主降生！愿地上善心的人享有平安。 天主教 祷告",
+  "id": "S-1074",
+  "title": "钟声成谱",
+  "engine": "advent-1",
+  "renderer": "/advent/player.js",
+  "layout": {
+    "pos_x_norm": 0.5,
+    "pos_y_norm": 0.533
+  },
+  "typography": {
+    "font_family": "Noto Sans Myanmar UI ExtraBold"
+  },
+  "effects": {
+    "scrolling_mode": false
+  },
+  "stage_bg": "photo-dark",
+  "name": "S-1074_钟声成谱",
+  "category": "字幕组合",
+  "kind": "subtitle",
+  "language": "my",
+  "source_vn_id": "S-1085",
+  "font_family": "Noto Sans Myanmar UI ExtraBold",
+  "font_keys_json": "[\"fonts/NotoSansMyanmarUI-ExtraBold.ttf\"]",
+  "font_profile_id": "noto-ui",
+  "sample_text_my": "ဘုရားသခင် သင့်ကို ကောင်းချီးပေးပါစေ၊ “အာမင်”"
+}

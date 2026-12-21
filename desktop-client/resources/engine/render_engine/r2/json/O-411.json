@@ -1,0 +1,27 @@
+{
+  "selection": "R05",
+  "tags": "圣诞 天主教 圣母 祈祷",
+  "id": "O-411",
+  "title": "玫瑰念珠",
+  "engine": "advent-1",
+  "renderer": "/advent/player.js",
+  "layout": {
+    "pos_x_norm": 0.5,
+    "pos_y_norm": 0.533
+  },
+  "typography": {
+    "font_family": "Noto Sans Myanmar UI ExtraBold"
+  },
+  "effects": {
+    "scrolling_mode": true
+  },
+  "stage_bg": "photo-dark",
+  "name": "O-411_玫瑰念珠",
+  "category": "覆层",
+  "kind": "overlay",
+  "language": "my",
+  "source_vn_id": "O-404",
+  "font_family": "Noto Sans Myanmar UI ExtraBold",
+  "font_keys_json": "[\"fonts/NotoSansMyanmarUI-ExtraBold.ttf\"]",
+  "font_profile_id": "noto-ui"
+}

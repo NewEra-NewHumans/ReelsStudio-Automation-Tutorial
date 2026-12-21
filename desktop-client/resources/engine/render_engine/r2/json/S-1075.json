@@ -1,0 +1,28 @@
+{
+  "selection": "C10",
+  "tags": "十字架 · 两行递进 朝阳从十字架后升起。刚读过的一句收小，让出下一行。 每天早晨睁开眼，我感谢主赐予新的生命。 天主教 祷告",
+  "id": "S-1075",
+  "title": "晨光谢祷",
+  "engine": "advent-1",
+  "renderer": "/advent/player.js",
+  "layout": {
+    "pos_x_norm": 0.5,
+    "pos_y_norm": 0.533
+  },
+  "typography": {
+    "font_family": "Noto Sans Myanmar UI ExtraBold"
+  },
+  "effects": {
+    "scrolling_mode": false
+  },
+  "stage_bg": "photo",
+  "name": "S-1075_晨光谢祷",
+  "category": "字幕组合",
+  "kind": "subtitle",
+  "language": "my",
+  "source_vn_id": "S-1086",
+  "font_family": "Noto Sans Myanmar UI ExtraBold",
+  "font_keys_json": "[\"fonts/NotoSansMyanmarUI-ExtraBold.ttf\"]",
+  "font_profile_id": "noto-ui",
+  "sample_text_my": "ဘုရားသခင် သင့်ကို ကောင်းချီးပေးပါစေ၊ “အာမင်”"
+}

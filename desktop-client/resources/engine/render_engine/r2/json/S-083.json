@@ -1,0 +1,90 @@
+{
+  "schema": "universal-subtitle-style/1.0",
+  "id": "S-083",
+  "name": "S-083_暗蓝灰_薄荷高亮",
+  "category": "01_VideoKit全套35动效与22笔刷官方原型(277款)",
+  "source": "VideoKit-se-11",
+  "language": "my",
+  "software_independent": true,
+  "canvas": {
+    "width": 1080,
+    "height": 1920
+  },
+  "region": "half_bottom_dual_safe",
+  "typography": {
+    "font_family": "Noto Sans Myanmar UI ExtraBold",
+    "fontsize_1080p": 84,
+    "ass_fontsize_1080p": 108,
+    "bold": true,
+    "italic": false,
+    "uppercase": false,
+    "letter_spacing": 0,
+    "line_spacing": 42,
+    "orig_vn_font_family": "Montserrat"
+  },
+  "colors": {
+    "text": "#FFFFFF",
+    "highlight": "#A7FFEB",
+    "highlight_bg": null,
+    "outline": null,
+    "outline_width_px": 0,
+    "shadow": "#000000",
+    "shadow_blur": 0,
+    "box_bg": "#1D3B4C",
+    "box_opacity_0_255": 255,
+    "box_radius_px": 2,
+    "box_brush_style": "rect",
+    "gradient_text_enabled": false,
+    "gradient_colors": null
+  },
+  "layout": {
+    "pos_x_norm": 0.5,
+    "pos_y_norm": 0.5,
+    "wrap_width_percent": 84,
+    "mixed_layout": null,
+    "global_mask": {
+      "enabled": false,
+      "color": "#05070B",
+      "opacity": 0
+    }
+  },
+  "effects": {
+    "animation": "pop",
+    "dynamic_box": false,
+    "karaoke_word_highlight": true,
+    "extrude_3d": false,
+    "stroke_expand": false,
+    "fullpage_typewriter": false,
+    "scrolling_mode": false,
+    "spectrum_bars": false,
+    "ambient_lighting": false,
+    "use_underline": false
+  },
+  "raw_style_params": {
+    "karaoke_highlight": true,
+    "use_box": true,
+    "box_adaptive_width": true,
+    "color_bg": "#1D3B4C",
+    "opacity_bg": 255,
+    "color_text": "#FFFFFF",
+    "color_high": "#A7FFEB",
+    "use_stroke": false,
+    "shadow_blur": 0,
+    "box_radius": 2,
+    "box_padding_x": 16,
+    "box_padding_y": 10,
+    "font_weight": 900,
+    "line_spacing": 42,
+    "font_family": "Noto Sans Myanmar UI ExtraBold",
+    "letter_spacing": 0,
+    "fontsize": 84,
+    "uppercase": false,
+    "text_transform": "none",
+    "pos_y": 0.5
+  },
+  "title": "暗蓝灰_薄荷高亮",
+  "font_family": "Noto Sans Myanmar UI ExtraBold",
+  "font_profile_id": "noto-sans-mm-ui",
+  "font_keys_json": "[\"fonts/NotoSansMyanmarUI-ExtraBold.ttf\"]",
+  "sample_text_my": "ဘုရားသခင် သင့်ကို ကောင်းချီးပေးပါစေ၊ အာမင်။"
+}

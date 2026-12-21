@@ -1,0 +1,28 @@
+{
+  "selection": "C06",
+  "tags": "圣诞 · 横幅领读 钟摆带动红绸入场。领句留在绸带上，回应逐行展开。 圣诞快乐！耶稣降生了，愿世间有和平。 天主教 祷告",
+  "id": "S-1078",
+  "title": "双钟报喜",
+  "engine": "advent-1",
+  "renderer": "/advent/player.js",
+  "layout": {
+    "pos_x_norm": 0.5,
+    "pos_y_norm": 0.533
+  },
+  "typography": {
+    "font_family": "Noto Sans Myanmar UI ExtraBold"
+  },
+  "effects": {
+    "scrolling_mode": false
+  },
+  "stage_bg": "photo",
+  "name": "S-1078_双钟报喜",
+  "category": "字幕组合",
+  "kind": "subtitle",
+  "language": "my",
+  "source_vn_id": "S-1082",
+  "font_family": "Noto Sans Myanmar UI ExtraBold",
+  "font_keys_json": "[\"fonts/NotoSansMyanmarUI-ExtraBold.ttf\"]",
+  "font_profile_id": "noto-ui",
+  "sample_text_my": "ဘုရားသခင် သင့်ကို ကောင်းချီးပေးပါစေ၊ “အာမင်”"
+}

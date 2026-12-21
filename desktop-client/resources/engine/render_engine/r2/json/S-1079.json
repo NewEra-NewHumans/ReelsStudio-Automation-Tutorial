@@ -1,0 +1,28 @@
+{
+  "selection": "C05",
+  "tags": "十字架 · 逐词重音 跟着人声切换大字。句末用黄笔刷收住，上一句缩到下方。 别害怕！有主在身边，我永远不会孤单。 天主教 祷告",
+  "id": "S-1079",
+  "title": "别害怕",
+  "engine": "advent-1",
+  "renderer": "/advent/player.js",
+  "layout": {
+    "pos_x_norm": 0.5,
+    "pos_y_norm": 0.533
+  },
+  "typography": {
+    "font_family": "Noto Sans Myanmar UI ExtraBold"
+  },
+  "effects": {
+    "scrolling_mode": false
+  },
+  "stage_bg": "photo-dark",
+  "name": "S-1079_别害怕",
+  "category": "字幕组合",
+  "kind": "subtitle",
+  "language": "my",
+  "source_vn_id": "S-1081",
+  "font_family": "Noto Sans Myanmar UI ExtraBold",
+  "font_keys_json": "[\"fonts/NotoSansMyanmarUI-ExtraBold.ttf\"]",
+  "font_profile_id": "noto-ui",
+  "sample_text_my": "ဘုရားသခင် သင့်ကို ကောင်းချီးပေးပါစေ၊ “အာမင်”"
+}

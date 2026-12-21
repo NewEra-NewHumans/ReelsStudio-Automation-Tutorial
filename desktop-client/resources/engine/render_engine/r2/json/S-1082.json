@@ -1,0 +1,28 @@
+{
+  "selection": "C01",
+  "tags": "圣诞 · 双行接力 上行交代场景，下行手写体接住重音。星芒沿字底划过，马槽留在下方。 今夜，小星星引我回到圣婴身边。 天主教 祷告",
+  "id": "S-1082",
+  "title": "星引马槽",
+  "engine": "advent-1",
+  "renderer": "/advent/player.js",
+  "layout": {
+    "pos_x_norm": 0.5,
+    "pos_y_norm": 0.533
+  },
+  "typography": {
+    "font_family": "Noto Sans Myanmar UI ExtraBold"
+  },
+  "effects": {
+    "scrolling_mode": false
+  },
+  "stage_bg": "photo-dark",
+  "name": "S-1082_星引马槽",
+  "category": "字幕组合",
+  "kind": "subtitle",
+  "language": "my",
+  "source_vn_id": "S-1077",
+  "font_family": "Noto Sans Myanmar UI ExtraBold",
+  "font_keys_json": "[\"fonts/NotoSansMyanmarUI-ExtraBold.ttf\"]",
+  "font_profile_id": "noto-ui",
+  "sample_text_my": "ဘုရားသခင် သင့်ကို ကောင်းချီးပေးပါစေ၊ “အာမင်”"
+}
