@@ -1,0 +1,31 @@
+{
+  "selection": "D11",
+  "tags": "天主教 十字架 祷告 圣光",
+  "id": "S-953",
+  "title": "圣火铸字",
+  "engine": "advent-1",
+  "renderer": "/advent/player.js",
+  "layout": {
+    "pos_x_norm": 0.5,
+    "pos_y_norm": 0.75,
+    "wrap_lines": 1
+  },
+  "typography": {
+    "font_family": "Noto Sans Myanmar UI ExtraBold"
+  },
+  "effects": {
+    "scrolling_mode": false
+  },
+  "stage_bg": "photo-dark",
+  "name": "S-953_圣火铸字",
+  "category": "字幕",
+  "kind": "subtitle",
+  "language": "my",
+  "source_vn_id": "S-1094",
+  "font_family": "Noto Sans Myanmar UI ExtraBold",
+  "font_keys_json": "[\"fonts/NotoSansMyanmarUI-ExtraBold.ttf\"]",
+  "font_profile_id": "noto-ui",
+  "sample_text_my": "ဘုရားသခင် သင့်ကို ကောင်းချီးပေးပါစေ၊ “အာမင်”",
+  "region": "lower_third_safe",
+  "single_line": true
+}

@@ -1,0 +1,29 @@
+{
+  "selection": "D02",
+  "tags": "圣诞",
+  "id": "S-939",
+  "title": "金箔祷词",
+  "engine": "advent-1",
+  "renderer": "/advent/player.js",
+  "layout": {
+    "pos_x_norm": 0.5,
+    "pos_y_norm": 0.75
+  },
+  "typography": {
+    "font_family": "Noto Sans Myanmar UI ExtraBold"
+  },
+  "effects": {
+    "scrolling_mode": false
+  },
+  "stage_bg": "photo-dark",
+  "name": "S-939_金箔祷词",
+  "category": "字幕",
+  "kind": "subtitle",
+  "language": "my",
+  "source_vn_id": "S-1088",
+  "font_family": "Noto Sans Myanmar UI ExtraBold",
+  "font_keys_json": "[\"fonts/NotoSansMyanmarUI-ExtraBold.ttf\"]",
+  "font_profile_id": "noto-ui",
+  "sample_text_my": "ဘုရားသခင် သင့်ကို ကောင်းချီးပေးပါစေ၊ “အာမင်”",
+  "region": "lower_third_safe"
+}
