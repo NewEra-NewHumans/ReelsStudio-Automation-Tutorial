@@ -45,6 +45,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+# 服务端任务命令白名单（C-01/M-07/M-08）：模块缺失时 fail-closed，拒绝执行任务命令
+try:
+    import command_allowlist as _allowlist
+except Exception:  # pragma: no cover - 打包缺文件时走这里
+    _allowlist = None  # type: ignore[assignment]
+
 CLI_VERSION = "2.5.2"
 SELF_UPDATE_CHECK_TTL_SECONDS = 6 * 3600
 SELF_UPDATE_SUBCOMMANDS = frozenset({"whoami", "status", "claim", "doctor"})
@@ -2048,7 +2054,7 @@ def render_template(text: str, vars_dict: dict[str, Any]) -> str:
     return TEMPLATE_VAR_RE.sub(_repl, text)
 
 
-_CMD_VAR_UNSAFE_RE = re.compile(r'[\r\n\x00"\'`]|(\$\()|(\$\{)|&&|\|\||[;|<>]')
+_CMD_VAR_UNSAFE_RE = re.compile(r'[\r\n\x00"\'`]|(\$\()|(\$\{)|&&|\|\||[;|<>]|%[A-Za-z_][A-Za-z0-9_]*%|\$[A-Za-z_][A-Za-z0-9_]*')
 
 
 def sanitize_command_template_var(key: str, val: Any) -> str:
@@ -2081,6 +2087,98 @@ def _quoted_python_exec() -> str:
     if os.name == "nt":
         return f'"{sys.executable}" -X utf8'
     return f"{shlex.quote(sys.executable)} -X utf8"
+
+
+def _allowlist_module():
+    if _allowlist is not None:
+        return _allowlist
+    # harness_cli.py 被以非脚本方式加载时 sys.path 可能不含引擎目录，按文件位置补载
+    try:
+        import importlib.util as _ilu
+
+        spec = _ilu.spec_from_file_location(
+            "command_allowlist", Path(__file__).resolve().parent / "command_allowlist.py"
+        )
+        if spec is not None and spec.loader is not None:
+            mod = _ilu.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            return mod
+    except Exception:
+        pass
+    return None
+
+
+def _task_child_env() -> dict[str, str]:
+    """任务子进程 env：无工作台令牌、无 PYTHON*/LD_*/DYLD_* 注入面（C-01）。"""
+    mod = _allowlist_module()
+    if mod is not None:
+        return mod.build_task_child_env()
+    env = dict(os.environ)
+    for k in list(env):
+        if k == "MUSE_HARNESS_TOKEN" or k.startswith(("PYTHON", "LD_", "DYLD_")):
+            env.pop(k, None)
+    env["PYTHONUTF8"] = "1"
+    env["PYTHONIOENCODING"] = "utf-8"
+    return env
+
+
+def _run_task_command(
+    cmd_str: str,
+    *,
+    cfg: "RuntimeConfig",
+    run_cwd: str,
+    child_env: dict[str, str],
+    project_dir: str | Path | None = None,
+) -> tuple[int, str, str | None]:
+    """白名单校验后以参数数组（shell=False）执行一条服务端任务命令。
+
+    返回 (exit_code, 输出文本, 拒绝原因或 None)。被拒时 exit_code=126 且原因
+    非空，调用方必须记日志、如实上报失败，且不得被 allow_exit_codes 放行。
+    """
+    mod = _allowlist_module()
+    if mod is None:
+        reason = "命令白名单模块 command_allowlist.py 缺失，已 fail-closed 拒绝执行"
+        return 126, f"[白名单拒绝] {reason} | 命令: {' '.join(cmd_str.split())[:200]}", reason
+    workflow_dir = cfg.workflow_dir if (cfg.workflow_dir and cfg.workflow_dir.is_dir()) else Path(run_cwd)
+    try:
+        argv = mod.validate_task_command(
+            cmd_str,
+            workflow_dir=workflow_dir,
+            project_dir=project_dir,
+            cwd=run_cwd,
+        )
+    except mod.CommandRejected as exc:
+        return 126, exc.summary(), exc.reason
+    except Exception as exc:  # 校验器自身异常也 fail-closed
+        reason = f"命令白名单校验异常: {exc}"
+        return 126, f"[白名单拒绝] {reason} | 命令: {' '.join(cmd_str.split())[:200]}", reason
+    proc = subprocess.run(
+        argv,
+        shell=False,
+        cwd=run_cwd,
+        env=child_env,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=False,
+    )
+    out_txt = proc.stdout.decode("utf-8", errors="replace") if proc.stdout else ""
+    return int(proc.returncode), out_txt, None
+
+
+def _check_server_local_path(
+    raw: str,
+    *,
+    cfg: "RuntimeConfig",
+    project_dir: str | Path | None,
+    what: str,
+) -> Path:
+    """M-08：服务端指定路径（fetch dest / outputs path）限定项目/引擎目录内。"""
+    mod = _allowlist_module()
+    if mod is None:
+        raise RuntimeError("命令白名单模块缺失，已 fail-closed 拒绝服务端路径")
+    workflow_dir = cfg.workflow_dir if (cfg.workflow_dir and cfg.workflow_dir.is_dir()) else Path.cwd()
+    return mod.check_server_path(raw, workflow_dir=workflow_dir, project_dir=project_dir, what=what)
+
 
 
 def rewrite_python_command(cmd: str) -> str:
@@ -6188,6 +6286,17 @@ def _perform_fetch(
             dest_path = Path(resolved_dest) if resolved_dest else Path(art_name)
             if not dest_path.is_absolute() and out_dir:
                 dest_path = Path(out_dir) / dest_path
+            if not out_dir:
+                # M-08：服务端指定 dest 必须落在项目/引擎目录内（本地 --out-dir 为用户显式选择，不在此限）
+                try:
+                    dest_path = _check_server_local_path(
+                        str(dest_path), cfg=cfg,
+                        project_dir=str(vars_dict.get("project_dir") or "") or None,
+                        what=f"fetch_files[{art_name}].dest",
+                    )
+                except Exception as exc:
+                    errors.append(f"拉取 {art_name} 被拒绝（路径越界）: {exc}")
+                    continue
 
             try:
                 art = _fetch_single_artifact(cfg, task_id, art_name, from_node=ff_from)
@@ -7212,6 +7321,18 @@ def _build_submit_payload(
             continue
 
         target_path = _resolve_input_path(resolved_path_str, proj_path)
+        try:
+            # M-08：服务端 outputs.path 只能读项目/引擎目录内文件，防止任意文件读入上报
+            target_path = _check_server_local_path(
+                str(target_path), cfg=cfg, project_dir=proj_path,
+                what=f"outputs[{out_name}].path",
+            )
+        except Exception as exc:
+            print(
+                f"{_style_yellow('[WARN]')} 产物 {out_name} 路径被拒绝（越界）: {exc}，将交由服务端门禁裁决",
+                file=sys.stderr,
+            )
+            continue
         if kind == "probe":
             discovered_probe: dict[str, Any] | None = None
             if target_path.name.lower().endswith(".probe.json") and target_path.is_file():
@@ -7529,6 +7650,15 @@ def _auto_sync_fetch_files_for_run(
         raw_dest = str(ff.get("dest") or art_name)
         resolved_dest = render_template(raw_dest, vars_dict).strip()
         dest_path = Path(resolved_dest) if resolved_dest else Path(art_name)
+        try:
+            dest_path = _check_server_local_path(
+                str(dest_path), cfg=cfg,
+                project_dir=str(vars_dict.get("project_dir") or "") or None,
+                what=f"fetch_files[{art_name}].dest",
+            )
+        except Exception as exc:
+            errors.append(f"自动同步 {art_name} 被拒绝（路径越界）: {exc}")
+            continue
 
         expected_sha = str(ff.get("sha256") or "").strip().lower()
         sync_reason = ""
@@ -7785,7 +7915,20 @@ def cmd_run(args: argparse.Namespace, cfg: RuntimeConfig) -> int:
         else:
             print(f"[run --dry-run] task=#{task_id}, cwd={run_cwd}, allow_exit_codes={allow_codes}")
             for idx, c in enumerate(prepared_cmds, 1):
-                print(f"  {idx}. {c}")
+                mod = _allowlist_module()
+                verdict = ""
+                if mod is not None:
+                    try:
+                        argv = mod.validate_task_command(
+                            c,
+                            workflow_dir=cfg.workflow_dir if (cfg.workflow_dir and cfg.workflow_dir.is_dir()) else Path(run_cwd),
+                            project_dir=str(vars_dict.get("project_dir") or "") or None,
+                            cwd=run_cwd,
+                        )
+                        verdict = f"  [白名单通过] argv={argv}"
+                    except Exception as exc:
+                        verdict = f"  [白名单拒绝] {exc}"
+                print(f"  {idx}. {c}{verdict}")
             if not prepared_cmds:
                 print("  (无命令可执行)")
         return 0
@@ -7838,11 +7981,9 @@ def cmd_run(args: argparse.Namespace, cfg: RuntimeConfig) -> int:
 
     log_lines: list[str] = []
     final_exit_code = 0
+    allowlist_rejected = False
     cmd_records: list[dict[str, Any]] = []
-    child_env = dict(os.environ)
-    child_env.pop("MUSE_HARNESS_TOKEN", None)  # 服务端任务命令不需要工作台令牌，不下发
-    child_env["PYTHONUTF8"] = "1"
-    child_env["PYTHONIOENCODING"] = "utf-8"
+    child_env = _task_child_env()  # 无令牌、无 PYTHON*/LD_* 注入面
     _apply_lang_env_vars(child_env, vars_dict, cache=cache)
     is_audio_check_node = (
         node_key in ("A2_BUILD", "KB_A2")
@@ -7860,19 +8001,12 @@ def cmd_run(args: argparse.Namespace, cfg: RuntimeConfig) -> int:
                 print(f"[run {idx}/{len(prepared_cmds)}] {cmd_str}")
 
             cmd_t0 = time.monotonic()
-            proc = subprocess.run(
-                cmd_str,
-                shell=True,
-                cwd=run_cwd,
-                env=child_env,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.STDOUT,
-                text=False,
+            rc, out_txt, reject_reason = _run_task_command(
+                cmd_str, cfg=cfg, run_cwd=run_cwd, child_env=child_env,
+                project_dir=str(vars_dict.get("project_dir") or "") or None,
             )
             cmd_elapsed = round(time.monotonic() - cmd_t0, 2)
-            out_txt = proc.stdout.decode("utf-8", errors="replace") if proc.stdout else ""
             out_txt = redact_secrets(out_txt, cfg.secrets())
-            rc = int(proc.returncode)
             if out_txt:
                 log_lines.append(out_txt.rstrip("\n"))
                 if not cfg.json_mode:
@@ -7888,7 +8022,15 @@ def cmd_run(args: argparse.Namespace, cfg: RuntimeConfig) -> int:
                 print(f"[RUN OK] ({idx}/{len(prepared_cmds)}, {cmd_elapsed:.1f}s)")
 
             final_exit_code = rc
-            cmd_records.append({"command": cmd_str, "exit_code": rc, "elapsed_s": cmd_elapsed})
+            rec: dict[str, Any] = {"command": cmd_str, "exit_code": rc, "elapsed_s": cmd_elapsed}
+            if reject_reason:
+                rec["allowlist_rejected"] = reject_reason
+                allowlist_rejected = True
+            cmd_records.append(rec)
+            if reject_reason:
+                # 白名单拒绝不被 allow_exit_codes 放行，如实上报失败、不误销单
+                log_lines.append(f"[ABORT] 命令被白名单拒绝: {reject_reason}")
+                break
             if rc not in allow_codes:
                 log_lines.append(f"[ABORT] exit_code={rc} not in allow_exit_codes={allow_codes}")
                 break
@@ -7915,7 +8057,7 @@ def cmd_run(args: argparse.Namespace, cfg: RuntimeConfig) -> int:
         "log_text": full_log,
     }
 
-    allowed = final_exit_code in allow_codes
+    allowed = (not allowlist_rejected) and final_exit_code in allow_codes
     if not allowed:
         is_a0_pending = (
             final_exit_code == 2
@@ -8138,12 +8280,26 @@ def _resolve_autopilot_project_dir(
     if proj_root_raw:
         root_p = Path(str(proj_root_raw)).expanduser().resolve()
         if raw_proj and not _is_windows_abs_path(raw_proj) and not Path(raw_proj).is_absolute():
-            return str((root_p / raw_proj).resolve())
+            cand = (root_p / raw_proj).resolve()
+            if cand == root_p or root_p in cand.parents:
+                return str(cand)
+            # ../ 穿越出项目根目录：只取叶子名落回根目录内
+            print(f"[WARN] project_dir 试图穿越项目根目录，已收口: {raw_proj}", file=sys.stderr)
+            return str((root_p / (_win_basename(raw_proj) or video_no)).resolve())
         leaf = _win_basename(raw_proj) or video_no
         return str((root_p / leaf).resolve())
 
     if raw_proj:
         if _is_windows_abs_path(raw_proj) or Path(raw_proj).is_absolute():
+            mod = _allowlist_module()
+            if mod is not None:
+                try:
+                    return str(mod.check_project_dir_sane(raw_proj, workflow_dir=cfg.workflow_dir))
+                except Exception as exc:
+                    print(f"[WARN] 服务端 project_dir 不安全，已改用引擎项目目录: {exc}", file=sys.stderr)
+                    if cfg.workflow_dir and cfg.workflow_dir.is_dir():
+                        return str((cfg.workflow_dir / "项目" / video_no).resolve())
+                    return str((Path.cwd() / video_no).resolve())
             return raw_proj
         for base in (
             Path.cwd(),
@@ -8227,6 +8383,13 @@ def _materialize_task_workspace(
         raw_st = str(vars_dict.get("script_txt") or "").strip()
         if raw_st and "{{" not in raw_st:
             st_path = _resolve_input_path(raw_st, proj_path)
+            try:
+                st_path = _check_server_local_path(
+                    str(st_path), cfg=cfg, project_dir=proj_path, what="script_txt"
+                )
+            except Exception as exc:
+                print(f"[WARN] script_txt 路径越界，已改用项目内默认位置: {exc}", file=sys.stderr)
+                st_path = proj_path / ("00_素材/文案.txt" if line_key == "prayer_scroll" else "00_原片/文案.txt")
         elif line_key == "prayer_scroll":
             st_path = proj_path / "00_素材" / "文案.txt"
         else:
@@ -8277,6 +8440,16 @@ def _materialize_task_workspace(
                         pass
             elif not re.match(r"^https?://", u_val, re.IGNORECASE):
                 src_p = Path(u_val)
+                mod = _allowlist_module()
+                if mod is not None:
+                    try:
+                        src_p = mod.check_external_read_path(
+                            u_val, workflow_dir=cfg.workflow_dir or Path.cwd(),
+                            project_dir=proj_path, what=f"{url_key} 本地源路径",
+                        )
+                    except Exception as exc:
+                        print(f"[WARN] {url_key} 本地源路径被拒绝: {exc}", file=sys.stderr)
+                        continue
                 if _is_nonempty_file(src_p):
                     _force_write_bytes(t_path, src_p.read_bytes())
                     vars_dict[var_key] = str(t_path)
@@ -8448,17 +8621,20 @@ def _ensure_b_table_template_generated(
     else:
         cand_cmds.extend([cmd_by_locked_styled, cmd_by_proj_styled, cmd_by_locked, cmd_by_proj])
 
-    child_env = dict(os.environ)
-    child_env["PYTHONUTF8"] = "1"
-    child_env["PYTHONIOENCODING"] = "utf-8"
+    child_env = _task_child_env()
     _apply_lang_env_vars(child_env, eff_vars)
     seen_cmds: set[str] = set()
     for c_str in cand_cmds:
         if not c_str or c_str in seen_cmds:
             continue
         seen_cmds.add(c_str)
-        proc = subprocess.run(c_str, shell=True, cwd=run_cwd, env=child_env, capture_output=True, text=False)
-        if proc.returncode == 0 or (tsv_path.is_file() and meta_path.is_file()):
+        rc_b, out_b, reject_b = _run_task_command(
+            c_str, cfg=cfg, run_cwd=run_cwd, child_env=child_env, project_dir=proj_path
+        )
+        if reject_b:
+            print(f"[B_TABLE 白名单拒绝] {reject_b} | 命令: {' '.join(c_str.split())[:200]}", file=sys.stderr)
+            continue
+        if rc_b == 0 or (tsv_path.is_file() and meta_path.is_file()):
             break
 
     if tsv_path.is_file() and not brief_path.is_file():
@@ -8549,6 +8725,7 @@ def _execute_autopilot_commands(
     *,
     lease_seconds: int | None = None,
     tolerate_existing_b_template: bool = False,
+    project_dir: str | Path | None = None,
 ) -> tuple[bool, dict[str, Any], str]:
     started_at = utc_now_iso()
     t0 = time.monotonic()
@@ -8558,10 +8735,9 @@ def _execute_autopilot_commands(
     log_lines: list[str] = []
     cmd_outputs: list[str] = []
     final_exit_code = 0
+    allowlist_rejected = False
     cmd_records: list[dict[str, Any]] = []
-    child_env = dict(os.environ)
-    child_env["PYTHONUTF8"] = "1"
-    child_env["PYTHONIOENCODING"] = "utf-8"
+    child_env = _task_child_env()
     _apply_lang_env_vars(child_env, cache.get("resolved_vars") if isinstance(cache, dict) else None, cache=cache)
     cache_node_key = str(
         (cache.get("task") or {}).get("node_key")
@@ -8581,22 +8757,19 @@ def _execute_autopilot_commands(
         for cmd_str in prepared_cmds:
             log_lines.append(f"$ {cmd_str}")
             cmd_t0 = time.monotonic()
-            proc = subprocess.run(
-                cmd_str,
-                shell=True,
-                cwd=run_cwd,
-                env=child_env,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.STDOUT,
-                text=False,
+            eff_project_dir = project_dir
+            if eff_project_dir is None and isinstance(cache, dict):
+                rv = cache.get("resolved_vars") if isinstance(cache.get("resolved_vars"), dict) else {}
+                eff_project_dir = str(rv.get("project_dir") or "") or None
+            rc, out_txt, reject_reason = _run_task_command(
+                cmd_str, cfg=cfg, run_cwd=run_cwd, child_env=child_env,
+                project_dir=eff_project_dir,
             )
             cmd_elapsed = round(time.monotonic() - cmd_t0, 2)
-            out_txt = proc.stdout.decode("utf-8", errors="replace") if proc.stdout else ""
             out_txt = redact_secrets(out_txt, cfg.secrets())
             if out_txt:
                 log_lines.append(out_txt.rstrip("\n"))
                 cmd_outputs.append(out_txt.rstrip("\n"))
-            rc = int(proc.returncode)
             if (
                 tolerate_existing_b_template
                 and rc != 0
@@ -8606,7 +8779,14 @@ def _execute_autopilot_commands(
             ):
                 rc = 0
             final_exit_code = rc
-            cmd_records.append({"command": cmd_str, "exit_code": rc, "elapsed_s": cmd_elapsed})
+            rec_a: dict[str, Any] = {"command": cmd_str, "exit_code": rc, "elapsed_s": cmd_elapsed}
+            if reject_reason:
+                rec_a["allowlist_rejected"] = reject_reason
+                allowlist_rejected = True
+            cmd_records.append(rec_a)
+            if reject_reason:
+                log_lines.append(f"[ABORT] 命令被白名单拒绝: {reject_reason}")
+                break
             if rc not in allow_codes:
                 log_lines.append(f"[ABORT] exit_code={rc} not in allow_exit_codes={allow_codes}")
                 break
@@ -8628,7 +8808,7 @@ def _execute_autopilot_commands(
         "commands": cmd_records,
         "log_text": full_log,
     }
-    return (final_exit_code in allow_codes), run_record, "\n".join(cmd_outputs)
+    return ((not allowlist_rejected) and final_exit_code in allow_codes), run_record, "\n".join(cmd_outputs)
 
 
 def _emit_autopilot_command_failure(
@@ -9109,6 +9289,7 @@ def cmd_autopilot(args: argparse.Namespace, cfg: RuntimeConfig) -> int:
                     ok_run, rrec, out_txt = _execute_autopilot_commands(
                         cfg, item["task_id"], item["resp"], cmds, ac, run_cwd,
                         lease_seconds=lease_seconds, tolerate_existing_b_template=False,
+                        project_dir=proj_path,
                     )
                     write_json_file(cfg.run_cache_path(item["task_id"]), rrec)
                     return {
@@ -9224,6 +9405,7 @@ def cmd_autopilot(args: argparse.Namespace, cfg: RuntimeConfig) -> int:
             run_cwd,
             lease_seconds=lease_seconds,
             tolerate_existing_b_template=is_b_semantic,
+            project_dir=proj_path,
         )
         write_json_file(cfg.run_cache_path(task_id), run_record)
 

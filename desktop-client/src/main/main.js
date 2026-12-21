@@ -26,7 +26,7 @@ function getVersion() {
     const v = app.getVersion();
     if (v && v !== '0.0.0') return v;
   } catch (_) {}
-  return '0.1.0';
+  return '0.1.1';
 }
 
 function buildMenu() {

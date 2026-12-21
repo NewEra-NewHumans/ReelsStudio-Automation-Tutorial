@@ -1,4 +1,4 @@
-# ReelsStudio 合一桌面客户端 v0.1.0
+# ReelsStudio 合一桌面客户端 v0.1.1
 
 把原来四件套（工作台网站、自动剪辑工作流部署包、Muse 呼叫插件、Win/Mac 本地提取工具）合成一个桌面软件：一个窗口看状态、绑令牌、拖视频提取、跑剪辑任务、管成片。
 
@@ -70,7 +70,7 @@ npm run dist    # 本机打包（Win 包在 Windows 上打、Mac 包在 macOS �
 
 ## 发版（GitHub Actions）
 
-本仓库根目录 `.github/workflows/release.yml` 已适配 `desktop-client/` 子目录（Muse 的 GitHub 应用没有 workflow 写入权限，该文件需通过 GitHub 网页创建/上传）。触发顺序：先建 v0.1.0 Release 并上传源码 zip 与整包附件，再在 Actions 页 Run workflow（版本框默认 v0.1.0，与 `desktop-client/package.json` 校验一致），CI 会跑测试、从 Release 源码 zip 补齐图标/字体等二进制、打 Win/Mac 共 6 个包并补传到同一 Release（不删整包附件，SHA256SUMS 合并更新）。仓库内 `desktop-client/` 只有文本源码，完整包（含二进制）见 Release 附件 `ReelsStudio-Desktop-Client-v0.1.0-source.zip`。
+本仓库根目录 `.github/workflows/release.yml` 已适配 `desktop-client/` 子目录（Muse 的 GitHub 应用没有 workflow 写入权限，该文件需通过 GitHub 网页创建/上传）。触发顺序：先建对应版本 Release 并上传源码 zip 与整包附件，再在 Actions 页 Run workflow（版本框填对应版本（如 v0.1.1），与 `desktop-client/package.json` 校验一致），CI 会跑测试、从 Release 源码 zip 补齐图标/字体等二进制、打 Win/Mac 共 6 个包并补传到同一 Release（不删整包附件，SHA256SUMS 合并更新）。仓库内 `desktop-client/` 只有文本源码，完整包（含二进制）见 Release 附件 `ReelsStudio-Desktop-Client-v0.1.1-source.zip`。
 
 ## 安全
 
@@ -80,3 +80,7 @@ npm run dist    # 本机打包（Win 包在 Windows 上打、Mac 包在 macOS �
 
 - 完整安全审核报告见 `安全审核报告.md`：令牌明文落盘/命令行、静默自更新、插件仿冒匹配与草稿覆盖、ffmpeg 协议、CI 权限等已修复；取舍项（任务执行模型、tar 8、Actions 升代、签名等）列在报告待决定。
 - 界面改为浅色清爽风；界面语言中文/English/Filipino 三选（设置页切换，默认中文，重启保留）。
+
+## v0.1.1 服务端命令白名单（2026-12-21，Maria 拍板）
+
+工作台下发的任务命令不再经 shell 执行：引擎新增 `resources/engine/command_allowlist.py`，默认拒绝，只允许 `python [-X utf8] scripts/<白名单脚本>.py`（41 个任务脚本，参数逐项校验；`stage_timer.py` 嵌套子命令递归校验），以参数数组 `shell=False` 执行。`ffmpeg/ffprobe/curl/node/python -c/-m`、shell 连接符/展开、危险参数（如 `--drive-check-cmd`、`--ffmpeg`、`--base-url`、`--gemini-key-file`、`--setup-models`）一律拒绝并明确记日志、任务如实上报失败不误销单。读写路径限定项目/引擎目录内（realpath 防穿越与符号链接逃逸），外部素材目录只读且拒系统/密钥位置；任务子进程环境不带工作台令牌并剔除 `PYTHON*`/`LD_*`/`DYLD_*`。被拒命令可在日志看到 `[白名单拒绝] 原因 | 命令摘要`；`run --dry-run` 会逐条显示白名单判定。未确认的命令形态（见《安全审核报告》待确认清单）默认拒绝，如真实任务被误拒，把日志那一行发回来即可登记放行。
