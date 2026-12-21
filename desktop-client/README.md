@@ -1,4 +1,4 @@
-# ReelsStudio 合一桌面客户端 v0.2.0
+# ReelsStudio 合一桌面客户端 v0.2.1
 
 把原来四件套（工作台网站、自动剪辑工作流部署包、Muse 呼叫插件、Win/Mac 本地提取工具）合成一个桌面软件：一个窗口看状态、绑令牌、拖视频提取、跑剪辑任务、管成片。
 
@@ -100,3 +100,10 @@ npm run dist    # 本机打包（Win 包在 Windows 上打、Mac 包在 macOS �
 - **插件文件夹**：首次运行同步到用户数据目录 `plugin/` 稳定路径（保留 bridge/config 类配置，更新同步新版），状态页显示该路径；打开失败自动在父目录定位，并提供复制路径按钮。
 - **模型管理页**：降噪/VAD/对齐/ASR/LLM 的大小、官方源、SHA256、安装状态、硬件建议、删除；一次下载需联网协同，之后离线。
 - 联网调用逐项盘点见《安全审核报告》v0.2.0 节与 `src/lib/offline.js` 的 `NETWORK_INVENTORY`。
+
+
+## v0.2.1 修复（2026-12-21 真机体检报错）
+
+- 根因：Windows 打包时 git autocrlf 把引擎脚本转成 CRLF，doctor 原始字节哈希与 VERSION.json 全不一致。
+- 修复：文本文件哈希换行归一化（CRLF 副本直接通过、真篡改仍检出）；仓库 `.gitattributes` 强制 LF + workflow checkout 前关闭 autocrlf；覆盖升级自动刷新 userData 引擎副本（保留 项目/ 与设置/令牌）。
+- 体检提示不再建议 sync-workflow 覆盖内置引擎；离线本地模式体检绝不联网/上传，联网协同才同步体检记录且日志写明。

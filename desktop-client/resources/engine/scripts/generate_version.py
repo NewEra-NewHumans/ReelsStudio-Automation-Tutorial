@@ -20,16 +20,22 @@ TRACKED_PATTERNS = (
 )
 
 
+# 文本文件哈希前做换行归一化（CRLF/CR -> LF）：Windows 打包/解压可能把脚本转成 CRLF，
+# 内容未变不应误报篡改（v0.2.0 真机体检全脚本不一致即此因）。二进制仍原始哈希。
+TEXT_SUFFIXES = {".py", ".json", ".md", ".txt", ".tsv", ".csv", ".html", ".css", ".js",
+                 ".xml", ".yml", ".yaml", ".toml", ".ini", ".cfg", ".srt", ".ass", ".setting"}
+
+
+def normalize_text_bytes(data: bytes) -> bytes:
+    return data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+
+
 def sha256_file(path: Path) -> str:
-    """Compute hex SHA-256 of raw file bytes without line-ending mutation."""
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        while True:
-            chunk = f.read(65536)
-            if not chunk:
-                break
-            h.update(chunk)
-    return h.hexdigest()
+    """SHA-256 of file; text files are line-ending-normalized first, binaries raw."""
+    data = path.read_bytes()
+    if path.suffix.lower() in TEXT_SUFFIXES:
+        data = normalize_text_bytes(data)
+    return hashlib.sha256(data).hexdigest()
 
 
 def collect_tracked_files(root: Path) -> dict[str, str]:

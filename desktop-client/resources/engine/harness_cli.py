@@ -52,6 +52,11 @@ except Exception:  # pragma: no cover - 打包缺文件时走这里
     _allowlist = None  # type: ignore[assignment]
 
 CLI_VERSION = "2.5.2"
+
+
+def _is_offline_mode() -> bool:
+    """桌面版离线本地模式经 REELS_OFFLINE=1 传入：体检等只读命令绝不联网/上传。"""
+    return os.environ.get("REELS_OFFLINE", "").strip() == "1"
 SELF_UPDATE_CHECK_TTL_SECONDS = 6 * 3600
 SELF_UPDATE_SUBCOMMANDS = frozenset({"whoami", "status", "claim", "doctor"})
 COMPACT_TRUTHY_ENV_VALUES = frozenset({"1", "true", "yes"})
@@ -2278,7 +2283,7 @@ def compute_script_hashes(workflow_dir: Path | None) -> dict[str, str]:
     hashes: dict[str, str] = {}
     for fp in sorted(scripts_dir.glob("*.py"), key=lambda p: p.name):
         if fp.is_file():
-            hashes[f"scripts/{fp.name}"] = sha256_bytes(fp.read_bytes())
+            hashes[f"scripts/{fp.name}"] = sha256_bytes(fp.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n"))  # 换行归一化：CRLF 副本不误报
     return hashes
 
 
@@ -4462,13 +4467,17 @@ def _run_doctor_full(args: argparse.Namespace, cfg: RuntimeConfig) -> int:
     whoami_err = ""
     whoami_data: dict[str, Any] = {}
     key_sync: dict[str, Any] = {"has_key": False, "masked": "", "source": "", "synced_from_web": False}
-    try:
-        whoami_data = api_request(cfg, "GET", "agent/whoami", require_auth=True)
-        whoami_ok = True
-        key_sync = _sync_agent_runtime_keys(cfg, whoami_data)
-    except Exception as exc:
-        whoami_err = redact_secrets(str(exc), cfg.secrets())
+    if _is_offline_mode():
+        whoami_err = "离线本地模式：未联网核对身份，体检报告不上传"
         key_sync = _sync_agent_runtime_keys(cfg, None)
+    else:
+        try:
+            whoami_data = api_request(cfg, "GET", "agent/whoami", require_auth=True)
+            whoami_ok = True
+            key_sync = _sync_agent_runtime_keys(cfg, whoami_data)
+        except Exception as exc:
+            whoami_err = redact_secrets(str(exc), cfg.secrets())
+            key_sync = _sync_agent_runtime_keys(cfg, None)
 
     # 2. CLI version vs server
     cli_meta = whoami_data.get("cli") if isinstance(whoami_data.get("cli"), dict) else {}
@@ -4542,7 +4551,7 @@ def _run_doctor_full(args: argparse.Namespace, cfg: RuntimeConfig) -> int:
         "title": "工作流包与脚本哈希完整性",
         "status": "fail" if wf_errs else "pass",
         "detail": "; ".join(wf_errs) if wf_errs else f"v{wf_ver} · {len(script_hashes)} 支脚本与 VERSION.json 一致",
-        "fix_hint": "运行 python3 harness_cli.py sync-workflow --force 同步工作流" if wf_errs else "",
+        "fix_hint": "请升级桌面客户端或重新安装，不要运行 sync-workflow 覆盖内置引擎（会冲掉白名单与离线改造）" if wf_errs else "",
         "metrics": {"workflow_version": wf_ver, "script_count": len(script_hashes), "hash_mismatches": hash_mismatches},
     })
 
@@ -4782,7 +4791,7 @@ def _run_doctor_full(args: argparse.Namespace, cfg: RuntimeConfig) -> int:
 
     uploaded = False
     upload_error = ""
-    if not getattr(args, "no_upload", False) and whoami_ok:
+    if not getattr(args, "no_upload", False) and whoami_ok and not _is_offline_mode():
         try:
             api_request(cfg, "POST", "agent/doctor-report", payload=report_payload, require_auth=True)
             uploaded = True
@@ -4804,7 +4813,7 @@ def _run_doctor_full(args: argparse.Namespace, cfg: RuntimeConfig) -> int:
             if chk.get("fix_hint") and st != "pass":
                 print(f"         ↳ 修复建议: {chk['fix_hint']}")
         if uploaded:
-            print("  [已上传] 体检报告已同步到平台看板")
+            print("  [已上传] 联网协同模式：体检报告已同步到平台看板（不含素材）")
         elif upload_error:
             print(f"  {_style_yellow('[WARN]')} 体检报告上传失败: {upload_error}")
 
@@ -4821,15 +4830,19 @@ def cmd_doctor(args: argparse.Namespace, cfg: RuntimeConfig) -> int:
     agent_info: Any = None
     server_engine_version = ""
     key_sync: dict[str, Any] = {"has_key": False, "masked": "", "source": "", "synced_from_web": False}
-    try:
-        w = api_request(cfg, "GET", "agent/whoami", require_auth=True)
-        whoami_ok = True
-        agent_info = w.get("agent")
-        server_engine_version = str(w.get("engine_version") or "").strip()
-        key_sync = _sync_agent_runtime_keys(cfg, w)
-    except Exception as exc:
-        errors.append(f"whoami 失败: {redact_secrets(str(exc), cfg.secrets())}")
+    if _is_offline_mode():
+        warnings.append("离线本地模式：未联网核对身份，体检报告不上传")
         key_sync = _sync_agent_runtime_keys(cfg, None)
+    else:
+        try:
+            w = api_request(cfg, "GET", "agent/whoami", require_auth=True)
+            whoami_ok = True
+            agent_info = w.get("agent")
+            server_engine_version = str(w.get("engine_version") or "").strip()
+            key_sync = _sync_agent_runtime_keys(cfg, w)
+        except Exception as exc:
+            errors.append(f"whoami 失败: {redact_secrets(str(exc), cfg.secrets())}")
+            key_sync = _sync_agent_runtime_keys(cfg, None)
 
     wf_dir = cfg.workflow_dir
     selftest_res = run_workflow_selftest(wf_dir)
@@ -4895,7 +4908,7 @@ def cmd_doctor(args: argparse.Namespace, cfg: RuntimeConfig) -> int:
         or (not version_json_ok)
     )
     sync_hint = (
-        "运行 python3 harness_cli.py sync-workflow 即可直接从网站拉取并升级最新工作流部署包（自动保留 项目/ 目录）。"
+        "请升级桌面客户端或重新安装，不要运行 sync-workflow 从网站拉取覆盖内置引擎（会冲掉命令白名单与离线改造）；升级保留 项目/ 与设置。"
         if needs_workflow_sync
         else ""
     )
@@ -4926,7 +4939,7 @@ def cmd_doctor(args: argparse.Namespace, cfg: RuntimeConfig) -> int:
 
     uploaded = False
     upload_error = ""
-    if whoami_ok and not getattr(args, "no_upload", False):
+    if whoami_ok and not getattr(args, "no_upload", False) and not _is_offline_mode():
         try:
             api_request(cfg, "POST", "agent/doctor-report", payload=result, require_auth=True)
             uploaded = True
@@ -4957,7 +4970,7 @@ def cmd_doctor(args: argparse.Namespace, cfg: RuntimeConfig) -> int:
         if sync_hint:
             print(f"  {_style_green('[TIP]')} {sync_hint}")
         if uploaded:
-            print("  [已上传] 环境体检记录已同步到平台")
+            print("  [已上传] 联网协同模式：环境体检记录已同步到平台（不含素材）")
         elif upload_error:
             print(f"  {_style_yellow('[WARN]')} 体检记录上传失败: {upload_error}")
 
@@ -5910,7 +5923,7 @@ def _maybe_auto_sync_workflow_on_claim(
     if getattr(args, "no_auto_sync", False):
         print(
             _style_stream(
-                f"[claim] 检测到本地工作流已过期 ({reason})，已按 --no-auto-sync 跳过自动同步，请尽快执行 sync-workflow。",
+                f"[claim] 检测到本地工作流已过期 ({reason})，已按 --no-auto-sync 跳过自动同步，请升级桌面客户端。",
                 "1;33",
                 log_target,
             ),
@@ -10223,7 +10236,7 @@ def _run_watch_poll(cfg: RuntimeConfig) -> dict[str, Any]:
                     "version": remote_ver,
                     "bundle_sha256": remote_sha,
                     "changelog": changelog,
-                    "message": f"工作流已发布更新 ({reason}){summary_txt}，请执行 `harness_cli.py sync-workflow`",
+                    "message": f"工作流已发布更新 ({reason}){summary_txt}，请升级桌面客户端（不要用 sync-workflow 覆盖内置引擎）",
                     "created_at": now_str,
                 })
                 payload["has_alerts"] = True

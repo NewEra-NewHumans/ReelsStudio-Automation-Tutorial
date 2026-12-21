@@ -1,0 +1,18 @@
+# 防 Windows checkout autocrlf 把文本转 CRLF 打进安装包（v0.2.0 体检哈希全不一致根因）
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.icns binary
+*.xlsx binary
+*.zip binary
+*.mp3 binary
+*.mp4 binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.onnx binary
+*.bin binary

@@ -31,11 +31,65 @@ function copyMissing(srcDir, destDir, stats) {
   }
 }
 
+// 升级刷新时绝不覆盖的用户数据：项目目录与本地配置/密钥类文件
+const ENGINE_PRESERVE = new Set(['muse_config.json', 'token.bin', '.env', 'gemini_api_key.txt']);
+function isPreserved(rel) {
+  const parts = rel.split(path.sep);
+  if (parts[0] === '项目') return true;
+  const base = parts[parts.length - 1];
+  return ENGINE_PRESERVE.has(base) || base.startsWith('.env.') || base.startsWith('gemini_api_key');
+}
+
+function readEngineManifestVersion(dir) {
+  try {
+    const m = JSON.parse(fs.readFileSync(path.join(dir, 'VERSION.json'), 'utf8'));
+    return typeof m.version === 'string' ? m.version : null;
+  } catch (_) { return null; }
+}
+
+function compareVersions(a, b) {
+  const pa = String(a || '0').split('.').map((n) => parseInt(n, 10) || 0);
+  const pb = String(b || '0').split('.').map((n) => parseInt(n, 10) || 0);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i += 1) {
+    if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) - (pb[i] || 0);
+  }
+  return 0;
+}
+
+function refreshEngine(srcDir, destDir, stats, relBase = '') {
+  let entries;
+  try { entries = fs.readdirSync(srcDir, { withFileTypes: true }); } catch (_) { return; }
+  fs.mkdirSync(destDir, { recursive: true });
+  for (const entry of entries) {
+    const rel = relBase ? path.join(relBase, entry.name) : entry.name;
+    if (isPreserved(rel)) { stats.skipped += 1; continue; }
+    const src = path.join(srcDir, entry.name);
+    const dest = path.join(destDir, entry.name);
+    if (entry.isSymbolicLink()) { stats.skipped += 1; continue; }
+    if (entry.isDirectory()) refreshEngine(src, dest, stats, rel);
+    else if (entry.isFile()) {
+      fs.copyFileSync(src, dest);
+      try { fs.chmodSync(dest, fs.statSync(src).mode); } catch (_) {}
+      stats.copied += 1;
+    }
+  }
+}
+
 function ensureEngineInstalled(resourcesDir, engineDir, emitLog) {
   const srcDir = path.join(resourcesDir, 'engine');
-  const stats = { copied: 0, skipped: 0, sourceExists: fs.existsSync(srcDir) };
+  const stats = { copied: 0, skipped: 0, sourceExists: fs.existsSync(srcDir), refreshed: false };
   if (!stats.sourceExists) {
     if (emitLog) emitLog('engine', '未找到内置引擎资源（resources/engine），引擎待接入：请确认安装包完整。');
+    return stats;
+  }
+  // 内置引擎比 userData 副本新（覆盖升级）时整体刷新引擎文件，保留 项目/ 与用户配置；
+  // 否则旧副本会让修复版永远生效不了（v0.2.0 CRLF 体检报错即需靠此刷新修复）。
+  const bundledVer = readEngineManifestVersion(srcDir);
+  const installedVer = readEngineManifestVersion(engineDir);
+  if (bundledVer && (!installedVer || compareVersions(bundledVer, installedVer) > 0)) {
+    refreshEngine(srcDir, engineDir, stats);
+    stats.refreshed = true;
+    if (emitLog) emitLog('engine', `引擎已升级到 v${bundledVer}（刷新 ${stats.copied} 个文件，项目与设置已保留）。`);
     return stats;
   }
   copyMissing(srcDir, engineDir, stats);
@@ -124,7 +178,7 @@ function buildHarnessEnv(settings, token, opts = {}) {
     delete env.GEMINI_API_KEY; delete env.GOOGLE_API_KEY;
   }
   if (settings && settings.workbenchUrl) env.MUSE_HARNESS_URL = settings.workbenchUrl;
-  if (token) env.MUSE_HARNESS_TOKEN = token;
+  if (token && !(settings && settings.mode !== 'muse')) env.MUSE_HARNESS_TOKEN = token;
   else delete env.MUSE_HARNESS_TOKEN;
   return env;
 }
@@ -208,6 +262,6 @@ function summarizeWhoami(stdout) {
 }
 
 module.exports = {
-  ensureEngineInstalled, findHarness, engineInfo,
+  ensureEngineInstalled, findHarness, engineInfo, buildHarnessEnv, compareVersions,
   runHarness, verifyTokenWithWhoami, summarizeWhoami,
 };
