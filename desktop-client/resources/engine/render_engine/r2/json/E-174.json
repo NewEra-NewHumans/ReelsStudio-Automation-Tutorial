@@ -1,0 +1,18 @@
+{
+  "schema": "vn-alpha-element/1.0",
+  "id": "E-174",
+  "title": "粉绸长袍撒白百合闭眼天使",
+  "kind": "element",
+  "format": "webm_vp9_yuva420p",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration_sec": 5,
+  "loop": true,
+  "seamless_loop": true,
+  "spin_360": false,
+  "key_mode": "studio_green_wreath_auto_cycle_nat720x1280",
+  "stage_bg": "photo",
+  "webm_url": "/r2/webm/E-174.webm",
+  "poster_url": "/r2/posters/E-174.webp"
+}

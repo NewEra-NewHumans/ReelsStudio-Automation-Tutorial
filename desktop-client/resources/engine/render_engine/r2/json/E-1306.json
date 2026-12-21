@@ -1,0 +1,19 @@
+{
+  "selection": "M21",
+  "tags": "越南 新年",
+  "id": "E-1306",
+  "title": "2027",
+  "png": "/advent/E-1306.png",
+  "blend": "/advent/E-1306.blend",
+  "format": "webm_vp9_yuva420p",
+  "alpha": true,
+  "poster_key": "posters/E-1306.webp",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration_sec": 4,
+  "loop": true,
+  "layout": "element",
+  "webm_key": "webm/E-1306.webm",
+  "category": "动画小元素"
+}

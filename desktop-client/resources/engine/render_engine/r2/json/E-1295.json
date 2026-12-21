@@ -1,0 +1,18 @@
+{
+  "selection": "I03",
+  "tags": "圣诞 天主教 圣母 玛利亚",
+  "id": "E-1295",
+  "title": "圣母祝福",
+  "png": "/advent/E-1295.png",
+  "format": "webm_vp9_yuva420p",
+  "alpha": true,
+  "poster_key": "posters/E-1295.webp",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration_sec": 3,
+  "loop": true,
+  "layout": "element",
+  "webm_key": "webm/E-1295.webm",
+  "category": "动画小元素"
+}

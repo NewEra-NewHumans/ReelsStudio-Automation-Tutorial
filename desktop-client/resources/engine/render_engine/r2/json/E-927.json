@@ -1,0 +1,32 @@
+{
+  "schema": "vn-alpha-element/1.0",
+  "id": "E-927",
+  "preset_id": "E-927",
+  "species": "2.5D插画燃烧蜡烛",
+  "title": "插画风_暖金丝带节日燃烧柱蜡",
+  "category": "动画小元素",
+  "kind": "element",
+  "format": "webm_vp9_yuva420p",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "loop": true,
+  "seamless_loop": true,
+  "mode": "standalone",
+  "layout": "standalone_icon",
+  "key_mode": "skia_2x_supersample_dilate4px_vp9",
+  "stage_bg": "photo",
+  "webm_key": "webm/E-927.webm",
+  "poster_key": "posters/E-927.webp",
+  "webm_url": "/r2/webm/E-927.webm",
+  "poster_url": "/r2/posters/E-927.webp",
+  "sort_weight": 97,
+  "downloads_total": 0,
+  "tags": [
+    "E-927",
+    "动画小元素",
+    "2.5D插画燃烧蜡烛",
+    "无缝真循环",
+    "512独立元素"
+  ]
+}

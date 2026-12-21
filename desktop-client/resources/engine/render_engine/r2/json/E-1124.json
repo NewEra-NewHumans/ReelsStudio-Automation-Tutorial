@@ -1,0 +1,11 @@
+{
+  "schema": "alpha-element-asset/1.0",
+  "id": "E-1124",
+  "title": "花瓣拖尾02",
+  "category": "动画小元素",
+  "width": 1080,
+  "height": 1920,
+  "duration_sec": 6.7,
+  "pix_fmt": "yuva420p",
+  "size_kb": 1328
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "alpha-element-asset/1.0",
+  "id": "E-1139",
+  "title": "光线粒子转场03",
+  "category": "粒子特效",
+  "width": 1080,
+  "height": 1920,
+  "duration_sec": 6,
+  "pix_fmt": "yuva420p",
+  "size_kb": 992
+}

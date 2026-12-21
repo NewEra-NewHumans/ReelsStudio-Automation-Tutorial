@@ -1,0 +1,17 @@
+{
+  "selection": "P11",
+  "tags": "天主教 十字架 祷告 圣光",
+  "id": "E-1314",
+  "title": "羽光环流",
+  "width": 720,
+  "height": 1280,
+  "duration_sec": 8,
+  "fps": 30,
+  "format": "webm_vp9_yuva420p",
+  "alpha": true,
+  "loop": true,
+  "layout": "fullscreen",
+  "webm_key": "webm/E-1314.webm",
+  "poster_key": "posters/E-1314.webp",
+  "category": "粒子特效"
+}

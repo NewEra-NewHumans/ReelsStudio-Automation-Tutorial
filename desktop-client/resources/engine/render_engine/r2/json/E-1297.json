@@ -1,0 +1,19 @@
+{
+  "selection": "M01",
+  "tags": "圣诞 铃铛 动画",
+  "id": "E-1297",
+  "title": "圣诞双铃",
+  "png": "/advent/E-1297.png",
+  "blend": "/advent/E-1297.blend",
+  "width": 900,
+  "height": 720,
+  "duration_sec": 4,
+  "fps": 30,
+  "format": "webm_vp9_yuva420p",
+  "alpha": true,
+  "loop": true,
+  "layout": "element",
+  "webm_key": "webm/E-1297.webm",
+  "poster_key": "posters/E-1297.webp",
+  "category": "动画小元素"
+}

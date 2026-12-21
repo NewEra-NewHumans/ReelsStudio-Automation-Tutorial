@@ -1,0 +1,17 @@
+{
+  "id": "E-028",
+  "title": "双白鸽衔满钻金十字架",
+  "category": "动画小元素",
+  "kind": "element",
+  "format": "webm_vp9_alpha",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration": 7.96,
+  "loop": true,
+  "stage_bg": "photo",
+  "webm_url": "/r2/webm/E-028.webm",
+  "poster_url": "/r2/posters/E-028.jpg",
+  "source_file": "VN57_双白鸽衔满钻金十字架.mp4",
+  "qa_version": "8-gate-optical-flow-v2"
+}

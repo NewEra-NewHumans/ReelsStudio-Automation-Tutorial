@@ -1,0 +1,18 @@
+{
+  "schema": "vn-alpha-element/1.0",
+  "id": "E-217",
+  "title": "闭眼祈祷白袍守护大天使金光环_L2",
+  "kind": "element",
+  "format": "webm_vp9_yuva420p",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration_sec": 3,
+  "loop": true,
+  "seamless_loop": true,
+  "spin_360": false,
+  "key_mode": "bfs_exterior_chrome_green_2x_sheen_4px_dilate",
+  "stage_bg": "photo",
+  "webm_url": "/r2/webm/E-217.webm",
+  "poster_url": "/r2/posters/E-217.webp"
+}

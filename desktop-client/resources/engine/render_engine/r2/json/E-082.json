@@ -1,0 +1,18 @@
+{
+  "schema": "vn-alpha-element/1.0",
+  "id": "E-082",
+  "title": "闪烁鎏金教堂摇铃红结订阅章",
+  "kind": "element",
+  "format": "webm_vp9_yuva420p",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration_sec": 3,
+  "loop": true,
+  "seamless_loop": true,
+  "spin_360": false,
+  "key_mode": "ae_l2_packaging_bell_spring_ring_72f_ss2",
+  "stage_bg": "photo",
+  "webm_url": "/r2/webm/E-082.webm",
+  "poster_url": "/r2/posters/E-082.webp"
+}

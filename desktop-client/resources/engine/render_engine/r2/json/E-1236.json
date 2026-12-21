@@ -1,0 +1,11 @@
+{
+  "schema": "alpha-element-asset/1.0",
+  "id": "E-1236",
+  "title": "放射光线04",
+  "category": "粒子特效",
+  "width": 1080,
+  "height": 1080,
+  "duration_sec": 8,
+  "pix_fmt": "yuva420p",
+  "size_kb": 2040
+}

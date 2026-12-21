@@ -1,0 +1,19 @@
+{
+  "selection": "M17",
+  "tags": "天主教 祈祷",
+  "id": "E-1304",
+  "title": "星雪摆件",
+  "png": "/advent/E-1304.png",
+  "blend": "/advent/E-1304.blend",
+  "format": "webm_vp9_yuva420p",
+  "alpha": true,
+  "poster_key": "posters/E-1304.webp",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration_sec": 4,
+  "loop": true,
+  "layout": "element",
+  "webm_key": "webm/E-1304.webm",
+  "category": "动画小元素"
+}

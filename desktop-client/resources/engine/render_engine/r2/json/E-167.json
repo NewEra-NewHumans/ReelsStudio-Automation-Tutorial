@@ -1,0 +1,19 @@
+{
+  "schema": "vn-alpha-element/1.0",
+  "id": "E-167",
+  "title": "玫瑰金白水晶粉玫瑰空十字",
+  "kind": "element",
+  "format": "webm_vp9_yuva420p",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration_sec": 6,
+  "loop": true,
+  "seamless_loop": true,
+  "spin_360": false,
+  "key_mode": "vlahos_green_padded",
+  "stage_bg": "photo",
+  "webm_url": "/r2/webm/E-167.webm",
+  "poster_url": "/r2/posters/E-167.jpg",
+  "category": "动画小元素"
+}

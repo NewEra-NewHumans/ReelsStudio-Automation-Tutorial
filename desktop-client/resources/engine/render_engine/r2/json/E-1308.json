@@ -1,0 +1,17 @@
+{
+  "selection": "P01",
+  "tags": "圣诞",
+  "id": "E-1308",
+  "title": "彗星绕框",
+  "width": 720,
+  "height": 1280,
+  "duration_sec": 8,
+  "fps": 30,
+  "format": "webm_vp9_yuva420p",
+  "alpha": true,
+  "loop": true,
+  "layout": "fullscreen",
+  "webm_key": "webm/E-1308.webm",
+  "poster_key": "posters/E-1308.webp",
+  "category": "粒子特效"
+}

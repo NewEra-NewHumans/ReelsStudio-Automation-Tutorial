@@ -1,0 +1,17 @@
+{
+  "selection": "E247-1B",
+  "tags": "边框 星光 E-247",
+  "id": "E-1287",
+  "title": "十字架 · 60 帧",
+  "width": 1080,
+  "height": 1920,
+  "duration_sec": 3,
+  "fps": 60,
+  "format": "webm_vp9_yuva420p",
+  "alpha": true,
+  "loop": true,
+  "layout": "border_frame",
+  "webm_key": "webm/E-1287.webm",
+  "poster_key": "posters/E-1287.webp",
+  "category": "动态边框"
+}

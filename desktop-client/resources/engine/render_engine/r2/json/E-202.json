@@ -1,0 +1,19 @@
+{
+  "schema": "vn-alpha-element/1.0",
+  "id": "E-202",
+  "title": "磨砂喜庆红金全屏_敲AMEN领福互动条_L1",
+  "kind": "element",
+  "format": "webm_vp9_yuva420p",
+  "width": 540,
+  "height": 960,
+  "fps": 30,
+  "duration_sec": 3,
+  "loop": true,
+  "seamless_loop": true,
+  "spin_360": false,
+  "key_mode": "ae_l1_vfx_frosted_subscribe_bar_90f_ss2",
+  "stage_bg": "photo",
+  "webm_url": "/r2/webm/E-202.webm",
+  "poster_url": "/r2/posters/E-202.webp",
+  "category": "动画小元素"
+}

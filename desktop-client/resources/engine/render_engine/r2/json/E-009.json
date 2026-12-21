@@ -1,0 +1,12 @@
+{
+  "schema": "vn-alpha-element/1.0",
+  "id": "E-009",
+  "title": "烫金圣经发光金十字展翅白鸽",
+  "kind": "element",
+  "format": "webm_vp9_yuva420p",
+  "fps": 24,
+  "duration_sec": 8,
+  "loop": true,
+  "seamless_loop": true,
+  "spin_360": false
+}

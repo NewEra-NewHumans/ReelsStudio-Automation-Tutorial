@@ -1,0 +1,19 @@
+{
+  "selection": "M20",
+  "tags": "越南 新年",
+  "id": "E-1305",
+  "title": "元旦台历",
+  "png": "/advent/E-1305.png",
+  "blend": "/advent/E-1305.blend",
+  "format": "webm_vp9_yuva420p",
+  "alpha": true,
+  "poster_key": "posters/E-1305.webp",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration_sec": 4,
+  "loop": true,
+  "layout": "element",
+  "webm_key": "webm/E-1305.webm",
+  "category": "动画小元素"
+}

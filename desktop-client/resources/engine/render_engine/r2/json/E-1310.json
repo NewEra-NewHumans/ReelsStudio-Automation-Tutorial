@@ -1,0 +1,17 @@
+{
+  "selection": "P05",
+  "tags": "圣诞 新年 烟花",
+  "id": "E-1310",
+  "title": "节庆焰火",
+  "width": 720,
+  "height": 1280,
+  "duration_sec": 8,
+  "fps": 30,
+  "format": "webm_vp9_yuva420p",
+  "alpha": true,
+  "loop": true,
+  "layout": "fullscreen",
+  "webm_key": "webm/E-1310.webm",
+  "poster_key": "posters/E-1310.webp",
+  "category": "粒子特效"
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "alpha-element-asset/1.0",
+  "id": "E-986",
+  "title": "拖尾粒子汇聚爆炸",
+  "category": "粒子特效",
+  "width": 1080,
+  "height": 1080,
+  "duration_sec": 4,
+  "pix_fmt": "yuva420p",
+  "size_kb": 595
+}

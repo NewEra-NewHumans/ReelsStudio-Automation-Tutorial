@@ -1,0 +1,284 @@
+{
+  "Noto Sans Myanmar UI": {
+    "family": "Noto Sans Myanmar UI",
+    "web_ttf": "fonts/NotoSansMyanmarUI-Bold.ttf",
+    "all_ttfs": [
+      "fonts/NotoSansMyanmarUI-Bold.ttf"
+    ]
+  },
+  "Noto Sans Myanmar UI ExtraBold": {
+    "family": "Noto Sans Myanmar UI ExtraBold",
+    "web_ttf": "fonts/NotoSansMyanmarUI-ExtraBold.ttf",
+    "all_ttfs": [
+      "fonts/NotoSansMyanmarUI-ExtraBold.ttf"
+    ]
+  },
+  "Pyidaungsu Bold": {
+    "family": "Pyidaungsu Bold",
+    "web_ttf": "fonts/Pyidaungsu-1.7_Bold.ttf",
+    "all_ttfs": [
+      "fonts/Pyidaungsu-1.7_Bold.ttf"
+    ]
+  },
+  "Samsung Myanmar": {
+    "family": "Samsung Myanmar",
+    "web_ttf": "fonts/Samsung Myanmar.ttf",
+    "all_ttfs": [
+      "fonts/Samsung Myanmar.ttf"
+    ]
+  },
+  "Myanmar Text Bold": {
+    "family": "Myanmar Text Bold",
+    "web_ttf": "fonts/mmrtextb.ttf",
+    "all_ttfs": [
+      "fonts/mmrtextb.ttf"
+    ]
+  },
+  "Myanmar Sans Pro": {
+    "family": "Myanmar Sans Pro",
+    "web_ttf": "fonts/MyanmarSansPro.ttf",
+    "all_ttfs": [
+      "fonts/MyanmarSansPro.ttf"
+    ]
+  },
+  "Padauk Bold": {
+    "family": "Padauk Bold",
+    "web_ttf": "fonts/Padauk-Bold.ttf",
+    "all_ttfs": [
+      "fonts/Padauk-Bold.ttf"
+    ]
+  },
+  "Padauk Book Bold": {
+    "family": "Padauk Book Bold",
+    "web_ttf": "fonts/PadaukBook-Bold.ttf",
+    "all_ttfs": [
+      "fonts/PadaukBook-Bold.ttf"
+    ]
+  },
+  "Gantgaw": {
+    "family": "Gantgaw",
+    "web_ttf": "fonts/Gantgaw-Regular.ttf",
+    "all_ttfs": [
+      "fonts/Gantgaw-Regular.ttf"
+    ]
+  },
+  "Myanmar Square": {
+    "family": "Myanmar Square",
+    "web_ttf": "fonts/MyanmarSquare.ttf",
+    "all_ttfs": [
+      "fonts/MyanmarSquare.ttf"
+    ]
+  },
+  "Noto Sans Myanmar UI Black": {
+    "family": "Noto Sans Myanmar UI Black",
+    "web_ttf": "fonts/NotoSansMyanmarUI-Black.ttf",
+    "all_ttfs": [
+      "fonts/NotoSansMyanmarUI-Black.ttf"
+    ]
+  },
+  "Myanmar Pauklay": {
+    "family": "Myanmar Pauklay",
+    "web_ttf": "fonts/MyanmarPauklay.ttf",
+    "all_ttfs": [
+      "fonts/MyanmarPauklay.ttf"
+    ]
+  },
+  "Masterpiece Uni Round": {
+    "family": "Masterpiece Uni Round",
+    "web_ttf": "fonts/MasterpieceUniRound.ttf",
+    "all_ttfs": [
+      "fonts/MasterpieceUniRound.ttf"
+    ]
+  },
+  "Myanmar Sagar": {
+    "family": "Myanmar Sagar",
+    "web_ttf": "fonts/MyanmarSagar.ttf",
+    "all_ttfs": [
+      "fonts/MyanmarSagar.ttf"
+    ]
+  },
+  "Myanmar Black": {
+    "family": "Myanmar Black",
+    "web_ttf": "fonts/MyanmarBlack.ttf",
+    "all_ttfs": [
+      "fonts/MyanmarBlack.ttf"
+    ]
+  },
+  "YoeYar-One Bold": {
+    "family": "YoeYar-One Bold",
+    "web_ttf": "fonts/YoeYar-One Bold.ttf",
+    "all_ttfs": [
+      "fonts/YoeYar-One Bold.ttf"
+    ]
+  },
+  "Myanmar Kuttar": {
+    "family": "Myanmar Kuttar",
+    "web_ttf": "fonts/MyanmarKuttar.ttf",
+    "all_ttfs": [
+      "fonts/MyanmarKuttar.ttf"
+    ]
+  },
+  "Noto Sans Myanmar UI Condensed Bold": {
+    "family": "Noto Sans Myanmar UI Condensed Bold",
+    "web_ttf": "fonts/NotoSansMyanmarUI-CondensedBold.ttf",
+    "all_ttfs": [
+      "fonts/NotoSansMyanmarUI-CondensedBold.ttf"
+    ]
+  },
+  "Noto Sans Myanmar UI SemiCondensed Bold": {
+    "family": "Noto Sans Myanmar UI SemiCondensed Bold",
+    "web_ttf": "fonts/NotoSansMyanmarUI-SemiCondensedBold.ttf",
+    "all_ttfs": [
+      "fonts/NotoSansMyanmarUI-SemiCondensedBold.ttf"
+    ]
+  },
+  "Noto Sans Myanmar UI Condensed ExtraBold": {
+    "family": "Noto Sans Myanmar UI Condensed ExtraBold",
+    "web_ttf": "fonts/NotoSansMyanmarUI-CondensedExtraBold.ttf",
+    "all_ttfs": [
+      "fonts/NotoSansMyanmarUI-CondensedExtraBold.ttf"
+    ]
+  },
+  "Noto Serif Myanmar Bold": {
+    "family": "Noto Serif Myanmar Bold",
+    "web_ttf": "fonts/NotoSerifMyanmar-Bold.ttf",
+    "all_ttfs": [
+      "fonts/NotoSerifMyanmar-Bold.ttf"
+    ]
+  },
+  "Noto Serif Myanmar ExtraBold": {
+    "family": "Noto Serif Myanmar ExtraBold",
+    "web_ttf": "fonts/NotoSerifMyanmar-ExtraBold.ttf",
+    "all_ttfs": [
+      "fonts/NotoSerifMyanmar-ExtraBold.ttf"
+    ]
+  },
+  "Noto Serif Myanmar Black": {
+    "family": "Noto Serif Myanmar Black",
+    "web_ttf": "fonts/NotoSerifMyanmar-Black.ttf",
+    "all_ttfs": [
+      "fonts/NotoSerifMyanmar-Black.ttf"
+    ]
+  },
+  "Myanmar GantGaw": {
+    "family": "Myanmar GantGaw",
+    "web_ttf": "fonts/MyanmarGantGaw.ttf",
+    "all_ttfs": [
+      "fonts/MyanmarGantGaw.ttf"
+    ]
+  },
+  "Myanmar Nayone": {
+    "family": "Myanmar Nayone",
+    "web_ttf": "fonts/MyanmarNayone.ttf",
+    "all_ttfs": [
+      "fonts/MyanmarNayone.ttf"
+    ]
+  },
+  "Myanmar Yinmar": {
+    "family": "Myanmar Yinmar",
+    "web_ttf": "fonts/MyanmarYinmar.ttf",
+    "all_ttfs": [
+      "fonts/MyanmarYinmar.ttf"
+    ]
+  },
+  "Myanmar Ponenyet": {
+    "family": "Myanmar Ponenyet",
+    "web_ttf": "fonts/MyanmarPonenyet.ttf",
+    "all_ttfs": [
+      "fonts/MyanmarPonenyet.ttf"
+    ]
+  },
+  "Noto Serif Myanmar SemiCondensed Bold": {
+    "family": "Noto Serif Myanmar SemiCondensed Bold",
+    "web_ttf": "fonts/NotoSerifMyanmar-SemiCondensedBold.ttf",
+    "all_ttfs": [
+      "fonts/NotoSerifMyanmar-SemiCondensedBold.ttf"
+    ]
+  },
+  "Myanmar Sabae": {
+    "family": "Myanmar Sabae",
+    "web_ttf": "fonts/MyanmarSabae.ttf",
+    "all_ttfs": [
+      "fonts/MyanmarSabae.ttf"
+    ]
+  },
+  "UniBurma": {
+    "family": "UniBurma",
+    "web_ttf": "fonts/UniBurma.ttf",
+    "all_ttfs": [
+      "fonts/UniBurma.ttf"
+    ]
+  },
+  "UniBurma FreeHand": {
+    "family": "UniBurma FreeHand",
+    "web_ttf": "fonts/UniBurma_FreeHand.ttf",
+    "all_ttfs": [
+      "fonts/UniBurma_FreeHand.ttf"
+    ]
+  },
+  "Myanmar Tagu": {
+    "family": "Myanmar Tagu",
+    "web_ttf": "fonts/MyanmarTagu.ttf",
+    "all_ttfs": [
+      "fonts/MyanmarTagu.ttf"
+    ]
+  },
+  "Myanmar Khway": {
+    "family": "Myanmar Khway",
+    "web_ttf": "fonts/MyanmarKhway.ttf",
+    "all_ttfs": [
+      "fonts/MyanmarKhway.ttf"
+    ]
+  },
+  "Myanmar Phetsot": {
+    "family": "Myanmar Phetsot",
+    "web_ttf": "fonts/MyanmarPhetsot.ttf",
+    "all_ttfs": [
+      "fonts/MyanmarPhetsot.ttf"
+    ]
+  },
+  "Noto Sans Myanmar UI ExtraCondensed Bold": {
+    "family": "Noto Sans Myanmar UI ExtraCondensed Bold",
+    "web_ttf": "fonts/NotoSansMyanmarUI-ExtraCondensedBold.ttf",
+    "all_ttfs": [
+      "fonts/NotoSansMyanmarUI-ExtraCondensedBold.ttf"
+    ]
+  },
+  "Noto Serif Myanmar Condensed Bold": {
+    "family": "Noto Serif Myanmar Condensed Bold",
+    "web_ttf": "fonts/NotoSerifMyanmar-CondensedBold.ttf",
+    "all_ttfs": [
+      "fonts/NotoSerifMyanmar-CondensedBold.ttf"
+    ]
+  },
+  "Myanmar Thuriya": {
+    "family": "Myanmar Thuriya",
+    "web_ttf": "fonts/MyanmarThuriya.ttf",
+    "all_ttfs": [
+      "fonts/MyanmarThuriya.ttf"
+    ]
+  },
+  "Myanmar Waso": {
+    "family": "Myanmar Waso",
+    "web_ttf": "fonts/MyanmarWaso.ttf",
+    "all_ttfs": [
+      "fonts/MyanmarWaso.ttf"
+    ]
+  },
+  "Yaung Chi Myanmar": {
+    "family": "Yaung Chi Myanmar",
+    "web_ttf": "fonts/YaungChiMyanmar-Regular.ttf",
+    "all_ttfs": [
+      "fonts/YaungChiMyanmar-Regular.ttf",
+      "fonts/YaungChiMyanmar-Bold.ttf"
+    ]
+  },
+  "Yaung Chi Myanmar Bold": {
+    "family": "Yaung Chi Myanmar Bold",
+    "web_ttf": "fonts/YaungChiMyanmar-Bold.ttf",
+    "all_ttfs": [
+      "fonts/YaungChiMyanmar-Bold.ttf",
+      "fonts/YaungChiMyanmar-Regular.ttf"
+    ]
+  }
+}

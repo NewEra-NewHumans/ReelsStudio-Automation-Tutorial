@@ -1,0 +1,20 @@
+{
+  "schema": "vn-alpha-element/1.0",
+  "id": "E-136",
+  "title": "天国蓝白景深柔和前景光斑(AE全屏)",
+  "kind": "element",
+  "format": "webm_vp9_yuva420p",
+  "width": 540,
+  "height": 960,
+  "fps": 30,
+  "duration_sec": 3,
+  "loop": true,
+  "seamless_loop": true,
+  "spin_360": false,
+  "remotion_mode": "dof_heavenly_bokeh",
+  "palette": "heavenly_white_blue",
+  "key_mode": "ae_l1_vfx_sacred_bokeh_rays_90f_ss2",
+  "stage_bg": "photo",
+  "webm_url": "/r2/webm/E-136.webm",
+  "poster_url": "/r2/posters/E-136.webp"
+}

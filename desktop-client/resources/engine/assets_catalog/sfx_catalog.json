@@ -1,0 +1,1702 @@
+{
+  "schema_version": "2.0",
+  "source_dir": "C:\\Users\\Clara\\reels-studio\\音效合集",
+  "drive_folder_id_hint": "1C8vkVfxtKI1Un-VvbNBxG0QzFF4YBCCS",
+  "zapsplat_attribution_text": "Sound effects obtained from https://www.zapsplat.com",
+  "total_files": 89,
+  "role_count": 26,
+  "roles": {
+    "hit_big": {
+      "filename": "【重击震撼】深沉电影大鼓低频轰鸣.mp3",
+      "zapsplat": false,
+      "db": -4.0,
+      "align": "start",
+      "offset": -1,
+      "lane": 1,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【重击震撼】深沉电影大鼓低频轰鸣.mp3",
+      "rel_path": "【不需要署名】/【重击震撼】深沉电影大鼓低频轰鸣.mp3",
+      "audio_info": {
+        "sec": 2.088,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    "hit_epic": {
+      "filename": "【重击震撼】深渊史诗重低音轰鸣巨响_需署名Zapsplat.mp3",
+      "zapsplat": true,
+      "db": -5.0,
+      "align": "start",
+      "offset": -1,
+      "lane": 1,
+      "len": 120,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【重击震撼】深渊史诗重低音轰鸣巨响_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【重击震撼】深渊史诗重低音轰鸣巨响_需署名Zapsplat.mp3",
+      "audio_info": {
+        "sec": 9.384,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    "hit_dark": {
+      "filename": "【重击震撼】强风拉升蓄力接阴沉重低音爆破_需署名Zapsplat.mp3",
+      "zapsplat": true,
+      "db": -6.0,
+      "align": "start",
+      "offset": 0,
+      "lane": 1,
+      "len": 150,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【重击震撼】强风拉升蓄力接阴沉重低音爆破_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【重击震撼】强风拉升蓄力接阴沉重低音爆破_需署名Zapsplat.mp3",
+      "audio_info": {
+        "sec": 13.656,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    "rise_suck": {
+      "filename": "【转场呼啸】长蓄力反向吸入聚气转场.wav",
+      "zapsplat": false,
+      "db": -8.0,
+      "align": "end",
+      "offset": 0,
+      "lane": 1,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【转场呼啸】长蓄力反向吸入聚气转场.wav",
+      "rel_path": "【不需要署名】/【转场呼啸】长蓄力反向吸入聚气转场.wav",
+      "audio_info": {
+        "sec": 1.1108,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 24,
+        "peak_sec": 0.9807
+      }
+    },
+    "whoosh_hit": {
+      "filename": "【转场呼啸】急速呼啸掠过接低频重击.wav",
+      "zapsplat": false,
+      "db": -6.0,
+      "align": "peak",
+      "fallback": "end",
+      "offset": 0,
+      "lane": 1,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【转场呼啸】急速呼啸掠过接低频重击.wav",
+      "rel_path": "【不需要署名】/【转场呼啸】急速呼啸掠过接低频重击.wav",
+      "audio_info": {
+        "sec": 2.3573,
+        "sr": 96000,
+        "ch": 2,
+        "bits": 24,
+        "peak_sec": 0.6125
+      }
+    },
+    "whoosh_soft": {
+      "filename": "【转场呼啸】宽广轻柔微风扫过转场.wav",
+      "zapsplat": false,
+      "db": -7.0,
+      "align": "peak",
+      "fallback": "center",
+      "offset": 0,
+      "lane": 1,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【转场呼啸】宽广轻柔微风扫过转场.wav",
+      "rel_path": "【不需要署名】/【转场呼啸】宽广轻柔微风扫过转场.wav",
+      "audio_info": {
+        "sec": 1.7797,
+        "sr": 96000,
+        "ch": 2,
+        "bits": 24,
+        "peak_sec": 0.9259
+      }
+    },
+    "whoosh_short": {
+      "filename": "【转场呼啸】短促低沉空气衣袂划过转场.mp3",
+      "zapsplat": false,
+      "db": -8.0,
+      "align": "center",
+      "offset": 0,
+      "lane": 1,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【转场呼啸】短促低沉空气衣袂划过转场.mp3",
+      "rel_path": "【不需要署名】/【转场呼啸】短促低沉空气衣袂划过转场.mp3",
+      "audio_info": {
+        "sec": 1.9331,
+        "sr": 44100,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    "swish_fast": {
+      "filename": "【转场呼啸】高速清脆嗖一下闪切风声.wav",
+      "zapsplat": false,
+      "db": -8.0,
+      "align": "peak",
+      "fallback": "center",
+      "offset": 0,
+      "lane": 1,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【转场呼啸】高速清脆嗖一下闪切风声.wav",
+      "rel_path": "【不需要署名】/【转场呼啸】高速清脆嗖一下闪切风声.wav",
+      "audio_info": {
+        "sec": 0.8345,
+        "sr": 96000,
+        "ch": 2,
+        "bits": 24,
+        "peak_sec": 0.3428
+      }
+    },
+    "ui_swipe": {
+      "filename": "【转场呼啸】清脆刷一声界面弹出微风转场_需署名Zapsplat.mp3",
+      "zapsplat": true,
+      "db": -8.0,
+      "align": "center",
+      "offset": 0,
+      "lane": 1,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【转场呼啸】清脆刷一声界面弹出微风转场_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【转场呼啸】清脆刷一声界面弹出微风转场_需署名Zapsplat.mp3",
+      "audio_info": {
+        "sec": 0.648,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    "paper_tick": {
+      "filename": "【转场呼啸】短促轻脆纸卡划过微响.mp3",
+      "zapsplat": false,
+      "db": -9.0,
+      "align": "start",
+      "offset": 0,
+      "lane": 2,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【转场呼啸】短促轻脆纸卡划过微响.mp3",
+      "rel_path": "【不需要署名】/【转场呼啸】短促轻脆纸卡划过微响.mp3",
+      "audio_info": {
+        "sec": 0.7053,
+        "sr": 44100,
+        "ch": 1,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    "pop": {
+      "filename": "【叮声提示】明亮圆润按钮点击轻啵声_需署名Zapsplat.mp3",
+      "zapsplat": true,
+      "db": -8.0,
+      "align": "start",
+      "offset": 0,
+      "lane": 2,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【叮声提示】明亮圆润按钮点击轻啵声_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【叮声提示】明亮圆润按钮点击轻啵声_需署名Zapsplat.mp3",
+      "audio_info": {
+        "sec": 0.264,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    "sparkle": {
+      "filename": "【叮声提示】清脆粒子微光闪烁弹出提示音_需署名Zapsplat.mp3",
+      "zapsplat": true,
+      "db": -8.0,
+      "align": "start",
+      "offset": 0,
+      "lane": 2,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【叮声提示】清脆粒子微光闪烁弹出提示音_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【叮声提示】清脆粒子微光闪烁弹出提示音_需署名Zapsplat.mp3",
+      "audio_info": {
+        "sec": 0.84,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    "ding_list": {
+      "filename": "【叮声提示】温润单声中高音铜铃叮声.mp3",
+      "zapsplat": false,
+      "db": -5.0,
+      "align": "start",
+      "offset": 0,
+      "lane": 2,
+      "len": 75,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【叮声提示】温润单声中高音铜铃叮声.mp3",
+      "rel_path": "【不需要署名】/【叮声提示】温润单声中高音铜铃叮声.mp3",
+      "audio_info": {
+        "sec": 4.1012,
+        "sr": 44100,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    "bowl": {
+      "filename": "【叮声提示】清脆高音按铃叮声_长尾泛音.mp3",
+      "zapsplat": false,
+      "db": -6.0,
+      "align": "start",
+      "offset": 0,
+      "lane": 2,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【叮声提示】清脆高音按铃叮声_长尾泛音.mp3",
+      "rel_path": "【不需要署名】/【叮声提示】清脆高音按铃叮声_长尾泛音.mp3",
+      "audio_info": {
+        "sec": 8.904,
+        "sr": 24000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    "snap_sparkle": {
+      "filename": "【生活拟音】清脆单声响指_带空间混响.mp3",
+      "zapsplat": false,
+      "db": -8.0,
+      "align": "start",
+      "offset": 0,
+      "lane": 2,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【生活拟音】清脆单声响指_带空间混响.mp3",
+      "rel_path": "【不需要署名】/【生活拟音】清脆单声响指_带空间混响.mp3",
+      "audio_info": {
+        "sec": 8.04,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    "amen_correct": {
+      "filename": "【叮声提示】温暖双音正确互动提示音.mp3",
+      "zapsplat": false,
+      "db": -6.0,
+      "align": "start",
+      "offset": 0,
+      "lane": 2,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【叮声提示】温暖双音正确互动提示音.mp3",
+      "rel_path": "【不需要署名】/【叮声提示】温暖双音正确互动提示音.mp3",
+      "audio_info": {
+        "sec": 1.536,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    "page_flip": {
+      "filename": "【生活拟音】连续自然翻书翻圣经纸页声.wav",
+      "zapsplat": false,
+      "db": -7.0,
+      "align": "start",
+      "offset": -24,
+      "lane": 2,
+      "len": 60,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【生活拟音】连续自然翻书翻圣经纸页声.wav",
+      "rel_path": "【不需要署名】/【生活拟音】连续自然翻书翻圣经纸页声.wav",
+      "audio_info": {
+        "sec": 17.4217,
+        "sr": 48000,
+        "ch": 1,
+        "bits": 24,
+        "peak_sec": 15.3087
+      }
+    },
+    "page_flip_fast": {
+      "filename": "【生活拟音】快速哗啦翻动纸本书页声_需署名Zapsplat.mp3",
+      "zapsplat": true,
+      "db": -7.0,
+      "align": "start",
+      "offset": -6,
+      "lane": 2,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【生活拟音】快速哗啦翻动纸本书页声_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【生活拟音】快速哗啦翻动纸本书页声_需署名Zapsplat.mp3",
+      "audio_info": {
+        "sec": 1.368,
+        "sr": 48000,
+        "ch": 1,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    "knock": {
+      "filename": "【生活拟音】真实木门三连敲门声.mp3",
+      "zapsplat": false,
+      "db": -6.0,
+      "align": "start",
+      "offset": 0,
+      "lane": 2,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【生活拟音】真实木门三连敲门声.mp3",
+      "rel_path": "【不需要署名】/【生活拟音】真实木门三连敲门声.mp3",
+      "audio_info": {
+        "sec": 2.472,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    "glitch": {
+      "filename": "【生活拟音】无线电信号干扰电流刺啦故障声_需署名Zapsplat.mp3",
+      "zapsplat": true,
+      "db": -10.0,
+      "align": "start",
+      "offset": 0,
+      "lane": 2,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【生活拟音】无线电信号干扰电流刺啦故障声_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【生活拟音】无线电信号干扰电流刺啦故障声_需署名Zapsplat.mp3",
+      "audio_info": {
+        "sec": 1.152,
+        "sr": 48000,
+        "ch": 1,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    "water_echo": {
+      "filename": "【生活拟音】空谷混响水滴木击回声.mp3",
+      "zapsplat": false,
+      "db": -8.0,
+      "align": "start",
+      "offset": 0,
+      "lane": 2,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【生活拟音】空谷混响水滴木击回声.mp3",
+      "rel_path": "【不需要署名】/【生活拟音】空谷混响水滴木击回声.mp3",
+      "audio_info": {
+        "sec": 8.088,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    "typing": {
+      "filename": "【生活拟音】笔记本键盘清脆连续打字声.wav",
+      "zapsplat": false,
+      "db": -12.0,
+      "align": "start",
+      "offset": 0,
+      "lane": 2,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【生活拟音】笔记本键盘清脆连续打字声.wav",
+      "rel_path": "【不需要署名】/【生活拟音】笔记本键盘清脆连续打字声.wav",
+      "audio_info": {
+        "sec": 16.5625,
+        "sr": 96000,
+        "ch": 2,
+        "bits": 24,
+        "peak_sec": 13.7544
+      }
+    },
+    "shutter": {
+      "filename": "【相机快门】机械相机三声咔嚓快门_需署名Zapsplat.mp3",
+      "zapsplat": true,
+      "db": -7.0,
+      "align": "start",
+      "offset": 0,
+      "lane": 2,
+      "len": 30,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【相机快门】机械相机三声咔嚓快门_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【相机快门】机械相机三声咔嚓快门_需署名Zapsplat.mp3",
+      "audio_info": {
+        "sec": 6.072,
+        "sr": 48000,
+        "ch": 1,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    "thunder": {
+      "filename": "【雷雨环境】炸雷起手与远处滚雷风雨声.mp3",
+      "zapsplat": false,
+      "db": -9.0,
+      "align": "start",
+      "offset": 0,
+      "lane": 3,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【雷雨环境】炸雷起手与远处滚雷风雨声.mp3",
+      "rel_path": "【不需要署名】/【雷雨环境】炸雷起手与远处滚雷风雨声.mp3",
+      "audio_info": {
+        "sec": 17.4498,
+        "sr": 44100,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    "suspense_bed": {
+      "filename": "【情绪配乐】低沉大提琴小调钢琴悬疑铺底.mp3",
+      "zapsplat": false,
+      "db": -18.0,
+      "align": "start",
+      "offset": 0,
+      "lane": 3,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【情绪配乐】低沉大提琴小调钢琴悬疑铺底.mp3",
+      "rel_path": "【不需要署名】/【情绪配乐】低沉大提琴小调钢琴悬疑铺底.mp3",
+      "audio_info": {
+        "sec": 24.048,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    "tick_bed": {
+      "filename": "【时钟倒数】清脆时钟秒针匀速滴答声.mp3",
+      "zapsplat": false,
+      "db": -14.0,
+      "align": "start",
+      "offset": 0,
+      "lane": 3,
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【时钟倒数】清脆时钟秒针匀速滴答声.mp3",
+      "rel_path": "【不需要署名】/【时钟倒数】清脆时钟秒针匀速滴答声.mp3",
+      "audio_info": {
+        "sec": 7.262,
+        "sr": 44100,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    }
+  },
+  "files": [
+    {
+      "filename": "【叮声提示】校园柔和下课铃声_慢节奏.mp3",
+      "rel_path": "【不需要署名】/【叮声提示】校园柔和下课铃声_慢节奏.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【叮声提示】校园柔和下课铃声_慢节奏.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 425482,
+      "audio_info": {
+        "sec": 13.2963,
+        "sr": 44100,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【叮声提示】校园清脆电铃下课铃声_快节奏.mp3",
+      "rel_path": "【不需要署名】/【叮声提示】校园清脆电铃下课铃声_快节奏.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【叮声提示】校园清脆电铃下课铃声_快节奏.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 1385952,
+      "audio_info": {
+        "sec": 43.311,
+        "sr": 44100,
+        "ch": 1,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【叮声提示】清脆风铃下行拂过声.aiff",
+      "rel_path": "【不需要署名】/【叮声提示】清脆风铃下行拂过声.aiff",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【叮声提示】清脆风铃下行拂过声.aiff",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 1079516,
+      "audio_info": {
+        "sec": 12.2382,
+        "sr": 44100,
+        "ch": 1,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【叮声提示】清脆高音按铃叮声_长尾泛音.mp3",
+      "rel_path": "【不需要署名】/【叮声提示】清脆高音按铃叮声_长尾泛音.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【叮声提示】清脆高音按铃叮声_长尾泛音.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 178080,
+      "audio_info": {
+        "sec": 8.904,
+        "sr": 24000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【叮声提示】温暖双音正确互动提示音.mp3",
+      "rel_path": "【不需要署名】/【叮声提示】温暖双音正确互动提示音.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【叮声提示】温暖双音正确互动提示音.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 32778,
+      "audio_info": {
+        "sec": 1.536,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【叮声提示】温润单声中高音铜铃叮声.mp3",
+      "rel_path": "【不需要署名】/【叮声提示】温润单声中高音铜铃叮声.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【叮声提示】温润单声中高音铜铃叮声.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 131239,
+      "audio_info": {
+        "sec": 4.1012,
+        "sr": 44100,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【叮声提示】短视频热门字幕弹出与点击合集.mp4",
+      "rel_path": "【不需要署名】/【叮声提示】短视频热门字幕弹出与点击合集.mp4",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【叮声提示】短视频热门字幕弹出与点击合集.mp4",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 3451164,
+      "audio_info": null
+    },
+    {
+      "filename": "【叮声提示】连续循环清脆铜铃叮声.mp3",
+      "rel_path": "【不需要署名】/【叮声提示】连续循环清脆铜铃叮声.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【叮声提示】连续循环清脆铜铃叮声.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 570096,
+      "audio_info": {
+        "sec": 17.8155,
+        "sr": 44100,
+        "ch": 1,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【情绪配乐】低沉大提琴小调钢琴悬疑铺底.mp3",
+      "rel_path": "【不需要署名】/【情绪配乐】低沉大提琴小调钢琴悬疑铺底.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【情绪配乐】低沉大提琴小调钢琴悬疑铺底.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 524141,
+      "audio_info": {
+        "sec": 24.048,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【情绪配乐】紧急管弦乐警报强音开场重击.mp3",
+      "rel_path": "【不需要署名】/【情绪配乐】紧急管弦乐警报强音开场重击.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【情绪配乐】紧急管弦乐警报强音开场重击.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 419328,
+      "audio_info": {
+        "sec": 13.104,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【时钟倒数】三声短滴接长哔倒计时结束音.mp3",
+      "rel_path": "【不需要署名】/【时钟倒数】三声短滴接长哔倒计时结束音.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【时钟倒数】三声短滴接长哔倒计时结束音.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 145449,
+      "audio_info": {
+        "sec": 4.5453,
+        "sr": 44100,
+        "ch": 1,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【时钟倒数】十秒滴答电子倒计时接长哔声.mp3",
+      "rel_path": "【不需要署名】/【时钟倒数】十秒滴答电子倒计时接长哔声.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【时钟倒数】十秒滴答电子倒计时接长哔声.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 422400,
+      "audio_info": {
+        "sec": 13.2,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【时钟倒数】急促密集秒表滴答声.mp3",
+      "rel_path": "【不需要署名】/【时钟倒数】急促密集秒表滴答声.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【时钟倒数】急促密集秒表滴答声.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 1306540,
+      "audio_info": {
+        "sec": 40.8294,
+        "sr": 44100,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【时钟倒数】机械钟表齿轮指针走动声.mp3",
+      "rel_path": "【不需要署名】/【时钟倒数】机械钟表齿轮指针走动声.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【时钟倒数】机械钟表齿轮指针走动声.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 1073319,
+      "audio_info": {
+        "sec": 33.5412,
+        "sr": 44100,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【时钟倒数】清脆时钟秒针匀速滴答声.mp3",
+      "rel_path": "【不需要署名】/【时钟倒数】清脆时钟秒针匀速滴答声.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【时钟倒数】清脆时钟秒针匀速滴答声.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 232385,
+      "audio_info": {
+        "sec": 7.262,
+        "sr": 44100,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【时钟倒数】超长版钟表沉稳滴答声.mp3",
+      "rel_path": "【不需要署名】/【时钟倒数】超长版钟表沉稳滴答声.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【时钟倒数】超长版钟表沉稳滴答声.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 16714560,
+      "audio_info": {
+        "sec": 835.728,
+        "sr": 24000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【生活拟音】单次清脆收银机到账叮当声.mp3",
+      "rel_path": "【不需要署名】/【生活拟音】单次清脆收银机到账叮当声.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【生活拟音】单次清脆收银机到账叮当声.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 79412,
+      "audio_info": {
+        "sec": 2.4816,
+        "sr": 44100,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【生活拟音】按压喷雾喷洒声.mp3",
+      "rel_path": "【不需要署名】/【生活拟音】按压喷雾喷洒声.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【生活拟音】按压喷雾喷洒声.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 691304,
+      "audio_info": {
+        "sec": 21.6033,
+        "sr": 44100,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【生活拟音】敲击玻璃窗户声.mp3",
+      "rel_path": "【不需要署名】/【生活拟音】敲击玻璃窗户声.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【生活拟音】敲击玻璃窗户声.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 739200,
+      "audio_info": {
+        "sec": 36.96,
+        "sr": 24000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【生活拟音】清脆单声响指_带空间混响.mp3",
+      "rel_path": "【不需要署名】/【生活拟音】清脆单声响指_带空间混响.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【生活拟音】清脆单声响指_带空间混响.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 257280,
+      "audio_info": {
+        "sec": 8.04,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【生活拟音】清脆奔跑马蹄声.mp3",
+      "rel_path": "【不需要署名】/【生活拟音】清脆奔跑马蹄声.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【生活拟音】清脆奔跑马蹄声.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 259134,
+      "audio_info": {
+        "sec": 8.098,
+        "sr": 44100,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【生活拟音】清脆水滴落下声.mp3",
+      "rel_path": "【不需要署名】/【生活拟音】清脆水滴落下声.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【生活拟音】清脆水滴落下声.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 150882,
+      "audio_info": {
+        "sec": 9.4302,
+        "sr": 44100,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【生活拟音】清脆玻璃打碎破裂声.mp3",
+      "rel_path": "【不需要署名】/【生活拟音】清脆玻璃打碎破裂声.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【生活拟音】清脆玻璃打碎破裂声.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 42809,
+      "audio_info": {
+        "sec": 2.0376,
+        "sr": 44100,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【生活拟音】真实木门三连敲门声.mp3",
+      "rel_path": "【不需要署名】/【生活拟音】真实木门三连敲门声.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【生活拟音】真实木门三连敲门声.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 79104,
+      "audio_info": {
+        "sec": 2.472,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【生活拟音】空谷混响水滴木击回声.mp3",
+      "rel_path": "【不需要署名】/【生活拟音】空谷混响水滴木击回声.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【生活拟音】空谷混响水滴木击回声.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 163818,
+      "audio_info": {
+        "sec": 8.088,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【生活拟音】笔记本键盘清脆连续打字声.wav",
+      "rel_path": "【不需要署名】/【生活拟音】笔记本键盘清脆连续打字声.wav",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【生活拟音】笔记本键盘清脆连续打字声.wav",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 12008326,
+      "audio_info": {
+        "sec": 16.5625,
+        "sr": 96000,
+        "ch": 2,
+        "bits": 24,
+        "peak_sec": 13.7544
+      }
+    },
+    {
+      "filename": "【生活拟音】聚会宴乐男女欢笑环境声.mp3",
+      "rel_path": "【不需要署名】/【生活拟音】聚会宴乐男女欢笑环境声.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【生活拟音】聚会宴乐男女欢笑环境声.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 883200,
+      "audio_info": {
+        "sec": 27.6,
+        "sr": 48000,
+        "ch": 1,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【生活拟音】街头清脆自行车拨铃声.mp3",
+      "rel_path": "【不需要署名】/【生活拟音】街头清脆自行车拨铃声.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【生活拟音】街头清脆自行车拨铃声.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 138720,
+      "audio_info": {
+        "sec": 6.936,
+        "sr": 24000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【生活拟音】连续四次快速收银机叮当声.mp3",
+      "rel_path": "【不需要署名】/【生活拟音】连续四次快速收银机叮当声.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【生活拟音】连续四次快速收银机叮当声.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 163584,
+      "audio_info": {
+        "sec": 5.112,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【生活拟音】连续自然翻书翻圣经纸页声.wav",
+      "rel_path": "【不需要署名】/【生活拟音】连续自然翻书翻圣经纸页声.wav",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【生活拟音】连续自然翻书翻圣经纸页声.wav",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 2509374,
+      "audio_info": {
+        "sec": 17.4217,
+        "sr": 48000,
+        "ch": 1,
+        "bits": 24,
+        "peak_sec": 15.3087
+      }
+    },
+    {
+      "filename": "【生活拟音】马克笔纸面书写摩擦声.mp3",
+      "rel_path": "【不需要署名】/【生活拟音】马克笔纸面书写摩擦声.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【生活拟音】马克笔纸面书写摩擦声.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 207307,
+      "audio_info": {
+        "sec": 6.4784,
+        "sr": 44100,
+        "ch": 1,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【相机快门】OPPO手机清脆拍照快门声.WAV",
+      "rel_path": "【不需要署名】/【相机快门】OPPO手机清脆拍照快门声.WAV",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【相机快门】OPPO手机清脆拍照快门声.WAV",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 1574630,
+      "audio_info": {
+        "sec": 10.9286,
+        "sr": 48000,
+        "ch": 1,
+        "bits": 24,
+        "peak_sec": 9.5779
+      }
+    },
+    {
+      "filename": "【相机快门】三星手机拍照快门声.WAV",
+      "rel_path": "【不需要署名】/【相机快门】三星手机拍照快门声.WAV",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【相机快门】三星手机拍照快门声.WAV",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 1544566,
+      "audio_info": {
+        "sec": 10.7198,
+        "sr": 48000,
+        "ch": 1,
+        "bits": 24,
+        "peak_sec": 2.3505
+      }
+    },
+    {
+      "filename": "【相机快门】单反清脆双声拍照快门.mp3",
+      "rel_path": "【不需要署名】/【相机快门】单反清脆双声拍照快门.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【相机快门】单反清脆双声拍照快门.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 153809,
+      "audio_info": {
+        "sec": 4.8065,
+        "sr": 44100,
+        "ch": 1,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【相机快门】复古胶片相机三声机械快门.wav",
+      "rel_path": "【不需要署名】/【相机快门】复古胶片相机三声机械快门.wav",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【相机快门】复古胶片相机三声机械快门.wav",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 469632,
+      "audio_info": {
+        "sec": 3.1724,
+        "sr": 48000,
+        "ch": 1,
+        "bits": 24,
+        "peak_sec": 2.1629
+      }
+    },
+    {
+      "filename": "【相机快门】相机滴滴对焦加拍照快门声.mp3",
+      "rel_path": "【不需要署名】/【相机快门】相机滴滴对焦加拍照快门声.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【相机快门】相机滴滴对焦加拍照快门声.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 166656,
+      "audio_info": {
+        "sec": 5.208,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【相机快门】高速连续抓拍快门声.mp3",
+      "rel_path": "【不需要署名】/【相机快门】高速连续抓拍快门声.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【相机快门】高速连续抓拍快门声.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 251904,
+      "audio_info": {
+        "sec": 7.872,
+        "sr": 48000,
+        "ch": 1,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【转场呼啸】低沉柔和呼啸轰鸣转场.wav",
+      "rel_path": "【不需要署名】/【转场呼啸】低沉柔和呼啸轰鸣转场.wav",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【转场呼啸】低沉柔和呼啸轰鸣转场.wav",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 4893446,
+      "audio_info": {
+        "sec": 8.2508,
+        "sr": 96000,
+        "ch": 2,
+        "bits": 24,
+        "peak_sec": 0.7985
+      }
+    },
+    {
+      "filename": "【转场呼啸】低沉柔和呼啸轰鸣转场_重复副本.wav",
+      "rel_path": "【不需要署名】/【转场呼啸】低沉柔和呼啸轰鸣转场_重复副本.wav",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【转场呼啸】低沉柔和呼啸轰鸣转场_重复副本.wav",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 4893446,
+      "audio_info": {
+        "sec": 8.2508,
+        "sr": 96000,
+        "ch": 2,
+        "bits": 24,
+        "peak_sec": 0.7985
+      }
+    },
+    {
+      "filename": "【转场呼啸】大火球呼啸冲击六连声合集.wav",
+      "rel_path": "【不需要署名】/【转场呼啸】大火球呼啸冲击六连声合集.wav",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【转场呼啸】大火球呼啸冲击六连声合集.wav",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 13783648,
+      "audio_info": {
+        "sec": 23.625,
+        "sr": 96000,
+        "ch": 2,
+        "bits": 24,
+        "peak_sec": 21.431
+      }
+    },
+    {
+      "filename": "【转场呼啸】宽广轻柔微风扫过转场.wav",
+      "rel_path": "【不需要署名】/【转场呼啸】宽广轻柔微风扫过转场.wav",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【转场呼啸】宽广轻柔微风扫过转场.wav",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 1198078,
+      "audio_info": {
+        "sec": 1.7797,
+        "sr": 96000,
+        "ch": 2,
+        "bits": 24,
+        "peak_sec": 0.9259
+      }
+    },
+    {
+      "filename": "【转场呼啸】急速呼啸掠过接低频重击.wav",
+      "rel_path": "【不需要署名】/【转场呼啸】急速呼啸掠过接低频重击.wav",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【转场呼啸】急速呼啸掠过接低频重击.wav",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 1466374,
+      "audio_info": {
+        "sec": 2.3573,
+        "sr": 96000,
+        "ch": 2,
+        "bits": 24,
+        "peak_sec": 0.6125
+      }
+    },
+    {
+      "filename": "【转场呼啸】短促低沉空气衣袂划过转场.mp3",
+      "rel_path": "【不需要署名】/【转场呼啸】短促低沉空气衣袂划过转场.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【转场呼啸】短促低沉空气衣袂划过转场.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 61858,
+      "audio_info": {
+        "sec": 1.9331,
+        "sr": 44100,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【转场呼啸】短促轻脆纸卡划过微响.mp3",
+      "rel_path": "【不需要署名】/【转场呼啸】短促轻脆纸卡划过微响.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【转场呼啸】短促轻脆纸卡划过微响.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 22569,
+      "audio_info": {
+        "sec": 0.7053,
+        "sr": 44100,
+        "ch": 1,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【转场呼啸】长蓄力反向吸入聚气转场.wav",
+      "rel_path": "【不需要署名】/【转场呼啸】长蓄力反向吸入聚气转场.wav",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【转场呼啸】长蓄力反向吸入聚气转场.wav",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 1324310,
+      "audio_info": {
+        "sec": 1.1108,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 24,
+        "peak_sec": 0.9807
+      }
+    },
+    {
+      "filename": "【转场呼啸】高速清脆嗖一下闪切风声.wav",
+      "rel_path": "【不需要署名】/【转场呼啸】高速清脆嗖一下闪切风声.wav",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【转场呼啸】高速清脆嗖一下闪切风声.wav",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 562918,
+      "audio_info": {
+        "sec": 0.8345,
+        "sr": 96000,
+        "ch": 2,
+        "bits": 24,
+        "peak_sec": 0.3428
+      }
+    },
+    {
+      "filename": "【重击震撼】宏大深沉重低音轰鸣.aiff",
+      "rel_path": "【不需要署名】/【重击震撼】宏大深沉重低音轰鸣.aiff",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【重击震撼】宏大深沉重低音轰鸣.aiff",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 4098102,
+      "audio_info": {
+        "sec": 15.4877,
+        "sr": 44100,
+        "ch": 2,
+        "bits": 24,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【重击震撼】巨型金属撞击深远长混响.wav",
+      "rel_path": "【不需要署名】/【重击震撼】巨型金属撞击深远长混响.wav",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【重击震撼】巨型金属撞击深远长混响.wav",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 9787796,
+      "audio_info": {
+        "sec": 12.8589,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 24,
+        "peak_sec": 0.0752
+      }
+    },
+    {
+      "filename": "【重击震撼】干脆重物呼啸砸落重击声.mp3",
+      "rel_path": "【不需要署名】/【重击震撼】干脆重物呼啸砸落重击声.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【重击震撼】干脆重物呼啸砸落重击声.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 98638,
+      "audio_info": {
+        "sec": 3.0824,
+        "sr": 44100,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【重击震撼】战鼓重踏砰然低频重击.wav",
+      "rel_path": "【不需要署名】/【重击震撼】战鼓重踏砰然低频重击.wav",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【重击震撼】战鼓重踏砰然低频重击.wav",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 5940622,
+      "audio_info": {
+        "sec": 10.0693,
+        "sr": 96000,
+        "ch": 2,
+        "bits": 24,
+        "peak_sec": 0.1075
+      }
+    },
+    {
+      "filename": "【重击震撼】战鼓重踏砰然低频重击_重复副本.wav",
+      "rel_path": "【不需要署名】/【重击震撼】战鼓重踏砰然低频重击_重复副本.wav",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【重击震撼】战鼓重踏砰然低频重击_重复副本.wav",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 5940622,
+      "audio_info": {
+        "sec": 10.0693,
+        "sr": 96000,
+        "ch": 2,
+        "bits": 24,
+        "peak_sec": 0.1075
+      }
+    },
+    {
+      "filename": "【重击震撼】沉重巨人脚步低频闷响.mp3",
+      "rel_path": "【不需要署名】/【重击震撼】沉重巨人脚步低频闷响.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【重击震撼】沉重巨人脚步低频闷响.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 111177,
+      "audio_info": {
+        "sec": 3.4743,
+        "sr": 44100,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【重击震撼】深沉电影大鼓低频轰鸣.mp3",
+      "rel_path": "【不需要署名】/【重击震撼】深沉电影大鼓低频轰鸣.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【重击震撼】深沉电影大鼓低频轰鸣.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 66816,
+      "audio_info": {
+        "sec": 2.088,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【重击震撼】火焰呼啸金属重击冲击.wav",
+      "rel_path": "【不需要署名】/【重击震撼】火焰呼啸金属重击冲击.wav",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【重击震撼】火焰呼啸金属重击冲击.wav",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 2483408,
+      "audio_info": {
+        "sec": 4.2243,
+        "sr": 96000,
+        "ch": 2,
+        "bits": 24,
+        "peak_sec": 0.4303
+      }
+    },
+    {
+      "filename": "【重击震撼】火焰呼啸金属重击冲击_重复副本.wav",
+      "rel_path": "【不需要署名】/【重击震撼】火焰呼啸金属重击冲击_重复副本.wav",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【重击震撼】火焰呼啸金属重击冲击_重复副本.wav",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 2483408,
+      "audio_info": {
+        "sec": 4.2243,
+        "sr": 96000,
+        "ch": 2,
+        "bits": 24,
+        "peak_sec": 0.4303
+      }
+    },
+    {
+      "filename": "【重击震撼】火球呼啸重低音冲击.wav",
+      "rel_path": "【不需要署名】/【重击震撼】火球呼啸重低音冲击.wav",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【重击震撼】火球呼啸重低音冲击.wav",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 346694,
+      "audio_info": {
+        "sec": 1.9624,
+        "sr": 44100,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": 0.6293
+      }
+    },
+    {
+      "filename": "【重击震撼】火球呼啸重低音冲击_重复副本.wav",
+      "rel_path": "【不需要署名】/【重击震撼】火球呼啸重低音冲击_重复副本.wav",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【重击震撼】火球呼啸重低音冲击_重复副本.wav",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 346694,
+      "audio_info": {
+        "sec": 1.9624,
+        "sr": 44100,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": 0.6293
+      }
+    },
+    {
+      "filename": "【重击震撼】空洞深渊低频共鸣重击.wav",
+      "rel_path": "【不需要署名】/【重击震撼】空洞深渊低频共鸣重击.wav",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【重击震撼】空洞深渊低频共鸣重击.wav",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 4034518,
+      "audio_info": {
+        "sec": 6.9173,
+        "sr": 96000,
+        "ch": 2,
+        "bits": 24,
+        "peak_sec": 0.4486
+      }
+    },
+    {
+      "filename": "【重击震撼】蓄力呼啸金属重击冲击.mp3",
+      "rel_path": "【不需要署名】/【重击震撼】蓄力呼啸金属重击冲击.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【重击震撼】蓄力呼啸金属重击冲击.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 97389,
+      "audio_info": {
+        "sec": 4.056,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【重击震撼】长蓄力呼啸大片重击巨响.wav",
+      "rel_path": "【不需要署名】/【重击震撼】长蓄力呼啸大片重击巨响.wav",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【重击震撼】长蓄力呼啸大片重击巨响.wav",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 2282884,
+      "audio_info": {
+        "sec": 7.9227,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 24,
+        "peak_sec": 1.666
+      }
+    },
+    {
+      "filename": "【雷雨环境】炸雷起手与远处滚雷风雨声.mp3",
+      "rel_path": "【不需要署名】/【雷雨环境】炸雷起手与远处滚雷风雨声.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【雷雨环境】炸雷起手与远处滚雷风雨声.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 558393,
+      "audio_info": {
+        "sec": 17.4498,
+        "sr": 44100,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【雷雨环境】短促近处霹雳闪电炸响.mp3",
+      "rel_path": "【不需要署名】/【雷雨环境】短促近处霹雳闪电炸响.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\【不需要署名】\\【雷雨环境】短促近处霹雳闪电炸响.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 132911,
+      "audio_info": {
+        "sec": 4.1535,
+        "sr": 44100,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【叮声提示】低沉木琴双音下坠错误提示音_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【叮声提示】低沉木琴双音下坠错误提示音_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【叮声提示】低沉木琴双音下坠错误提示音_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 125810,
+      "audio_info": {
+        "sec": 8.064,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【叮声提示】明亮圆润按钮点击轻啵声_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【叮声提示】明亮圆润按钮点击轻啵声_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【叮声提示】明亮圆润按钮点击轻啵声_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 4562,
+      "audio_info": {
+        "sec": 0.264,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【叮声提示】清亮单声传统车铃叮声_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【叮声提示】清亮单声传统车铃叮声_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【叮声提示】清亮单声传统车铃叮声_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 30218,
+      "audio_info": {
+        "sec": 2.52,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【叮声提示】清脆粒子微光闪烁弹出提示音_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【叮声提示】清脆粒子微光闪烁弹出提示音_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【叮声提示】清脆粒子微光闪烁弹出提示音_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 18913,
+      "audio_info": {
+        "sec": 0.84,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【情绪配乐】欢快咚咚手鼓助威节奏鼓点_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【情绪配乐】欢快咚咚手鼓助威节奏鼓点_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【情绪配乐】欢快咚咚手鼓助威节奏鼓点_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 131738,
+      "audio_info": {
+        "sec": 7.584,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【生活拟音】快速哗啦翻动纸本书页声_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【生活拟音】快速哗啦翻动纸本书页声_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【生活拟音】快速哗啦翻动纸本书页声_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 19274,
+      "audio_info": {
+        "sec": 1.368,
+        "sr": 48000,
+        "ch": 1,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【生活拟音】无线电信号干扰电流刺啦故障声_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【生活拟音】无线电信号干扰电流刺啦故障声_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【生活拟音】无线电信号干扰电流刺啦故障声_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 5664,
+      "audio_info": {
+        "sec": 1.152,
+        "sr": 48000,
+        "ch": 1,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【生活拟音】短促衣物布料摩擦转身声_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【生活拟音】短促衣物布料摩擦转身声_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【生活拟音】短促衣物布料摩擦转身声_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 13920,
+      "audio_info": {
+        "sec": 0.72,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【生活拟音】金属打火机清脆打火窜苗声_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【生活拟音】金属打火机清脆打火窜苗声_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【生活拟音】金属打火机清脆打火窜苗声_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 9698,
+      "audio_info": {
+        "sec": 0.84,
+        "sr": 48000,
+        "ch": 1,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【相机快门】富士相机单次清脆快门咔嚓_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【相机快门】富士相机单次清脆快门咔嚓_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【相机快门】富士相机单次清脆快门咔嚓_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 50281,
+      "audio_info": {
+        "sec": 1.008,
+        "sr": 48000,
+        "ch": 1,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【相机快门】机械相机三声咔嚓快门_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【相机快门】机械相机三声咔嚓快门_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【相机快门】机械相机三声咔嚓快门_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 194304,
+      "audio_info": {
+        "sec": 6.072,
+        "sr": 48000,
+        "ch": 1,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【转场呼啸】套索绳空中快速旋转呼啸声_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【转场呼啸】套索绳空中快速旋转呼啸声_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【转场呼啸】套索绳空中快速旋转呼啸声_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 8882,
+      "audio_info": {
+        "sec": 0.624,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【转场呼啸】快速挥动木棍突然破空呼啸声_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【转场呼啸】快速挥动木棍突然破空呼啸声_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【转场呼啸】快速挥动木棍突然破空呼啸声_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 13346,
+      "audio_info": {
+        "sec": 0.984,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【转场呼啸】清脆刷一声界面弹出微风转场_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【转场呼啸】清脆刷一声界面弹出微风转场_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【转场呼啸】清脆刷一声界面弹出微风转场_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 10577,
+      "audio_info": {
+        "sec": 0.648,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【转场呼啸】短促轻巧竹木挥动划过风声_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【转场呼啸】短促轻巧竹木挥动划过风声_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【转场呼啸】短促轻巧竹木挥动划过风声_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 13613,
+      "audio_info": {
+        "sec": 0.864,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【转场呼啸】空灵陶瓷泛音倒放上升蓄力_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【转场呼啸】空灵陶瓷泛音倒放上升蓄力_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【转场呼啸】空灵陶瓷泛音倒放上升蓄力_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 19849,
+      "audio_info": {
+        "sec": 2.256,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【重击震撼】剧烈爆炸轰鸣冲击波_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【重击震撼】剧烈爆炸轰鸣冲击波_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【重击震撼】剧烈爆炸轰鸣冲击波_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 273866,
+      "audio_info": {
+        "sec": 12.192,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【重击震撼】大片预告片铜管低频重击_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【重击震撼】大片预告片铜管低频重击_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【重击震撼】大片预告片铜管低频重击_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 189609,
+      "audio_info": {
+        "sec": 6.336,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【重击震撼】强风拉升蓄力接阴沉重低音爆破_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【重击震撼】强风拉升蓄力接阴沉重低音爆破_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【重击震撼】强风拉升蓄力接阴沉重低音爆破_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 239114,
+      "audio_info": {
+        "sec": 13.656,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【重击震撼】深沉低频闷响冲击声_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【重击震撼】深沉低频闷响冲击声_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【重击震撼】深沉低频闷响冲击声_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 56378,
+      "audio_info": {
+        "sec": 2.928,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【重击震撼】深渊史诗重低音轰鸣巨响_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【重击震撼】深渊史诗重低音轰鸣巨响_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【重击震撼】深渊史诗重低音轰鸣巨响_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 72793,
+      "audio_info": {
+        "sec": 9.384,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【重击震撼】电流蓄力颗粒感重击轰鸣_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【重击震撼】电流蓄力颗粒感重击轰鸣_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【重击震撼】电流蓄力颗粒感重击轰鸣_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 181833,
+      "audio_info": {
+        "sec": 4.968,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【重击震撼】科幻蓄力重低音冲击配空灵长尾_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【重击震撼】科幻蓄力重低音冲击配空灵长尾_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【重击震撼】科幻蓄力重低音冲击配空灵长尾_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 285429,
+      "audio_info": {
+        "sec": 16.344,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【重击震撼】重击冲击配高音电子余音_重复副本_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【重击震撼】重击冲击配高音电子余音_重复副本_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【重击震撼】重击冲击配高音电子余音_重复副本_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 168153,
+      "audio_info": {
+        "sec": 5.904,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【重击震撼】重击冲击配高音电子余音_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【重击震撼】重击冲击配高音电子余音_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【重击震撼】重击冲击配高音电子余音_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 168153,
+      "audio_info": {
+        "sec": 5.904,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【重击震撼】重型坦克火炮轰击爆破声_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/【重击震撼】重型坦克火炮轰击爆破声_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\【重击震撼】重型坦克火炮轰击爆破声_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 172131,
+      "audio_info": {
+        "sec": 11.616,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    },
+    {
+      "filename": "【情绪配乐】温柔伤感钢琴弦乐怀旧纯音乐_需署名Zapsplat.mp3",
+      "rel_path": "需要署名：Sound effects obtained from https___www.zapsplat.com/音乐/【情绪配乐】温柔伤感钢琴弦乐怀旧纯音乐_需署名Zapsplat.mp3",
+      "full_path": "C:\\Users\\Clara\\reels-studio\\音效合集\\需要署名：Sound effects obtained from https___www.zapsplat.com\\音乐\\【情绪配乐】温柔伤感钢琴弦乐怀旧纯音乐_需署名Zapsplat.mp3",
+      "requires_zapsplat_attribution": true,
+      "size_bytes": 2222858,
+      "audio_info": {
+        "sec": 94.488,
+        "sr": 48000,
+        "ch": 2,
+        "bits": 16,
+        "peak_sec": null
+      }
+    }
+  ]
+}

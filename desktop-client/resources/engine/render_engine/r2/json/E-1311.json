@@ -1,0 +1,17 @@
+{
+  "selection": "P07",
+  "tags": "天主教 十字架 祷告 圣光",
+  "id": "E-1311",
+  "title": "金焰冲顶",
+  "width": 720,
+  "height": 1280,
+  "duration_sec": 8,
+  "fps": 30,
+  "format": "webm_vp9_yuva420p",
+  "alpha": true,
+  "loop": true,
+  "layout": "fullscreen",
+  "webm_key": "webm/E-1311.webm",
+  "poster_key": "posters/E-1311.webp",
+  "category": "粒子特效"
+}

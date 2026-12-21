@@ -1,0 +1,19 @@
+{
+  "selection": "M14",
+  "tags": "天主教 祈祷",
+  "id": "E-1303",
+  "title": "红金十字架",
+  "png": "/advent/E-1303.png",
+  "blend": "/advent/E-1303.blend",
+  "format": "webm_vp9_yuva420p",
+  "alpha": true,
+  "poster_key": "posters/E-1303.webp",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration_sec": 4,
+  "loop": true,
+  "layout": "element",
+  "webm_key": "webm/E-1303.webm",
+  "category": "动画小元素"
+}

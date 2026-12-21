@@ -1,0 +1,17 @@
+{
+  "selection": "D-F006",
+  "tags": "通用 地方堂区 底部浮升",
+  "id": "E-1270",
+  "title": "堂区尖塔 · 底部浮升",
+  "width": 1080,
+  "height": 1920,
+  "duration_sec": 3,
+  "fps": 30,
+  "format": "webm_vp9_yuva420p",
+  "alpha": true,
+  "loop": true,
+  "layout": "border_frame",
+  "webm_key": "webm/E-1270.webm",
+  "poster_key": "posters/E-1270.webp",
+  "category": "动态边框"
+}

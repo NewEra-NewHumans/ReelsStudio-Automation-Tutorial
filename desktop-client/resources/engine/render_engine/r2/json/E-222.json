@@ -1,0 +1,21 @@
+{
+  "schema": "vn-alpha-element/1.0",
+  "id": "E-222",
+  "title": "金钻十架暖阳圣光流动粒子(真循环)",
+  "kind": "element",
+  "format": "webm_vp9_yuva420p",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration_sec": 3,
+  "loop": true,
+  "seamless_loop": true,
+  "spin_360": false,
+  "key_mode": "ae_l2_packaging_vn141_cross_vortex_72f_ss2",
+  "stage_bg": "photo",
+  "webm_url": "/r2/webm/E-222.webm",
+  "poster_url": "/r2/posters/E-222.webp",
+  "sort_weight": 99,
+  "downloads_total": 0,
+  "source_still": "C:\\Users\\Q\\Downloads\\AI专用\\2026-11-21\\越南天主教土嗨小元素库\\00_原画底图\\VN141_黑底金钻十架暖阳圣光粒子.jpg"
+}

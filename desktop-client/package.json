@@ -1,0 +1,107 @@
+{
+  "author": "NewEra-NewHumans",
+  "build": {
+    "appId": "com.newera.reelsstudio.desktop",
+    "artifactName": "ReelsStudio-Desktop-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "extraResources": [
+      {
+        "filter": [
+          "**/*",
+          "!**/__pycache__/**",
+          "!**/*.pyc"
+        ],
+        "from": "resources/engine",
+        "to": "engine"
+      },
+      {
+        "filter": [
+          "**/*"
+        ],
+        "from": "resources/plugin",
+        "to": "plugin"
+      }
+    ],
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "category": "AudioVideo",
+      "icon": "build/icon.png",
+      "target": [
+        "AppImage"
+      ]
+    },
+    "mac": {
+      "category": "public.app-category.video",
+      "hardenedRuntime": false,
+      "icon": "build/icon.icns",
+      "identity": "-",
+      "target": [
+        {
+          "arch": [
+            "arm64",
+            "x64"
+          ],
+          "target": "dmg"
+        },
+        {
+          "arch": [
+            "arm64",
+            "x64"
+          ],
+          "target": "zip"
+        }
+      ]
+    },
+    "nsis": {
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "ReelsStudio-Desktop-${version}-win-${arch}-Setup.${ext}",
+      "oneClick": false
+    },
+    "portable": {
+      "artifactName": "ReelsStudio-Desktop-${version}-win-${arch}-Portable.${ext}"
+    },
+    "productName": "ReelsStudio Desktop",
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "arch": [
+            "x64"
+          ],
+          "target": "nsis"
+        },
+        {
+          "arch": [
+            "x64"
+          ],
+          "target": "portable"
+        }
+      ]
+    }
+  },
+  "description": "ReelsStudio 合一桌面客户端：工作台连接、本地提取、剪辑工作流与成片管理合一",
+  "devDependencies": {
+    "electron": "^44.12.2",
+    "electron-builder": "^26.18.0"
+  },
+  "license": "UNLICENSED",
+  "main": "src/main/main.js",
+  "name": "reelsstudio-desktop-client",
+  "private": true,
+  "scripts": {
+    "check": "node scripts/check-syntax.js",
+    "copy-engine": "node scripts/copy-engine.js",
+    "dist": "electron-builder",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win",
+    "start": "electron .",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "version": "0.1.0"
+}

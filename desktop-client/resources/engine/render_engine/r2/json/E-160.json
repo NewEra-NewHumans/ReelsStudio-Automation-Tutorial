@@ -1,0 +1,18 @@
+{
+  "schema": "vn-alpha-element/1.0",
+  "id": "E-160",
+  "title": "万寿菊茉莉金丝节庆花环",
+  "kind": "element",
+  "format": "webm_vp9_yuva420p",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration_sec": 3,
+  "loop": true,
+  "seamless_loop": true,
+  "spin_360": false,
+  "key_mode": "proc_wreath_breathe_sparkle_410_loop",
+  "stage_bg": "photo",
+  "webm_url": "/r2/webm/E-160.webm",
+  "poster_url": "/r2/posters/E-160.jpg"
+}

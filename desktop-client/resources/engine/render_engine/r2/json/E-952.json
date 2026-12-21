@@ -1,0 +1,11 @@
+{
+  "schema": "alpha-element-asset/1.0",
+  "id": "E-952",
+  "title": "粒子背景_暖色",
+  "category": "粒子特效",
+  "width": 1080,
+  "height": 608,
+  "duration_sec": 8,
+  "pix_fmt": "yuva420p",
+  "size_kb": 2025
+}

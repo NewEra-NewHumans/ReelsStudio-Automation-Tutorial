@@ -1,0 +1,11 @@
+{
+  "schema": "alpha-element-asset/1.0",
+  "id": "E-1231",
+  "title": "精致边框A",
+  "category": "动态边框",
+  "width": 1080,
+  "height": 1920,
+  "duration_sec": 8,
+  "pix_fmt": "yuva420p",
+  "size_kb": 2761
+}

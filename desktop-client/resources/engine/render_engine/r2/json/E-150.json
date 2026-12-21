@@ -1,0 +1,18 @@
+{
+  "schema": "vn-alpha-element/1.0",
+  "id": "E-150",
+  "title": "双白鸽衔粉玫瑰珍珠花环",
+  "kind": "element",
+  "format": "webm_vp9_yuva420p",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration_sec": 3.42,
+  "loop": true,
+  "seamless_loop": true,
+  "spin_360": false,
+  "key_mode": "studio_green_dove_auto_cycle_nat720x1280",
+  "stage_bg": "photo",
+  "webm_url": "/r2/webm/E-150.webm",
+  "poster_url": "/r2/posters/E-150.webp"
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "vn-alpha-element/1.0",
+  "id": "E-054",
+  "title": "AMEN红宝石圣心金钻互动章",
+  "kind": "element",
+  "format": "webm_vp9_yuva420p",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration_sec": 7.96,
+  "loop": true,
+  "seamless_loop": true,
+  "spin_360": false,
+  "key_mode": "vlahos_green",
+  "stage_bg": "photo",
+  "webm_url": "/r2/webm/E-054.webm",
+  "poster_url": "/r2/posters/E-054.jpg"
+}

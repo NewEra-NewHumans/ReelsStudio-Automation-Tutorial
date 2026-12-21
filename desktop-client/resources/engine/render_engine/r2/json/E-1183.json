@@ -1,0 +1,11 @@
+{
+  "schema": "alpha-element-asset/1.0",
+  "id": "E-1183",
+  "title": "多彩粒子闪烁B",
+  "category": "粒子特效",
+  "width": 1080,
+  "height": 1920,
+  "duration_sec": 8,
+  "pix_fmt": "yuva420p",
+  "size_kb": 295
+}

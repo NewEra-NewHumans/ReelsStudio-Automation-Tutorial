@@ -1,0 +1,11 @@
+{
+  "schema": "alpha-element-asset/1.0",
+  "id": "E-1257",
+  "title": "彩色光斑04",
+  "category": "粒子特效",
+  "width": 1080,
+  "height": 608,
+  "duration_sec": 8,
+  "pix_fmt": "yuva420p",
+  "size_kb": 315
+}

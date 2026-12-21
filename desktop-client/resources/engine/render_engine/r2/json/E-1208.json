@@ -1,0 +1,11 @@
+{
+  "schema": "alpha-element-asset/1.0",
+  "id": "E-1208",
+  "title": "立体粒子线条D",
+  "category": "粒子特效",
+  "width": 1080,
+  "height": 1920,
+  "duration_sec": 8,
+  "pix_fmt": "yuva420p",
+  "size_kb": 2749
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "vn-alpha-element/1.0",
+  "id": "E-039",
+  "title": "圣母红玫瑰满钻圆框",
+  "kind": "element",
+  "format": "webm_vp9_yuva420p",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration_sec": 7.96,
+  "loop": true,
+  "seamless_loop": true,
+  "spin_360": false,
+  "stage_bg": "photo",
+  "webm_url": "/r2/webm/E-039.webm",
+  "poster_url": "/r2/posters/E-039.jpg"
+}

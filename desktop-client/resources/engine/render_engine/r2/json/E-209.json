@@ -1,0 +1,19 @@
+{
+  "schema": "vn-alpha-element/1.0",
+  "id": "E-209",
+  "title": "圣母蓝金环LAY_ME_MARIA_L2",
+  "kind": "element",
+  "format": "webm_vp9_yuva420p",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration_sec": 3,
+  "loop": true,
+  "seamless_loop": true,
+  "spin_360": false,
+  "key_mode": "ae_l2_packaging_wreath_shimmer_petals_72f_ss2",
+  "stage_bg": "photo",
+  "webm_url": "/r2/webm/E-209.webm",
+  "poster_url": "/r2/posters/E-209.webp",
+  "category": "动画小元素"
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "vn-alpha-element/1.0",
+  "id": "E-152",
+  "title": "红玫瑰金叶环绕展翅白鸽",
+  "kind": "element",
+  "format": "webm_vp9_yuva420p",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration_sec": 6,
+  "loop": true,
+  "seamless_loop": true,
+  "spin_360": false,
+  "key_mode": "vlahos_green_padded",
+  "stage_bg": "photo",
+  "webm_url": "/r2/webm/E-152.webm",
+  "poster_url": "/r2/posters/E-152.jpg",
+  "category": "动画小元素"
+}

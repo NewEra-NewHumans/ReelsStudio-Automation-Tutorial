@@ -1,0 +1,18 @@
+{
+  "schema": "vn-alpha-element/1.0",
+  "id": "E-179",
+  "title": "红丝带金色羊皮祈祷卷轴",
+  "kind": "element",
+  "format": "webm_vp9_yuva420p",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration_sec": 4.67,
+  "loop": true,
+  "seamless_loop": true,
+  "spin_360": false,
+  "key_mode": "h3_vlahos_green_436_xfade",
+  "stage_bg": "photo",
+  "webm_url": "/r2/webm/E-179.webm",
+  "poster_url": "/r2/posters/E-179.jpg"
+}

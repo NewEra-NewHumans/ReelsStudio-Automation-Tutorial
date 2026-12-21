@@ -1,0 +1,11 @@
+{
+  "schema": "alpha-element-asset/1.0",
+  "id": "E-1166",
+  "title": "花枝摇摆D_",
+  "category": "动画小元素",
+  "width": 800,
+  "height": 500,
+  "duration_sec": 8,
+  "pix_fmt": "yuva420p",
+  "size_kb": 865
+}

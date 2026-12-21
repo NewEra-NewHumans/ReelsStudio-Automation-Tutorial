@@ -1,0 +1,12 @@
+{
+  "schema": "vn-alpha-element/1.0",
+  "id": "E-003",
+  "title": "冰晶彩虹琉璃360°旋转十字架",
+  "kind": "element",
+  "format": "webm_vp9_yuva420p",
+  "fps": 24,
+  "duration_sec": 8,
+  "loop": true,
+  "seamless_loop": true,
+  "spin_360": true
+}

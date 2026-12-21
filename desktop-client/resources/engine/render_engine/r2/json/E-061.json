@@ -1,0 +1,18 @@
+{
+  "schema": "vn-alpha-element/1.0",
+  "id": "E-061",
+  "title": "黑底烈焰红宝石圣心白翼金十字(零绿边)",
+  "kind": "element",
+  "format": "webm_vp9_yuva420p",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration_sec": 2.54,
+  "loop": true,
+  "seamless_loop": true,
+  "spin_360": false,
+  "key_mode": "studio_black_fire_true_loop_dis4",
+  "stage_bg": "photo",
+  "webm_url": "/r2/webm/E-061.webm",
+  "poster_url": "/r2/posters/E-061.webp"
+}

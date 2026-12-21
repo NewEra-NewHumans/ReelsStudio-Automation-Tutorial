@@ -1,0 +1,17 @@
+{
+  "id": "E-026",
+  "title": "圣母珍珠心形水钻坠",
+  "category": "动画小元素",
+  "kind": "element",
+  "format": "webm_vp9_alpha",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration": 7.96,
+  "loop": true,
+  "stage_bg": "photo",
+  "webm_url": "/r2/webm/E-026.webm",
+  "poster_url": "/r2/posters/E-026.jpg",
+  "source_file": "VN30_圣母珍珠心形水钻坠.mp4",
+  "qa_version": "8-gate-optical-flow-v2"
+}

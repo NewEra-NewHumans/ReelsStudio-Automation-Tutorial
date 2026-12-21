@@ -1,0 +1,18 @@
+{
+  "schema": "vn-alpha-element/1.0",
+  "id": "E-146",
+  "title": "衔橄榄枝发光白鸽",
+  "kind": "element",
+  "format": "webm_vp9_yuva420p",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration_sec": 2.33,
+  "loop": true,
+  "seamless_loop": true,
+  "spin_360": false,
+  "key_mode": "true_loop_recovery_mk0",
+  "stage_bg": "photo",
+  "webm_url": "/r2/webm/E-146.webm",
+  "poster_url": "/r2/posters/E-146.webp"
+}

@@ -1,0 +1,19 @@
+{
+  "selection": "M02",
+  "tags": "圣诞",
+  "id": "E-1298",
+  "title": "圣诞树",
+  "png": "/advent/E-1298.png",
+  "blend": "/advent/E-1298.blend",
+  "format": "webm_vp9_yuva420p",
+  "alpha": true,
+  "poster_key": "posters/E-1298.webp",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration_sec": 4,
+  "loop": true,
+  "layout": "element",
+  "webm_key": "webm/E-1298.webm",
+  "category": "动画小元素"
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "alpha-element-asset/1.0",
+  "id": "E-969",
+  "title": "粉色边框02",
+  "category": "动态边框",
+  "width": 1080,
+  "height": 1920,
+  "duration_sec": 8,
+  "pix_fmt": "yuva420p",
+  "size_kb": 366
+}

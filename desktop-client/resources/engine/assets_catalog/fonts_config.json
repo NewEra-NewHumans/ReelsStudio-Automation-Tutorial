@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "description": "Cross-platform font resolution order for Burmese subtitles, scripture cards, titles, and emojis (Windows/Linux/macOS).",
+  "relative_search_dirs": [
+    "render_engine/fonts",
+    "assets_catalog/fonts",
+    "外部素材库/fonts",
+    "../Reels工作室_网站源码与字幕样式库/public/r2/fonts",
+    "../3套流程打包/Muse_自动剪辑_终版交付包/Muse_自动剪辑_部署总包/04_assets/fonts",
+    "../Muse协同资料包_mmreels-studio/02_Muse无损渲染执行引擎/fonts"
+  ],
+  "roles": {
+    "myanmar_sans_bold": [
+      "NotoSansMyanmar-Bold.ttf",
+      "NotoSansMyanmarUI-Bold.ttf",
+      "NotoSansMyanmar-ExtraBold.ttf",
+      "Padauk-Bold.ttf",
+      "PadaukBook-Bold.ttf",
+      "mmrtextb.ttf",
+      "mmrtext.ttf"
+    ],
+    "myanmar_sans_extrabold": [
+      "NotoSansMyanmar-ExtraBold.ttf",
+      "NotoSansMyanmarUI-ExtraBold.ttf",
+      "NotoSansMyanmar-Black.ttf",
+      "NotoSansMyanmar-Bold.ttf",
+      "NotoSansMyanmarUI-Bold.ttf",
+      "mmrtextb.ttf"
+    ],
+    "myanmar_serif": [
+      "NotoSerifMyanmar-Regular.ttf",
+      "NotoSerifMyanmar-Bold.ttf",
+      "NotoSansMyanmar-Regular.ttf",
+      "mmrtext.ttf"
+    ],
+    "myanmar_serif_bold": [
+      "NotoSerifMyanmar-Bold.ttf",
+      "NotoSerifMyanmar-ExtraBold.ttf",
+      "NotoSansMyanmar-Bold.ttf",
+      "mmrtextb.ttf"
+    ],
+    "fallback_sans_bold": [
+      "DejaVuSans-Bold.ttf",
+      "NotoSans-Bold.ttf",
+      "segoeuib.ttf",
+      "arialbd.ttf"
+    ],
+    "fallback_serif": [
+      "DejaVuSerif.ttf",
+      "NotoSerif-Regular.ttf",
+      "segoeui.ttf",
+      "arial.ttf"
+    ],
+    "fallback_serif_bold": [
+      "DejaVuSerif-Bold.ttf",
+      "NotoSerif-Bold.ttf",
+      "segoeuib.ttf",
+      "arialbd.ttf"
+    ],
+    "emoji": [
+      "NotoColorEmoji.ttf",
+      "seguiemj.ttf",
+      "Apple Color Emoji.ttc"
+    ]
+  }
+}

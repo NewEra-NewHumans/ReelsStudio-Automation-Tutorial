@@ -1,0 +1,11 @@
+{
+  "schema": "alpha-element-asset/1.0",
+  "id": "E-1264",
+  "title": "心形粒子动画_02",
+  "category": "粒子特效",
+  "width": 1080,
+  "height": 608,
+  "duration_sec": 8.4,
+  "pix_fmt": "yuva420p",
+  "size_kb": 1291
+}

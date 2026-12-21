@@ -1,0 +1,18 @@
+{
+  "schema": "vn-alpha-element/1.0",
+  "id": "E-066",
+  "title": "珍珠金链发光空十字星芒环绕",
+  "kind": "element",
+  "format": "webm_vp9_yuva420p",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration_sec": 3,
+  "loop": true,
+  "seamless_loop": true,
+  "spin_360": false,
+  "key_mode": "ae_l2_packaging_emblem_royal_gleam_72f_ss2",
+  "stage_bg": "photo",
+  "webm_url": "/r2/webm/E-066.webm",
+  "poster_url": "/r2/posters/E-066.webp"
+}

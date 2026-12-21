@@ -1,0 +1,19 @@
+{
+  "selection": "M24",
+  "tags": "越南 新年 新年",
+  "id": "E-1307",
+  "title": "越南方粽",
+  "png": "/advent/E-1307.png",
+  "blend": "/advent/E-1307.blend",
+  "format": "webm_vp9_yuva420p",
+  "alpha": true,
+  "poster_key": "posters/E-1307.webp",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration_sec": 4,
+  "loop": true,
+  "layout": "element",
+  "webm_key": "webm/E-1307.webm",
+  "category": "动画小元素"
+}

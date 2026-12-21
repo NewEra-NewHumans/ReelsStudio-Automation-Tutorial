@@ -1,0 +1,17 @@
+{
+  "selection": "F10",
+  "tags": "天主教 十字架 祷告 圣光",
+  "id": "E-1293",
+  "title": "玫瑰花窗",
+  "width": 720,
+  "height": 1280,
+  "duration_sec": 8,
+  "fps": 30,
+  "format": "webm_vp9_yuva420p",
+  "alpha": true,
+  "loop": true,
+  "layout": "border_frame",
+  "webm_key": "webm/E-1293.webm",
+  "poster_key": "posters/E-1293.webp",
+  "category": "动态边框"
+}

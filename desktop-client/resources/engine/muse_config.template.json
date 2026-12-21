@@ -1,0 +1,7 @@
+{
+  "url": "https://reelsstudio-muse-harness.mmreels-studio.workers.dev",
+  "api_base": "https://reelsstudio-muse-harness.mmreels-studio.workers.dev/api",
+  "workflow_dir": "~/reelsstudio_wf",
+  "token": "<在此填入你的专属 mh_agent_... 令牌>",
+  "zero_daemon": true
+}

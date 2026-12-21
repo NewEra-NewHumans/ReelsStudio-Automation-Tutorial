@@ -1,0 +1,17 @@
+{
+  "id": "E-027",
+  "title": "红玫瑰红玛瑙心形念珠",
+  "category": "动画小元素",
+  "kind": "element",
+  "format": "webm_vp9_alpha",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration": 7.96,
+  "loop": true,
+  "stage_bg": "photo",
+  "webm_url": "/r2/webm/E-027.webm",
+  "poster_url": "/r2/posters/E-027.jpg",
+  "source_file": "VN47_红玫瑰红玛瑙心形念珠.mp4",
+  "qa_version": "8-gate-optical-flow-v2"
+}

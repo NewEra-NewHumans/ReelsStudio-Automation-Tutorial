@@ -1,0 +1,22 @@
+{
+  "id": "E-035",
+  "title": "满钻红心大拇指点赞",
+  "category": "动画小元素",
+  "kind": "element",
+  "format": "webm_vp9_yuva420p",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration": 7.96,
+  "loop": true,
+  "stage_bg": "photo",
+  "webm_url": "/r2/webm/E-035.webm",
+  "poster_url": "/r2/posters/E-035.webp",
+  "source_file": "VN109_满钻红心大拇指点赞.mp4",
+  "qa_version": "8-gate-optical-flow-v2",
+  "schema": "vn-alpha-element/1.0",
+  "duration_sec": 3,
+  "seamless_loop": true,
+  "spin_360": false,
+  "key_mode": "ae_l2_packaging_emblem_royal_gleam_72f_ss2"
+}

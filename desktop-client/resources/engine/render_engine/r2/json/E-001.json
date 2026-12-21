@@ -1,0 +1,11 @@
+{
+  "schema": "universal-motion-element/1.0",
+  "id": "E-001",
+  "title": "圣光展翅白鸽动态角标 (透明通道)",
+  "category": "动画小元素",
+  "kind": "element",
+  "fps": 18,
+  "duration_sec": 3,
+  "alpha_channel": true,
+  "translucent": false
+}

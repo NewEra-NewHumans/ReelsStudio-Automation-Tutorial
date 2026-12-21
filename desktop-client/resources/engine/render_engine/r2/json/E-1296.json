@@ -1,0 +1,18 @@
+{
+  "selection": "I04",
+  "tags": "圣母 怀孕 骑驴 天主教 圣母 玛利亚",
+  "id": "E-1296",
+  "title": "前往白冷",
+  "png": "/advent/E-1296.png",
+  "format": "webm_vp9_yuva420p",
+  "alpha": true,
+  "poster_key": "posters/E-1296.webp",
+  "width": 512,
+  "height": 512,
+  "fps": 24,
+  "duration_sec": 3,
+  "loop": true,
+  "layout": "element",
+  "webm_key": "webm/E-1296.webm",
+  "category": "动画小元素"
+}

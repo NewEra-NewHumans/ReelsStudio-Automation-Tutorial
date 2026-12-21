@@ -1,0 +1,17 @@
+{
+  "selection": "F05",
+  "tags": "圣诞",
+  "id": "E-1291",
+  "title": "糖杖礼带",
+  "width": 720,
+  "height": 1280,
+  "duration_sec": 8,
+  "fps": 30,
+  "format": "webm_vp9_yuva420p",
+  "alpha": true,
+  "loop": true,
+  "layout": "border_frame",
+  "webm_key": "webm/E-1291.webm",
+  "poster_key": "posters/E-1291.webp",
+  "category": "动态边框"
+}

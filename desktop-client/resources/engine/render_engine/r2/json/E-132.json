@@ -1,0 +1,20 @@
+{
+  "schema": "vn-alpha-element/1.0",
+  "id": "E-132",
+  "title": "教堂庆典红金飘带礼花金箔(AE全屏)",
+  "kind": "element",
+  "format": "webm_vp9_yuva420p",
+  "width": 540,
+  "height": 960,
+  "fps": 30,
+  "duration_sec": 3.2,
+  "loop": true,
+  "seamless_loop": false,
+  "spin_360": false,
+  "remotion_mode": "confetti_festive_gold",
+  "palette": "festive_red_gold",
+  "key_mode": "remotion_native_alpha",
+  "stage_bg": "photo",
+  "webm_url": "/r2/webm/E-132.webm",
+  "poster_url": "/r2/posters/E-132.jpg"
+}
