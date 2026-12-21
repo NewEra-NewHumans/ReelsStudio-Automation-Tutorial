@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "B1_StructureOutput",
+  "type": "object",
+  "required": ["video_id", "srt_sha256", "sections", "cues", "structure_advice"],
+  "properties": {
+    "video_id": { "type": "string" },
+    "srt_sha256": { "type": "string" },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["section_id", "section_type", "start_cue", "end_cue"],
+        "properties": {
+          "section_id": { "type": "integer", "minimum": 1 },
+          "section_type": {
+            "type": "string",
+            "enum": ["开场钩子", "痛点共鸣", "经文引入", "讲解阐释", "故事见证", "转折亮点", "应用劝勉", "祷告", "呼召互动CTA", "结尾祝福"]
+          },
+          "start_cue": { "type": "integer", "minimum": 1 },
+          "end_cue": { "type": "integer", "minimum": 1 },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    "cues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["index", "section_type", "sentence_role"],
+        "properties": {
+          "index": { "type": "integer", "minimum": 1 },
+          "section_type": { "type": "string" },
+          "sentence_role": {
+            "type": "string",
+            "enum": ["钩子", "普通", "重点", "金句", "经文", "CTA"]
+          }
+        }
+      }
+    },
+    "structure_advice": {
+      "type": "object",
+      "required": ["hook_strength", "cta_completeness", "scripture_timing", "pacing_review", "suggestions"],
+      "properties": {
+        "hook_strength": { "type": "string" },
+        "cta_completeness": { "type": "string" },
+        "scripture_timing": { "type": "string" },
+        "pacing_review": { "type": "string" },
+        "suggestions": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

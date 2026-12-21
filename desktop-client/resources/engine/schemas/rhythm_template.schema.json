@@ -1,0 +1,293 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RhythmTemplate",
+  "description": "节奏与特效模板规范 (rhythm_template/2.0)，定义人脸坐标、运镜预设、闪白曲线、音效电平及全流程节奏参数（A1/B2/B3/B6/BGM/Title/段落覆写）。",
+  "type": "object",
+  "required": [
+    "template_id",
+    "name",
+    "version",
+    "face_pivot_defaults",
+    "zoom_presets",
+    "flash_presets",
+    "sfx_db_defaults",
+    "forbidden_sfx_roles",
+    "rhythm"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "template_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "_说明": {
+      "type": "string"
+    },
+    "face_pivot_defaults": {
+      "type": "object",
+      "required": ["x_default", "y_default"],
+      "properties": {
+        "x_default": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "y_default": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "y_core_range": {
+          "type": "array",
+          "items": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "y_max_limit": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "_说明": { "type": "string" }
+      }
+    },
+    "zoom_presets": {
+      "type": "object",
+      "required": ["静止定帧", "关键帧缓推", "跳切变景", "关键帧缓拉"],
+      "properties": {
+        "静止定帧": {
+          "type": "array",
+          "items": { "type": "number", "minimum": 1.0 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "关键帧缓推": {
+          "type": "array",
+          "items": { "type": "number", "minimum": 1.0 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "跳切变景": {
+          "type": "array",
+          "items": { "type": "number", "minimum": 1.0 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "关键帧缓拉": {
+          "type": "array",
+          "items": { "type": "number", "minimum": 1.0 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "_说明": { "type": "string" }
+      },
+      "patternProperties": {
+        "^_": {}
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "number", "minimum": 1.0 },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "flash_presets": {
+      "type": "object",
+      "patternProperties": {
+        "^_": {}
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["half_frames", "denom", "gain_amp", "lift_amp"],
+        "properties": {
+          "half_frames": { "type": "integer", "minimum": 1 },
+          "denom": { "type": "number", "exclusiveMinimum": 0 },
+          "gain_amp": { "type": "number", "minimum": 0 },
+          "lift_amp": { "type": "number", "minimum": 0 },
+          "_说明": { "type": "string" }
+        }
+      }
+    },
+    "sfx_db_defaults": {
+      "type": "object",
+      "patternProperties": {
+        "^_": {}
+      },
+      "additionalProperties": {
+        "type": "number",
+        "minimum": -96,
+        "maximum": 0
+      }
+    },
+    "audio_visual_sync_rules": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "forbidden_sfx_roles": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "rhythm": {
+      "type": "object",
+      "properties": {
+        "_说明": { "type": "string" },
+        "a1_rough_cut": {
+          "type": "object",
+          "properties": {
+            "_说明": { "type": "string" },
+            "pause_min_sec": { "type": "number", "exclusiveMinimum": 0 },
+            "leave_behind_table": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["pause_from", "pause_to", "leave_sec"],
+                "properties": {
+                  "pause_from": { "type": "number", "minimum": 0 },
+                  "pause_to": { "type": "number", "exclusiveMinimum": 0 },
+                  "leave_sec": { "type": "number", "minimum": 0 },
+                  "_说明": { "type": "string" }
+                }
+              }
+            },
+            "max_cuts_per_60s": { "type": "integer", "minimum": 1 },
+            "keep_emotional_pauses": { "type": "boolean" }
+          }
+        },
+        "a1": {
+          "type": "object",
+          "description": "Alias for a1_rough_cut",
+          "properties": {
+            "_说明": { "type": "string" },
+            "pause_min_sec": { "type": "number", "exclusiveMinimum": 0 },
+            "leave_behind_table": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["pause_from", "pause_to", "leave_sec"],
+                "properties": {
+                  "pause_from": { "type": "number", "minimum": 0 },
+                  "pause_to": { "type": "number", "exclusiveMinimum": 0 },
+                  "leave_sec": { "type": "number", "minimum": 0 },
+                  "_说明": { "type": "string" }
+                }
+              }
+            },
+            "max_cuts_per_60s": { "type": "integer", "minimum": 1 },
+            "keep_emotional_pauses": { "type": "boolean" }
+          }
+        },
+        "b6_density": {
+          "type": "object",
+          "properties": {
+            "_说明": { "type": "string" },
+            "fx_window_sec": { "type": "number", "minimum": 0 },
+            "fx_max_per_window": { "type": "integer", "minimum": 0 },
+            "hook_window_sec": { "type": "number", "minimum": 0 },
+            "hook_max_fx": { "type": "integer", "minimum": 0 },
+            "sfx_min_gap_sec": { "type": "number", "minimum": 0 },
+            "sfx_avg_interval_sec": { "type": "number", "exclusiveMinimum": 0 },
+            "hit_big_max_count": { "type": "integer", "minimum": 0 },
+            "hit_epic_max_count": { "type": "integer", "minimum": 0 },
+            "scripture_min_gap_sec": { "type": "number", "minimum": 0 }
+          }
+        },
+        "b6_overrides": {
+          "type": "object",
+          "description": "Alias for b6_density",
+          "properties": {
+            "_说明": { "type": "string" },
+            "fx_window_sec": { "type": "number", "minimum": 0 },
+            "fx_max_per_window": { "type": "integer", "minimum": 0 },
+            "hook_window_sec": { "type": "number", "minimum": 0 },
+            "hook_max_fx": { "type": "integer", "minimum": 0 },
+            "sfx_min_gap_sec": { "type": "number", "minimum": 0 },
+            "sfx_avg_interval_sec": { "type": "number", "exclusiveMinimum": 0 },
+            "hit_big_max_count": { "type": "integer", "minimum": 0 },
+            "hit_epic_max_count": { "type": "integer", "minimum": 0 },
+            "scripture_min_gap_sec": { "type": "number", "minimum": 0 }
+          }
+        },
+        "b3_motion_mix": {
+          "type": "object",
+          "properties": {
+            "_说明": { "type": "string" },
+            "关键帧缓推": { "type": "number", "minimum": 0, "maximum": 1 },
+            "跳切变景": { "type": "number", "minimum": 0, "maximum": 1 },
+            "静止定帧": { "type": "number", "minimum": 0, "maximum": 1 },
+            "关键帧缓拉": { "type": "number", "minimum": 0, "maximum": 1 },
+            "flash_on_sfx_hit": { "type": "boolean" }
+          }
+        },
+        "b2_keywords": {
+          "type": "object",
+          "properties": {
+            "_说明": { "type": "string" },
+            "keyword_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+            "max_keywords_per_cue": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "b2": {
+          "type": "object",
+          "description": "Alias for b2_keywords",
+          "properties": {
+            "_说明": { "type": "string" },
+            "keyword_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+            "max_keywords_per_cue": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "bgm": {
+          "type": "object",
+          "properties": {
+            "_说明": { "type": "string" },
+            "relative_db": { "type": "number", "minimum": -96, "maximum": 0 },
+            "lift_in_prayer_or_card_db": { "type": "number", "minimum": 0 },
+            "preferred_moods": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "banned_tracks": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "title_sec": {
+          "type": "number",
+          "minimum": 0
+        },
+        "section_overrides": {
+          "type": "object",
+          "patternProperties": {
+            "^_": {}
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "_说明": { "type": "string" },
+              "fx_enabled": { "type": "boolean" },
+              "sfx_enabled": { "type": "boolean" },
+              "keyword_enabled": { "type": "boolean" },
+              "scripture_enabled": { "type": "boolean" },
+              "fx_window_sec": { "type": "number", "minimum": 0 },
+              "fx_max_per_window": { "type": "integer", "minimum": 0 },
+              "hook_window_sec": { "type": "number", "minimum": 0 },
+              "hook_max_fx": { "type": "integer", "minimum": 0 },
+              "sfx_min_gap_sec": { "type": "number", "minimum": 0 },
+              "sfx_avg_interval_sec": { "type": "number", "exclusiveMinimum": 0 },
+              "hit_big_max_count": { "type": "integer", "minimum": 0 },
+              "hit_epic_max_count": { "type": "integer", "minimum": 0 },
+              "scripture_min_gap_sec": { "type": "number", "minimum": 0 },
+              "keyword_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+              "max_keywords_per_cue": { "type": "integer", "minimum": 0 },
+              "bgm_relative_db": { "type": "number", "minimum": -96, "maximum": 0 },
+              "relative_db": { "type": "number", "minimum": -96, "maximum": 0 },
+              "bgm_lift_db": { "type": "number", "minimum": 0 },
+              "lift_in_prayer_or_card_db": { "type": "number", "minimum": 0 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

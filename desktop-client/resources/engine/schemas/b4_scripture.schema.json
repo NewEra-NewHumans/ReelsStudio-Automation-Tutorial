@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "B4_ScriptureOutput",
+  "type": "object",
+  "required": ["video_id", "srt_sha256", "cards"],
+  "properties": {
+    "video_id": { "type": "string" },
+    "srt_sha256": { "type": "string" },
+    "duration_mode": {
+      "type": "string",
+      "description": "auto_by_verse_length: 经文卡起止由经文覆层随文案长度自然决定，不设硬性时长上限"
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["card_id", "cue_start", "cue_end", "start_sec", "end_sec", "mode", "o_code", "bg_id", "reference", "verse_text"],
+        "properties": {
+          "card_id": { "type": "string" },
+          "cue_start": { "type": "integer", "minimum": 1 },
+          "cue_end": { "type": "integer", "minimum": 1 },
+          "start_sec": { "type": "number", "minimum": 0 },
+          "end_sec": { "type": "number", "minimum": 0 },
+          "mode": { "type": "string", "enum": ["Muse_B_静态卡", "Muse_C_滚动片段"] },
+          "o_code": { "type": "string", "pattern": "^(?:O-[0-9]+|C-[A-Z0-9-]+)$" },
+          "bg_id": { "type": "string" },
+          "reference": { "type": "string" },
+          "verse_text": { "type": "string" }
+        }
+      }
+    }
+  }
+}

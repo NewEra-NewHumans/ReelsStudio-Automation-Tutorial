@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "B3_FxOutput",
+  "type": "object",
+  "required": ["video_id", "srt_sha256", "fps", "total_frames", "face_pivot", "events"],
+  "properties": {
+    "video_id": { "type": "string" },
+    "srt_sha256": { "type": "string" },
+    "fps": { "type": "integer", "minimum": 12, "maximum": 120 },
+    "total_frames": { "type": "integer", "minimum": 1 },
+    "template_id": { "type": "string" },
+    "source_size": { "type": "string" },
+    "base_scale": { "type": "number", "minimum": 1.0 },
+    "pivot_space": { "type": "string", "enum": ["fusion", "image"] },
+    "face_pivot": {
+      "type": "object",
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["cue_index", "start_f", "end_f", "motion_type", "zoom_from", "zoom_to", "priority_role"],
+        "properties": {
+          "cue_index": { "type": "integer", "minimum": 1 },
+          "start_f": { "type": "integer", "minimum": 0 },
+          "end_f": { "type": "integer", "minimum": 1 },
+          "motion_type": { "type": "string", "enum": ["静止定帧", "跳切变景", "关键帧缓推", "关键帧缓拉"] },
+          "zoom_from": { "type": "number" },
+          "zoom_to": { "type": "number" },
+          "flash_type": { "type": ["string", "null"], "enum": ["5帧柔和闪白", "7帧暖金闪白", null] },
+          "flash_center_f": { "type": ["integer", "null"] },
+          "sfx_role": { "type": ["string", "null"] },
+          "sfx_file": { "type": ["string", "null"] },
+          "sfx_frame": { "type": ["integer", "null"] },
+          "sfx_db": { "type": ["number", "null"] },
+          "requires_zapsplat_attribution": { "type": "boolean" },
+          "priority_role": { "type": "string", "enum": ["经文卡", "金句", "钩子", "重点", "普通"] },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

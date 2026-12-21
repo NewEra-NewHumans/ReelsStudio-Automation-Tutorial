@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "B5_TitleBgmOutput",
+  "type": "object",
+  "required": ["video_id", "srt_sha256", "title", "bgm"],
+  "properties": {
+    "video_id": { "type": "string" },
+    "srt_sha256": { "type": "string" },
+    "title": {
+      "type": "object",
+      "required": ["title_text", "gpt_prompt", "show_start_sec", "show_end_sec", "size", "transparent_bg"],
+      "properties": {
+        "title_text": { "type": "string" },
+        "gpt_prompt": { "type": "string" },
+        "show_start_sec": { "type": "number", "const": 0 },
+        "show_end_sec": { "type": "number", "enum": [0, 5] },
+        "size": { "type": "string", "pattern": "^[0-9]+[xX×][0-9]+$" },
+        "transparent_bg": { "type": "boolean", "const": true }
+      }
+    },
+    "bgm": {
+      "type": "object",
+      "required": ["track_path", "mood", "relative_db", "duck_note", "banned_checked"],
+      "properties": {
+        "track_path": { "type": "string" },
+        "mood": { "type": "string" },
+        "relative_db": { "type": "number", "minimum": -96, "maximum": 0 },
+        "duck_note": { "type": "string" },
+        "banned_checked": { "type": "boolean", "const": true }
+      }
+    }
+  }
+}

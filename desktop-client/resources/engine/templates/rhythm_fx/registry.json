@@ -1,0 +1,14 @@
+{
+  "schema_version": "2.0",
+  "default_template": "R-001",
+  "how_to_add": "复制 _template_skeleton 为新目录（如 R-002_social_fast），填写 template.json 后在此处 templates 数组追加一项，并运行 python scripts/rhythm_template.py --check-all 校验。",
+  "templates": [
+    {
+      "id": "R-001",
+      "name": "温柔祷告 / 信仰抚慰基准",
+      "folder": "R-001_prayer_gentle",
+      "enabled": true,
+      "applicable_styles": ["祷告", "信仰抚慰", "基督教劝勉", "见证"]
+    }
+  ]
+}

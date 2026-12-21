@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "B6_SrtMasterOutput",
+  "type": "object",
+  "required": ["video_id", "srt_sha256", "fps", "width", "height", "structure_advice", "title", "bgm", "cues", "scripture_cards", "dropped_items"],
+  "properties": {
+    "video_id": { "type": "string" },
+    "srt_sha256": { "type": "string" },
+    "fps": { "type": "integer", "minimum": 12, "maximum": 120 },
+    "width": { "type": "integer", "minimum": 360 },
+    "height": { "type": "integer", "minimum": 360 },
+    "structure_advice": { "type": "object" },
+    "title": { "type": "object" },
+    "bgm": { "type": "object" },
+    "scripture_cards": { "type": "array" },
+    "dropped_items": { "type": "array" },
+    "cues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["index", "start_tc", "end_tc", "start_sec", "end_sec", "text", "section_type", "sentence_role", "keyword", "s_code", "keyword_effect", "fx_note", "sfx_note", "scripture_note", "title_note", "bgm_note", "dropped_reason"]
+      }
+    }
+  }
+}

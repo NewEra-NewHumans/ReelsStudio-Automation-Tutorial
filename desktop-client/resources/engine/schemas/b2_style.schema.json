@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "B2_StyleOutput",
+  "type": "object",
+  "required": ["video_id", "srt_sha256", "main_s_code", "cues"],
+  "properties": {
+    "video_id": { "type": "string" },
+    "srt_sha256": { "type": "string" },
+    "main_s_code": { "type": "string", "pattern": "^(?:S-[0-9]+|K-[0-9]+|C-[A-Z0-9-]+)$" },
+    "quote_s_code": { "type": "string", "pattern": "^(?:|S-[0-9]+|C-[A-Z0-9-]+)$" },
+    "cta_s_code": { "type": "string", "pattern": "^(?:|S-[0-9]+|C-[A-Z0-9-]+)$" },
+    "combo_pack": { "type": "object" },
+    "cues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["index", "s_code", "keyword", "keyword_effect"],
+        "properties": {
+          "index": { "type": "integer", "minimum": 1 },
+          "s_code": { "type": "string", "pattern": "^(?:S-[0-9]+|K-[0-9]+|C-[A-Z0-9-]+)$" },
+          "keyword": { "type": "string" },
+          "keyword_effect": { "type": "string" }
+        }
+      }
+    }
+  }
+}

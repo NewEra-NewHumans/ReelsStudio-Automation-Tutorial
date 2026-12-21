@@ -1,0 +1,8 @@
+{
+  "source": "自动剪辑工作流_表技一体工作表.xlsx",
+  "enabled": true,
+  "bg_hex": "#00FF00",
+  "track": "V2",
+  "keying_note": "导入达芬奇后对 V2 绿背字幕轨加一次 3D Keyer 抠像；不考虑字幕颜色撞绿幕问题。",
+  "cut_on_scripture_card": true
+}

@@ -1,0 +1,115 @@
+{
+  "schema": "reels-auto-pack-semantic-rules/1.0",
+  "category": "自动包装字幕",
+  "headline": "让白字讲完故事，把金色留给重点",
+  "default": "S-1091",
+  "source_package_default": "S-993",
+  "unit": "visible_duration_percent",
+  "id_mapping": {
+    "S-988": "S-1086",
+    "S-989": "S-1087",
+    "S-990": "S-1088",
+    "S-991": "S-1089",
+    "S-992": "S-1090",
+    "S-993": "S-1091"
+  },
+  "rules": [
+    "按有字幕的实际显示秒数统计，空白不计。双排只算一次。建议白字占 75%–90%，其余是参考预算，无对应内容就把时间留给白字。",
+    "30 秒以内通常只用白字加一种强调。约一分钟选两到三种强调即可。每次强调后至少回到两条白字，连续祷告或完整引文算一个段落。",
+    "优先保证阅读时间。经文读不完可延长，减少其他强调。保持字族、位置和阴影一致，不叠加额外闪光、描边或贴纸。",
+    "60 秒示例｜0–3 秒 S-1087 提问，3–25 秒 S-1091 讲经历，25–30 秒 S-1089 引经文，30–50 秒 S-1091 解释，50–54 秒 S-1088 给答案，54–60 秒 S-1091 收尾。白字共 48 秒。"
+  ],
+  "original_rules_verbatim": [
+    "按有字幕的实际显示秒数统计，空白不计。双排只算一次。建议白字占 75%–90%，其余是参考预算，无对应内容就把时间留给白字。",
+    "30 秒以内通常只用白字加一种强调。约一分钟选两到三种强调即可。每次强调后至少回到两条白字，连续祷告或完整引文算一个段落。",
+    "优先保证阅读时间。经文读不完可延长，减少其他强调。保持字族、位置和阴影一致，不叠加额外闪光、描边或贴纸。",
+    "60 秒示例｜0–3 秒 989 提问，3–25 秒 993 讲经历，25–30 秒 991 引经文，30–50 秒 993 解释，50–54 秒 990 给答案，54–60 秒 993 收尾。白字共 48 秒。"
+  ],
+  "selection_order": "先判断整句的作用。直接引用并有出处用 S-1089。否则，真正要观众停下来回答的问题或警醒用 S-1087。核心答案用 S-1088。需要逐句推进的祷告用 S-1086。轻松生活细节可用 S-1090。拿不准就用 S-1091。一个语义单元只选一款，标点和宗教词本身不触发换色。",
+  "linebreak_rules": "S-1091 固定单行居中，同一条内的换行合并为空格，不借上一句。长句先拆成两条，避免被自动缩小。S-1086 每条一短句，间隔超过 350 毫秒不再保留上句。S-1087 单排，行末 ? ! ？ ！ 决定背景符号。S-1088–S-1090 每条手动写两排，前后顺序以 SRT 为准，避免单行触发自动接句。S-1090 只专门绘制 🥱，其他情境不硬加表情。",
+  "render_constraints": [
+    "按语义分段，分别渲染，再在剪辑时间线上衔接。",
+    "使用官方无损渲染入口 vn_sub_cli.py render / vn_sub_render.mjs，勿加 --anim、--resegment、--font。只导入 JSON 无法还原全部动态效果。",
+    "六款共用 Noto Serif Myanmar Bold，另附标点补字 NotoSerif-Bold.ttf (Series Punctuation)。经文引用前请用指定译本核对原文和章节。"
+  ],
+  "styles": [
+    {
+      "id": "S-1091",
+      "source_package_id": "S-993",
+      "percent": 80,
+      "name": "纯白单行正文",
+      "title": "纯白单行正文",
+      "when": "叙述经历、解释原因、过渡、普通祷告和日常邀请。",
+      "layout": "固定单行居中，每次显示一个短语。白字柔影，淡入淡出。",
+      "avoid": "提到神、祷告或祝福时也可继续用白字。",
+      "preview_mp4": "/auto-pack/previews/S-1091.mp4",
+      "sample_srt": "/auto-pack/samples/S-1091.srt",
+      "json_url": "/r2/json/S-1091.json"
+    },
+    {
+      "id": "S-1086",
+      "source_package_id": "S-988",
+      "percent": 6,
+      "name": "金字递进",
+      "title": "缅语金字前景上句下沉",
+      "when": "连续两三句逐步加深的祷告、呼求或宣告。",
+      "layout": "每条一个短语，当前句在前，上句下沉。",
+      "avoid": "平铺叙事不用。递进结束马上回白字。",
+      "preview_mp4": "/auto-pack/previews/S-1086.mp4",
+      "sample_srt": "/auto-pack/samples/S-1086.srt",
+      "json_url": "/r2/json/S-1086.json"
+    },
+    {
+      "id": "S-1087",
+      "source_package_id": "S-989",
+      "percent": 3,
+      "name": "问句与警醒",
+      "title": "句末符号背景",
+      "when": "开头直问观众，或全片唯一的一句强提醒。",
+      "layout": "单排，句末问号或叹号在背景呼应。",
+      "avoid": "普通疑问、引用中的问号不触发。问完用白字展开。",
+      "preview_mp4": "/auto-pack/previews/S-1087.mp4",
+      "sample_srt": "/auto-pack/samples/S-1087.srt",
+      "json_url": "/r2/json/S-1087.json"
+    },
+    {
+      "id": "S-1088",
+      "source_package_id": "S-990",
+      "percent": 6,
+      "name": "核心答案",
+      "title": "金色主句暖白承接",
+      "when": "一句话点明观点、转折后的答案或最重要的行动。",
+      "layout": "金色上排写结论，暖白下排写理由或条件。",
+      "avoid": "一句能讲清的重点选这款。连续短句才考虑 S-1086。",
+      "preview_mp4": "/auto-pack/previews/S-1088.mp4",
+      "sample_srt": "/auto-pack/samples/S-1088.srt",
+      "json_url": "/r2/json/S-1088.json"
+    },
+    {
+      "id": "S-1089",
+      "source_package_id": "S-991",
+      "percent": 4,
+      "name": "经文与出处",
+      "title": "金色经文暖白出处",
+      "when": "准确引用经文，且能提供书名、章、节。",
+      "layout": "金色上排保留经文原文，暖白下排放出处。",
+      "avoid": "复述、个人解释回到白字。经文长就分屏，不删改原文。",
+      "preview_mp4": "/auto-pack/previews/S-1089.mp4",
+      "sample_srt": "/auto-pack/samples/S-1089.srt",
+      "json_url": "/r2/json/S-1089.json"
+    },
+    {
+      "id": "S-1090",
+      "source_package_id": "S-992",
+      "percent": 1,
+      "name": "生活细节",
+      "title": "表情短句双排",
+      "when": "轻松的生活共鸣，如困倦、打哈欠。",
+      "layout": "上排写状态，下排写反应。只有符合原意才加 🥱。",
+      "avoid": "苦难、病痛、严肃祷告和经文段落禁用表情。可整片不用。",
+      "preview_mp4": "/auto-pack/previews/S-1090.mp4",
+      "sample_srt": "/auto-pack/samples/S-1090.srt",
+      "json_url": "/r2/json/S-1090.json"
+    }
+  ]
+}

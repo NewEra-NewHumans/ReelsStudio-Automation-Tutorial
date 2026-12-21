@@ -1,0 +1,59 @@
+{
+  "source": "自动剪辑工作流_表技一体工作表.xlsx",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "start_tc": "00:00:00:00",
+  "title_png_duration_sec": 0,
+  "tracks": [
+    {
+      "track": "V1",
+      "type": "video",
+      "role": "粗剪原片",
+      "spec": "原生分辨率与帧率（自媒体 1080x1920@30fps；口播原生 720x1280@24fps）, mp4",
+      "rule": "复用 keeps.json 帧量化切点无缝拼接，与 A1 建立 linked clipitem"
+    },
+    {
+      "track": "V2",
+      "type": "video",
+      "role": "绿背字幕视频",
+      "spec": "1080x1920, 30fps, #00FF00",
+      "rule": "覆盖 0..total_f，但凡 V3 经文卡时段自动切空；导入达芬奇加一次 3D Keyer"
+    },
+    {
+      "track": "V3",
+      "type": "video",
+      "role": "经文卡 / 滚动片段",
+      "spec": "1080x1920, 30fps, 无音轨mp4",
+      "rule": "盖在画面上方对应 [start_f, end_f]（随经文长度自然跑），不打断 A1 原声"
+    },
+    {
+      "track": "V4",
+      "type": "video",
+      "role": "AI 水印透明PNG（已永久取消顶部标题）",
+      "spec": "原生分辨率, 透明底png（可选 ai_watermark_my.png，严禁 title.png）",
+      "rule": "顶部标题已永久取消（title_png_duration_sec=0）；V4 保持空轨或仅放右下角缅语 AI 水印（0..total_f）"
+    },
+    {
+      "track": "A1",
+      "type": "audio",
+      "role": "原声口播",
+      "spec": "48kHz 16bit",
+      "rule": "按 keeps.json 与 V1 一一链接同步"
+    },
+    {
+      "track": "A2",
+      "type": "audio",
+      "role": "BGM配乐",
+      "spec": "48kHz 16bit, 相对-10dB",
+      "rule": "0..total_f 铺底（若音乐开头有2s静音头跳过），使用正式音乐库曲目"
+    },
+    {
+      "track": "A3",
+      "type": "audio",
+      "role": "音效SFX",
+      "spec": "48kHz 16bit, -4~-8dB",
+      "rule": "按 sfx_catalog 真实时长+峰值/提前量对齐，单轨零重叠，含 Zapsplat 署名检查"
+    }
+  ]
+}

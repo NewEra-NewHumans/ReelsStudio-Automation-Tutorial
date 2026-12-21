@@ -1,0 +1,94 @@
+{
+  "schema": "rhythm_template/2.0",
+  "template_id": "R-001",
+  "name": "温柔祷告 / 信仰抚慰基准",
+  "version": "2.0",
+  "face_pivot_defaults": {
+    "x_default": 0.50,
+    "y_default": 0.85,
+    "y_core_range": [0.78, 0.88],
+    "y_max_limit": 0.90
+  },
+  "zoom_presets": {
+    "静止定帧": [1.0, 1.0],
+    "关键帧缓推": [1.0, 1.10],
+    "跳切变景": [1.08, 1.12],
+    "关键帧缓拉": [1.08, 1.0]
+  },
+  "flash_presets": {
+    "5帧柔和闪白": {
+      "half_frames": 2,
+      "denom": 2.5,
+      "gain_amp": 0.45,
+      "lift_amp": 0.12
+    },
+    "7帧暖金闪白": {
+      "half_frames": 3,
+      "denom": 3.5,
+      "gain_amp": 0.55,
+      "lift_amp": 0.16
+    }
+  },
+  "sfx_db_defaults": {
+    "hit_big": -4,
+    "ding_list": -5,
+    "bowl": -6,
+    "amen_correct": -6,
+    "page_flip": -7,
+    "whoosh_soft": -7,
+    "swish_fast": -8
+  },
+  "audio_visual_sync_rules": [
+    "ding_list / bowl 等叮铃音同帧配 5帧柔和闪白（若距相邻焦点特效 >= 8s）",
+    "hit_big 重击同帧配 5帧柔和/7帧暖金闪白或跳切变景",
+    "page_flip 对齐经文卡入场（自动提前约 0.5-0.8s 越过前导静音）",
+    "祷告段（section_type=祷告）零特效、零闪白、零音效"
+  ],
+  "forbidden_sfx_roles": ["laugh", "cash_register", "game_error", "explosion", "tank_gun"],
+  "rhythm": {
+    "a1_rough_cut": {
+      "pause_min_sec": 0.5,
+      "leave_behind_table": [
+        { "pause_from": 0.5, "pause_to": 0.8, "leave_sec": 0.28 },
+        { "pause_from": 0.8, "pause_to": 1.2, "leave_sec": 0.45 },
+        { "pause_from": 1.2, "pause_to": 1.5, "leave_sec": 0.50 },
+        { "pause_from": 1.5, "pause_to": 999, "leave_sec": 0.60 }
+      ],
+      "max_cuts_per_60s": 10,
+      "keep_emotional_pauses": true
+    },
+    "b6_density": {
+      "fx_window_sec": 8,
+      "fx_max_per_window": 1,
+      "hook_window_sec": 3,
+      "hook_max_fx": 2,
+      "sfx_min_gap_sec": 3,
+      "sfx_avg_interval_sec": 6,
+      "hit_big_max_count": 3,
+      "hit_epic_max_count": 1,
+      "scripture_min_gap_sec": 30
+    },
+    "b3_motion_mix": {
+      "关键帧缓推": 0.35,
+      "跳切变景": 0.25,
+      "静止定帧": 0.30,
+      "关键帧缓拉": 0.10,
+      "flash_on_sfx_hit": true
+    },
+    "b2_keywords": {
+      "keyword_ratio": 0.6,
+      "max_keywords_per_cue": 1
+    },
+    "bgm": {
+      "relative_db": -10,
+      "lift_in_prayer_or_card_db": 3,
+      "preferred_moods": ["神圣抚慰", "祝福与朗读"],
+      "banned_tracks": []
+    },
+    "title_sec": 0,
+    "section_overrides": {
+      "祷告": { "fx_enabled": false, "sfx_enabled": false, "keyword_enabled": false },
+      "开场钩子": { "hook_max_fx": 2 }
+    }
+  }
+}

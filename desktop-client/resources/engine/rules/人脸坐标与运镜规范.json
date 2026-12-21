@@ -1,0 +1,15 @@
+{
+  "source": "自动剪辑工作流_表技一体工作表.xlsx",
+  "coordinate_system": "Fusion_BottomLeft (Y_fusion = 1.0 - Y_image_top_down)",
+  "x_blind_default": 0.5,
+  "y_blind_default": 0.85,
+  "y_core_range": [
+    0.78,
+    0.88
+  ],
+  "y_max_limit": 0.9,
+  "low_pivot_guardrail": 0.45,
+  "require_two_sided_frame_bounds": true,
+  "templates_dir": "templates/rhythm_fx",
+  "default_template_id": "R-001"
+}

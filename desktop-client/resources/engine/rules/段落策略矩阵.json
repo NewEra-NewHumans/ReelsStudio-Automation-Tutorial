@@ -1,0 +1,75 @@
+{
+  "source": "自动剪辑工作流_表技一体工作表.xlsx",
+  "sections": {
+    "开场钩子": {
+      "fx_density": "高（前3秒内最多2个）",
+      "sfx_policy": "有",
+      "scripture_policy": "不放",
+      "bgm_mood": "紧张/期待",
+      "keyword_policy": "必标"
+    },
+    "痛点共鸣": {
+      "fx_density": "中",
+      "sfx_policy": "少",
+      "scripture_policy": "不放",
+      "bgm_mood": "低沉",
+      "keyword_policy": "标"
+    },
+    "经文引入": {
+      "fx_density": "低",
+      "sfx_policy": "只在卡片出现时",
+      "scripture_policy": "优先放",
+      "bgm_mood": "庄重",
+      "keyword_policy": "标出处"
+    },
+    "讲解阐释": {
+      "fx_density": "低",
+      "sfx_policy": "少",
+      "scripture_policy": "可以放",
+      "bgm_mood": "平稳",
+      "keyword_policy": "标"
+    },
+    "故事见证": {
+      "fx_density": "中",
+      "sfx_policy": "情绪点",
+      "scripture_policy": "不放",
+      "bgm_mood": "叙事",
+      "keyword_policy": "标"
+    },
+    "转折亮点": {
+      "fx_density": "高",
+      "sfx_policy": "有",
+      "scripture_policy": "可以放",
+      "bgm_mood": "上扬",
+      "keyword_policy": "必标"
+    },
+    "应用劝勉": {
+      "fx_density": "中",
+      "sfx_policy": "少",
+      "scripture_policy": "可以放",
+      "bgm_mood": "温暖",
+      "keyword_policy": "标"
+    },
+    "祷告": {
+      "fx_density": "无",
+      "sfx_policy": "无",
+      "scripture_policy": "不放",
+      "bgm_mood": "安静，音量抬高",
+      "keyword_policy": "不标"
+    },
+    "呼召互动CTA": {
+      "fx_density": "中",
+      "sfx_policy": "1个",
+      "scripture_policy": "不放",
+      "bgm_mood": "温暖",
+      "keyword_policy": "必标"
+    },
+    "结尾祝福": {
+      "fx_density": "低",
+      "sfx_policy": "无",
+      "scripture_policy": "可以放",
+      "bgm_mood": "舒缓收尾",
+      "keyword_policy": "可标"
+    }
+  }
+}

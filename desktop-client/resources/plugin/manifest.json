@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "ReelsStudio · Muse 零驻守唤醒助手",
+  "version": "2.0.0",
+  "description": "零业务耦合：后台探活多 Muse 标签页（忙碌排队/登录/断页告警），仅在收到 @Muse 指令且输入框空闲时注入「处理服务器任务 #ID」并做清空校验。",
+  "permissions": ["alarms", "storage", "scripting", "tabs"],
+  "host_permissions": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"],
+  "action": {
+    "default_title": "ReelsStudio · Muse 唤醒助手",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+}

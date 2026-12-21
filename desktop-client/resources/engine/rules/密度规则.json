@@ -1,0 +1,26 @@
+{
+  "source": "自动剪辑工作流_表技一体工作表.xlsx",
+  "rules": {
+    "fx_window_sec": 8,
+    "fx_max_per_window": 1,
+    "hook_window_sec": 3,
+    "hook_max_fx": 2,
+    "sfx_min_gap_sec": 3,
+    "sfx_avg_interval_sec": 6,
+    "scripture_min_gap_sec": 30,
+    "scripture_duration_mode": "auto_by_verse_length",
+    "scripture_hides_subs_and_fx": true,
+    "max_keywords_per_cue": 1,
+    "bgm_relative_db": -10,
+    "bgm_lift_in_prayer_or_card_db": 3,
+    "priority_order": [
+      "经文卡",
+      "金句",
+      "钩子",
+      "重点",
+      "普通"
+    ],
+    "hit_epic_max_count": 1,
+    "hit_big_max_count": 3
+  }
+}
