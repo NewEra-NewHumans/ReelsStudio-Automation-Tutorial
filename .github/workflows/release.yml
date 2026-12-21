@@ -7,8 +7,11 @@
 # 2. 仓库里只有文本源码，二进制（build/icon.*、字体、图片、.xlsx 等）不在仓库。
 #    打包前从同 tag Release 的完整源码 zip 里「只补缺失文件」到 desktop-client/：
 #    仓库里的文本源码永远优先，zip 只补二进制。若该 zip 还没上传到 Release，构建会明确报错停下，
-#    不会打出缺图标/缺引擎素材的残包。所以触发顺序必须是：先建 v0.1.0 Release 并上传整包附件
-#    （含 ReelsStudio-Desktop-Client-v0.1.0-source.zip），再 Run 本 workflow。
+#    不会打出缺图标/缺引擎素材的残包。所以触发顺序必须是：先建对应版本 Release 并上传整包附件
+#    （含 ReelsStudio-Desktop-Client-v<版本>-source.zip，文件名与下载 tag 都按输入版本拼），再 Run 本 workflow。
+# 5. 编码：源码 zip 内含大量中文文件名，Windows runner 的 Python 默认 stdout 是 cp1252，
+#    print 中文路径会 UnicodeEncodeError 崩掉构建（v0.1.0 run 实测）。全 workflow 强制 UTF-8，
+#    内嵌 Python 脚本再 reconfigure 兜底，且跳过文件只计数、不逐个打印文件名。
 # 3. 发布步绝不删除/重建已有 Release：Release 已存在时只用 gh release upload --clobber 上传六包，
 #    --clobber 只覆盖同名附件，整包附件（部署包/插件/提取工具/源码 zip）原样保留；
 #    已有发布说明和标题也不改。Release 不存在时才新建（带简要说明）。
@@ -22,10 +25,15 @@ on:
       version:
         description: "版本号（须与 desktop-client/package.json 一致，可带 v 前缀，空格会被去掉）"
         required: true
-        default: "v0.1.0"
+        default: "v0.1.1"
 
 permissions:
   contents: read
+
+# 全 workflow 强制 UTF-8：Windows runner 上 Python/Node 输出中文路径不许崩（见文件头第 5 点）
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: "utf-8"
 
 # 同一时间只跑一个发版，防止两个 run 同时往同一 Release 传包互相覆盖
 concurrency:
@@ -111,9 +119,15 @@ jobs:
           fi
           python3 - "$RUNNER_TEMP/source-zip/$ZIP" <<'PY'
           import os, sys, zipfile
+          # Windows cp1252 stdout 兜底：即使 env 没生效也不许因中文文件名崩
+          for stream in (sys.stdout, sys.stderr):
+              try:
+                  stream.reconfigure(encoding="utf-8", errors="replace")
+              except Exception:
+                  pass
           zip_path = sys.argv[1]
           dest_root = os.getcwd()  # desktop-client/（working-directory）
-          copied = skipped = 0
+          copied = skipped = non_binary = unsafe = 0
           with zipfile.ZipFile(zip_path) as z:
               for info in z.infolist():
                   name = info.filename.replace("\\", "/")
@@ -125,12 +139,13 @@ jobs:
                       ".ttf", ".otf", ".woff", ".woff2", ".xlsx", ".mp3", ".wav",
                       ".onnx", ".bin", ".dat",
                   }:
-                      print(f"skip non-binary (not restored from zip): {name}")
+                      non_binary += 1  # 只计数不打印：中文文件名在 cp1252 下 print 会崩
                       continue
                   # zip 根目录即客户端根目录；防路径穿越
                   target = os.path.normpath(os.path.join(dest_root, name))
                   if not target.startswith(os.path.normpath(dest_root) + os.sep):
-                      print(f"skip unsafe path: {name}")
+                      unsafe += 1
+                      print("skip unsafe path:", name.encode("ascii", "backslashreplace").decode("ascii"))
                       continue
                   if os.path.exists(target):
                       skipped += 1  # 仓库文本源码优先，绝不覆盖
@@ -139,7 +154,8 @@ jobs:
                   with z.open(info) as src, open(target, "wb") as out:
                       out.write(src.read())
                   copied += 1
-          print(f"restored {copied} missing files from source zip, kept {skipped} repo files")
+          print(f"restored {copied} missing files from source zip, kept {skipped} repo files, "
+                f"skipped {non_binary} non-binary, {unsafe} unsafe")
           PY
           for f in build/icon.ico build/icon.icns build/icon.png; do
             if [ ! -f "$f" ]; then
@@ -210,7 +226,12 @@ jobs:
           gh release download "v${VERSION}" --repo "$GITHUB_REPOSITORY" \
             --pattern "SHA256SUMS.txt" --dir existing 2>/dev/null || true
           python3 - <<'PY'
-          import hashlib, os
+          import hashlib, os, sys
+          for stream in (sys.stdout, sys.stderr):
+              try:
+                  stream.reconfigure(encoding="utf-8", errors="replace")
+              except Exception:
+                  pass
           sums = {}
           old = os.path.join("existing", "SHA256SUMS.txt")
           if os.path.isfile(old):
