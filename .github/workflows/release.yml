@@ -1,0 +1,249 @@
+# ReelsStudio 合一桌面客户端发版
+# 放置位置：仓库根 .github/workflows/release.yml（不要放进 desktop-client/ 里，GitHub 只认仓库根的 workflow）
+# 客户端源码在 desktop-client/ 子目录；仓库根的 index.html / tutorial.md / images/ 是教程与 Pages，本 workflow 绝不触碰。
+#
+# 关键设计（针对本仓库的合并布局）：
+# 1. 版本以 desktop-client/package.json 为准，输入框容错（去所有空格、可带或不带 v/V 前缀），不一致直接停。
+# 2. 仓库里只有文本源码，二进制（build/icon.*、字体、图片、.xlsx 等）不在仓库。
+#    打包前从同 tag Release 的完整源码 zip 里「只补缺失文件」到 desktop-client/：
+#    仓库里的文本源码永远优先，zip 只补二进制。若该 zip 还没上传到 Release，构建会明确报错停下，
+#    不会打出缺图标/缺引擎素材的残包。所以触发顺序必须是：先建 v0.1.0 Release 并上传整包附件
+#    （含 ReelsStudio-Desktop-Client-v0.1.0-source.zip），再 Run 本 workflow。
+# 3. 发布步绝不删除/重建已有 Release：Release 已存在时只用 gh release upload --clobber 上传六包，
+#    --clobber 只覆盖同名附件，整包附件（部署包/插件/提取工具/源码 zip）原样保留；
+#    已有发布说明和标题也不改。Release 不存在时才新建（带简要说明）。
+# 4. SHA256SUMS.txt 做合并而非覆盖：已有校验文件里整包附件的哈希行保留，
+#    只替换/新增六包的哈希行，避免把主流程填好的整包校验冲掉。
+name: Release desktop client
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "版本号（须与 desktop-client/package.json 一致，可带 v 前缀，空格会被去掉）"
+        required: true
+        default: "v0.1.0"
+
+permissions:
+  contents: read
+
+# 同一时间只跑一个发版，防止两个 run 同时往同一 Release 传包互相覆盖
+concurrency:
+  group: release-desktop-client
+  cancel-in-progress: false
+
+jobs:
+  verify-version:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: desktop-client
+        shell: bash
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: v
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          INPUT="$(printf '%s' "$INPUT_VERSION" | tr -d '[:space:]')"
+          INPUT="${INPUT#[vV]}"
+          PKG="$(node -p "require('./package.json').version")"
+          echo "input=$INPUT desktop-client/package.json=$PKG"
+          if [ "$INPUT" != "$PKG" ]; then
+            echo "::error::输入版本 $INPUT 与 desktop-client/package.json $PKG 不一致，停止发版（先改 package.json 再触发）"
+            exit 1
+          fi
+          echo "version=$PKG" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: desktop-client/package-lock.json
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+      - name: Run tests
+        run: npm test
+
+  build:
+    needs: verify-version
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            args: --win
+          - os: macos-latest
+            args: --mac
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: desktop-client
+        shell: bash
+    env:
+      VERSION: ${{ needs.verify-version.outputs.version }}
+      # 未做 Apple 公证/正式签名（package.json 里 identity="-" ad-hoc），禁止 CI 去找签名证书
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: desktop-client/package-lock.json
+      - name: Restore binaries from release source zip (fill missing files only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ZIP="ReelsStudio-Desktop-Client-v${VERSION}-source.zip"
+          mkdir -p "$RUNNER_TEMP/source-zip"
+          if ! gh release download "v${VERSION}" --repo "$GITHUB_REPOSITORY" \
+                --pattern "$ZIP" --dir "$RUNNER_TEMP/source-zip"; then
+            echo "::error::Release v${VERSION} 里找不到完整源码包 $ZIP。仓库只有文本源码，二进制（图标/字体/图片/工作表）靠这个 zip 补齐；请先把该 zip 上传到 v${VERSION} Release 再重跑，禁止打出残包。"
+            exit 1
+          fi
+          python3 - "$RUNNER_TEMP/source-zip/$ZIP" <<'PY'
+          import os, sys, zipfile
+          zip_path = sys.argv[1]
+          dest_root = os.getcwd()  # desktop-client/（working-directory）
+          copied = skipped = 0
+          with zipfile.ZipFile(zip_path) as z:
+              for info in z.infolist():
+                  name = info.filename.replace("\\", "/")
+                  if name.endswith("/") or "__pycache__/" in name or name.endswith(".pyc"):
+                      continue
+                  # 只补二进制素材，拒绝 zip 植入 .npmrc/配置/脚本等构建输入
+                  if os.path.splitext(name)[1].lower() not in {
+                      ".ico", ".icns", ".png", ".jpg", ".jpeg", ".gif", ".webp",
+                      ".ttf", ".otf", ".woff", ".woff2", ".xlsx", ".mp3", ".wav",
+                      ".onnx", ".bin", ".dat",
+                  }:
+                      print(f"skip non-binary (not restored from zip): {name}")
+                      continue
+                  # zip 根目录即客户端根目录；防路径穿越
+                  target = os.path.normpath(os.path.join(dest_root, name))
+                  if not target.startswith(os.path.normpath(dest_root) + os.sep):
+                      print(f"skip unsafe path: {name}")
+                      continue
+                  if os.path.exists(target):
+                      skipped += 1  # 仓库文本源码优先，绝不覆盖
+                      continue
+                  os.makedirs(os.path.dirname(target), exist_ok=True)
+                  with z.open(info) as src, open(target, "wb") as out:
+                      out.write(src.read())
+                  copied += 1
+          print(f"restored {copied} missing files from source zip, kept {skipped} repo files")
+          PY
+          for f in build/icon.ico build/icon.icns build/icon.png; do
+            if [ ! -f "$f" ]; then
+              echo "::error::补齐后仍缺 $f，源码 zip 内容不完整，停止打包"
+              exit 1
+            fi
+          done
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+      - name: Build packages (electron-builder, ASCII artifact names from package.json)
+        run: npx electron-builder ${{ matrix.args }} --publish never
+      - name: List built packages
+        run: ls -lh dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages-${{ matrix.os }}
+          path: |
+            desktop-client/dist/*.exe
+            desktop-client/dist/*.dmg
+            desktop-client/dist/*.zip
+          if-no-files-found: error
+
+  publish:
+    needs: [verify-version, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.verify-version.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Verify exactly the six expected packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          ls -lh artifacts
+          expected=(
+            "ReelsStudio-Desktop-${VERSION}-win-x64-Setup.exe"
+            "ReelsStudio-Desktop-${VERSION}-win-x64-Portable.exe"
+            "ReelsStudio-Desktop-${VERSION}-mac-arm64.dmg"
+            "ReelsStudio-Desktop-${VERSION}-mac-arm64.zip"
+            "ReelsStudio-Desktop-${VERSION}-mac-x64.dmg"
+            "ReelsStudio-Desktop-${VERSION}-mac-x64.zip"
+          )
+          for f in "${expected[@]}"; do
+            if [ ! -s "artifacts/$f" ]; then
+              echo "::error::缺包或空包: $f，停止发布（不往 Release 传残缺六包）"
+              exit 1
+            fi
+          done
+          count="$(find artifacts -type f | wc -l | tr -d ' ')"
+          if [ "$count" != "6" ]; then
+            echo "::error::artifacts 里应恰好 6 个包，实际 $count 个，停止发布"
+            find artifacts -type f
+            exit 1
+          fi
+      - name: Merge SHA256SUMS.txt (keep existing whole-package hashes)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p existing
+          # 已有 Release 的校验文件先拉下来合并；没有就从空开始
+          gh release download "v${VERSION}" --repo "$GITHUB_REPOSITORY" \
+            --pattern "SHA256SUMS.txt" --dir existing 2>/dev/null || true
+          python3 - <<'PY'
+          import hashlib, os
+          sums = {}
+          old = os.path.join("existing", "SHA256SUMS.txt")
+          if os.path.isfile(old):
+              for line in open(old, encoding="utf-8", errors="replace"):
+                  parts = line.split()
+                  if len(parts) >= 2 and len(parts[0]) == 64:
+                      sums[parts[-1].lstrip("*")] = parts[0].lower()
+          for name in sorted(os.listdir("artifacts")):
+              h = hashlib.sha256()
+              with open(os.path.join("artifacts", name), "rb") as fh:
+                  for chunk in iter(lambda: fh.read(1 << 20), b""):
+                      h.update(chunk)
+              sums[name] = h.hexdigest()
+          with open("SHA256SUMS.txt", "w", encoding="utf-8", newline="\n") as out:
+              for name in sorted(sums):
+                  out.write(f"{sums[name]}  {name}\n")
+          print(open("SHA256SUMS.txt", encoding="utf-8").read())
+          PY
+      - name: Upload six packages to release (never delete existing attachments)
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "v${VERSION}" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release v${VERSION} 已存在：只上传/覆盖同名六包与 SHA256SUMS.txt，整包附件与发布说明原样保留"
+            gh release upload "v${VERSION}" artifacts/* SHA256SUMS.txt \
+              --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            echo "Release v${VERSION} 不存在：新建（注意此时还没有整包附件，整包需另行上传到同一 Release）"
+            gh release create "v${VERSION}" artifacts/* SHA256SUMS.txt \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "ReelsStudio 合一桌面客户端与整包 v${VERSION}" \
+              --notes "合一桌面客户端 v${VERSION}。Windows：Setup 为安装版、Portable 为免安装版；macOS：dmg 为安装版、zip 为免安装版（arm64/x64 按芯片选）。macOS 未做 Apple 公证，首次打开如被拦截请右键打开。图文教程：https://newera-newhumans.github.io/ReelsStudio-Automation-Tutorial/ 。校验和见 SHA256SUMS.txt。"
+          fi
+          echo "---- Release v${VERSION} 附件清单（回读确认整包附件还在）----"
+          gh release view "v${VERSION}" --repo "$GITHUB_REPOSITORY" \
+            --json assets --jq '.assets[] | "\(.name)  \(.size) bytes"'
