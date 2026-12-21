@@ -17,6 +17,12 @@
 #    已有发布说明和标题也不改。Release 不存在时才新建（带简要说明）。
 # 4. SHA256SUMS.txt 做合并而非覆盖：已有校验文件里整包附件的哈希行保留，
 #    只替换/新增六包的哈希行，避免把主流程填好的整包校验冲掉。
+# 6. macOS whisper-cli 内置：whisper.cpp 官方无 macOS CLI 二进制（只有 XCFramework），
+#    Maria 已拍板补齐再发。macOS 构建从官方 v1.9.2 源码（固定 commit 校验）分别构建
+#    arm64（Metal 开）/ x64（CPU+Accelerate，交叉构建稳妥）静态 whisper-cli，
+#    校验架构与动态库只含系统库、ad-hoc 签名后放进 desktop-client/resources/runtimes/，
+#    由 package.json 的 mac.extraResources 打进 Mac 包（附 MIT LICENSE 与 SOURCE.txt）。
+#    Windows 不受影响（whisper 官方包模型页一键下载）。不用第三方预编译包冒充官方。
 name: Release desktop client
 
 on:
@@ -25,7 +31,7 @@ on:
       version:
         description: "版本号（须与 desktop-client/package.json 一致，可带 v 前缀，空格会被去掉）"
         required: true
-        default: "v0.1.1"
+        default: "v0.2.0"
 
 permissions:
   contents: read
@@ -163,6 +169,79 @@ jobs:
               exit 1
             fi
           done
+      - name: Build bundled whisper-cli for macOS (official source v1.9.2)
+        if: matrix.os == 'macos-latest'
+        env:
+          WHISPER_TAG: v1.9.2
+          WHISPER_COMMIT: 306c88f4d1286aec1bf96e544632897886af5501
+        run: |
+          set -euo pipefail
+          SRC="$RUNNER_TEMP/whisper.cpp"
+          git clone --depth 1 --branch "$WHISPER_TAG" https://github.com/ggml-org/whisper.cpp.git "$SRC"
+          HEAD="$(git -C "$SRC" rev-parse HEAD)"
+          echo "whisper.cpp $WHISPER_TAG HEAD=$HEAD"
+          if [ "$HEAD" != "$WHISPER_COMMIT" ]; then
+            echo "::error::whisper.cpp $WHISPER_TAG commit 与固定值不一致（$HEAD != $WHISPER_COMMIT），停止打包，禁止用未核实源码"
+            exit 1
+          fi
+          DEST="resources/runtimes/whisper-cli"
+          mkdir -p "$DEST/arm64" "$DEST/x64"
+          for pair in "arm64 arm64 ON" "x64 x86_64 OFF"; do
+            set -- $pair; ARCH="$1"; OSX_ARCH="$2"; METAL="$3"
+            BUILD="$RUNNER_TEMP/whisper-build-$ARCH"
+            # 静态单文件：关 shared/OpenMP/CoreML/curl/SDL2/server/tests；
+            # arm64 开 Metal（嵌入 shader 库），x64 交叉构建用 CPU+Accelerate 求稳；
+            # GGML_NATIVE=OFF 保证通用指令集，不绑 CI 机器 CPU。
+            cmake -S "$SRC" -B "$BUILD" \
+              -DCMAKE_BUILD_TYPE=Release \
+              -DCMAKE_OSX_ARCHITECTURES="$OSX_ARCH" \
+              -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 \
+              -DBUILD_SHARED_LIBS=OFF \
+              -DGGML_NATIVE=OFF \
+              -DGGML_OPENMP=OFF \
+              -DGGML_METAL="$METAL" \
+              -DGGML_METAL_EMBED_LIBRARY="$METAL" \
+              -DWHISPER_BUILD_TESTS=OFF \
+              -DWHISPER_BUILD_SERVER=OFF \
+              -DWHISPER_CURL=OFF \
+              -DWHISPER_SDL2=OFF \
+              -DWHISPER_COREML=OFF
+            cmake --build "$BUILD" --target whisper-cli -j "$(sysctl -n hw.ncpu)"
+            BIN="$BUILD/bin/whisper-cli"
+            if [ ! -x "$BIN" ]; then echo "::error::$ARCH whisper-cli 构建产物缺失"; exit 1; fi
+            echo "== $ARCH =="; file "$BIN"; lipo -archs "$BIN"
+            case "$(lipo -archs "$BIN")" in
+              *"$OSX_ARCH"*) ;;
+              *) echo "::error::$ARCH whisper-cli 架构不对：$(lipo -archs "$BIN")"; exit 1 ;;
+            esac
+            # 动态库只许系统库，混入 Homebrew 等本机库直接停（用户机器上会打不开）
+            otool -L "$BIN"
+            if otool -L "$BIN" | tail -n +2 | grep -Ev '^\s+(/System/Library/|/usr/lib/|@rpath/|@executable_path/|@loader_path/)' | grep -q .; then
+              echo "::error::$ARCH whisper-cli 链接了非系统动态库，停止打包"
+              exit 1
+            fi
+            codesign --force --sign - "$BIN"
+            codesign --verify --strict "$BIN"
+            cp "$BIN" "$DEST/$ARCH/whisper-cli"
+            chmod +x "$DEST/$ARCH/whisper-cli"
+          done
+          cp "$SRC/LICENSE" "$DEST/LICENSE-whisper.cpp.txt"
+          {
+            echo "whisper-cli bundled with ReelsStudio Desktop (macOS)"
+            echo "source: https://github.com/ggml-org/whisper.cpp"
+            echo "version: $WHISPER_TAG"
+            echo "commit: $WHISPER_COMMIT"
+            echo "license: MIT (see LICENSE-whisper.cpp.txt)"
+            echo "build: GitHub Actions macOS runner, CMake Release, static, GGML_NATIVE=OFF, GGML_OPENMP=OFF"
+            echo "arm64: GGML_METAL=ON (embedded shader library)"
+            echo "x64: GGML_METAL=OFF (CPU + Accelerate)"
+            echo "sha256 arm64: $(shasum -a 256 "$DEST/arm64/whisper-cli" | awk '{print $1}')"
+            echo "sha256 x64: $(shasum -a 256 "$DEST/x64/whisper-cli" | awk '{print $1}')"
+          } > "$DEST/SOURCE.txt"
+          cat "$DEST/SOURCE.txt"
+          # arm64 runner 本机冒烟（x64 为交叉构建，只验架构/链接，不在此运行）
+          "$DEST/arm64/whisper-cli" --help >/dev/null
+          echo "bundled whisper-cli ready:"; ls -lh "$DEST/arm64" "$DEST/x64"
       - name: Install dependencies
         run: |
           if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
@@ -170,6 +249,24 @@ jobs:
         run: npx electron-builder ${{ matrix.args }} --publish never
       - name: List built packages
         run: ls -lh dist
+      - name: Verify bundled whisper-cli inside macOS packages
+        if: matrix.os == 'macos-latest'
+        run: |
+          set -euo pipefail
+          for arch in arm64 x64; do
+            ZIP="dist/ReelsStudio-Desktop-${VERSION}-mac-${arch}.zip"
+            if [ ! -f "$ZIP" ]; then echo "::error::缺 $ZIP"; exit 1; fi
+            for want in "Contents/Resources/runtimes/whisper-cli/${arch}/whisper-cli" \
+                        "Contents/Resources/runtimes/whisper-cli/LICENSE-whisper.cpp.txt" \
+                        "Contents/Resources/runtimes/whisper-cli/SOURCE.txt"; do
+              if ! unzip -l "$ZIP" | grep -Fq "$want"; then
+                echo "::error::$ZIP 内缺内置文件 $want，停止发布（Mac 包不能缺 whisper）"
+                unzip -l "$ZIP" | grep -i runtimes || true
+                exit 1
+              fi
+            done
+            echo "$ZIP 内置 whisper-cli/$arch + LICENSE + SOURCE 齐全"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: packages-${{ matrix.os }}
