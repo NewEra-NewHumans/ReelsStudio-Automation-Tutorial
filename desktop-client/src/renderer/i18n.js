@@ -271,6 +271,8 @@
       "models.runtimePath": "安装路径",
       "models.runtimeDisk": "占用",
       "models.runtimeUnavailable": "官方无当前平台包（待确认）",
+      "models.runtimeBundled": "已随包内置",
+      "models.runtimeBundledHint": "已随包内置（官方源码构建），离线可直接用；模型仍需已下载/导入。",
       "plugin.copyPath": "复制插件路径",
       "plugin.copied": "插件路径已复制",
       'init.sideNoApi': '接口未接入', 'init.firstWizard': '首次使用建议先走一遍「首次向导」。'
@@ -542,6 +544,8 @@
       "models.runtimePath": "Install path",
       "models.runtimeDisk": "Disk use",
       "models.runtimeUnavailable": "No official package for this platform (to confirm)",
+      "models.runtimeBundled": "Bundled with the app",
+      "models.runtimeBundledHint": "Bundled with the app (built from official source); works offline. The model file still needs to be downloaded/imported.",
       "plugin.copyPath": "Copy plugin path",
       "plugin.copied": "Plugin path copied",
 'init.sideNoApi': 'Interface not connected', 'init.firstWizard': 'First time here? We recommend running the “First-time guide” once.'
@@ -813,6 +817,8 @@
       "models.runtimePath": "Install path",
       "models.runtimeDisk": "Disk use",
       "models.runtimeUnavailable": "Walang official package para sa platform na ito (kukumpirmahin)",
+      "models.runtimeBundled": "Kasama na sa app",
+      "models.runtimeBundledHint": "Kasama na sa app (ginawa mula sa official source); gumagana offline. Kailangan pa ring i-download/i-import ang model file.",
       "plugin.copyPath": "Kopyahin ang plugin path",
       "plugin.copied": "Nakopya ang plugin path",
 'init.sideNoApi': 'Hindi nakakabit ang interface', 'init.firstWizard': 'Unang gamit mo ba? Iminumungkahi naming daanan muna ang “Gabay sa unang gamit”.'

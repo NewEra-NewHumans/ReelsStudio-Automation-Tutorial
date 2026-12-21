@@ -12,7 +12,7 @@ const { ensurePluginFolder, validateManifest, openFolderWithFallback } = require
 const { assertPathAllowed } = require('../src/main/util');
 function tmp() { return fs.mkdtempSync(path.join(os.tmpdir(), 'reels-rt-')); }
 
-test('运行时选择：三平台官方包齐全，whisper macOS 明确待确认', () => {
+test('运行时选择：三平台官方包齐全，whisper macOS 随包内置', () => {
   for (const id of ['deep-filter', 'llama-cli']) {
     for (const [p, a] of [['win32', 'x64'], ['darwin', 'arm64'], ['darwin', 'x64']]) {
       const sel = rt.selectRuntime(id, p, a);
@@ -20,8 +20,13 @@ test('运行时选择：三平台官方包齐全，whisper macOS 明确待确认
     }
   }
   assert.ok(rt.selectRuntime('whisper-cli', 'win32', 'x64').pkg);
-  const mac = rt.selectRuntime('whisper-cli', 'darwin', 'arm64');
-  assert.equal(mac.pkg, null); assert.match(mac.unavailableNote, /XCFramework|待确认/);
+  for (const a of ['arm64', 'x64']) {
+    const mac = rt.selectRuntime('whisper-cli', 'darwin', a);
+    assert.equal(mac.pkg, null);
+    assert.ok(mac.bundled && mac.bundled.arch === a, 'mac bundled ' + a);
+    assert.equal(mac.unavailableNote, null);
+  }
+  assert.equal(rt.WHISPER_MAC_BUILD.commit, '306c88f4d1286aec1bf96e544632897886af5501');
 });
 
 test('导入包校验：官方名哈希不符拒绝、未核实需确认', () => {
@@ -119,4 +124,72 @@ test('插件目录补齐、保留配置、manifest 校验、openPath fallback、
   const shell2 = { openPath: async () => 'Failed to open path', showItemInFolder: () => { throw new Error('no'); } };
   await assert.rejects(() => openFolderWithFallback(shell2, dst), new RegExp(dst.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   assert.equal(assertPathAllowed(dst, [path.join(dir, 'userData')]), fs.realpathSync(dst));
+});
+
+test('Mac 内置 whisper：优先于用户副本、架构严格匹配、删除不碰内置', async () => {
+  const dir = tmp();
+  const bundledRoot = path.join(dir, 'resources', 'runtimes');
+  for (const a of ['arm64', 'x64']) {
+    const d = path.join(bundledRoot, 'whisper-cli', a);
+    fs.mkdirSync(d, { recursive: true });
+    fs.writeFileSync(path.join(d, 'whisper-cli'), 'bundled-' + a);
+  }
+  // 用户也导入了一份副本（模拟旧版导入），内置仍优先
+  const userDir = path.join(dir, 'userData');
+  const mgr0 = createRuntimes({ userDataDir: userDir, emitLog: () => {}, platform: 'darwin', arch: 'arm64' });
+  const zipFile = path.join(dir, 'whisper-cli.zip');
+  fs.writeFileSync(zipFile, createZip([{ name: 'whisper-cli', data: Buffer.from('user-copy') }]));
+  assert.equal((await mgr0.importRuntime('whisper-cli', zipFile, { confirmUnverified: true })).ok, true);
+
+  const mgr = createRuntimes({ userDataDir: userDir, emitLog: () => {}, platform: 'darwin', arch: 'arm64', bundledRuntimesDir: bundledRoot });
+  const info = mgr.listRuntimes().find(r => r.id === 'whisper-cli');
+  assert.equal(info.bundled, true); assert.equal(info.installed, true);
+  assert.equal(info.unavailableNote, null); assert.equal(info.verified, true);
+  assert.equal(mgr.executablePath('whisper-cli'), path.join(bundledRoot, 'whisper-cli', 'arm64', 'whisper-cli'));
+  // 内置存在时下载/导入拒绝
+  await assert.rejects(() => mgr.downloadRuntime('whisper-cli'), /已随包内置/);
+  await assert.rejects(() => mgr.importRuntime('whisper-cli', zipFile, { confirmUnverified: true }), /已随包内置/);
+  // 删除只删用户副本，内置完好且仍可用
+  const del = mgr.deleteRuntime('whisper-cli');
+  assert.equal(del.bundled, true);
+  assert.ok(fs.existsSync(path.join(bundledRoot, 'whisper-cli', 'arm64', 'whisper-cli')));
+  assert.equal(mgr.listRuntimes().find(r => r.id === 'whisper-cli').installed, true);
+  // x64 机器选 x64 子目录
+  const mgrX = createRuntimes({ userDataDir: path.join(dir, 'u2'), emitLog: () => {}, platform: 'darwin', arch: 'x64', bundledRuntimesDir: bundledRoot });
+  assert.equal(mgrX.executablePath('whisper-cli'), path.join(bundledRoot, 'whisper-cli', 'x64', 'whisper-cli'));
+});
+
+test('Mac 内置缺失时回退用户副本/未安装，不假装内置', async () => {
+  const dir = tmp();
+  const emptyBundled = path.join(dir, 'resources', 'runtimes');
+  fs.mkdirSync(emptyBundled, { recursive: true });
+  const mgr = createRuntimes({ userDataDir: path.join(dir, 'userData'), emitLog: () => {}, platform: 'darwin', arch: 'arm64', bundledRuntimesDir: emptyBundled });
+  let info = mgr.listRuntimes().find(r => r.id === 'whisper-cli');
+  assert.equal(info.bundled, false); assert.equal(info.installed, false);
+  // 只有错误架构的内置文件也不冒充可用
+  const wrong = path.join(emptyBundled, 'whisper-cli', 'x64');
+  fs.mkdirSync(wrong, { recursive: true });
+  fs.writeFileSync(path.join(wrong, 'whisper-cli'), 'wrong-arch');
+  info = mgr.listRuntimes().find(r => r.id === 'whisper-cli');
+  assert.equal(info.bundled, false); assert.equal(info.installed, false);
+  // 导入用户副本后回退使用
+  const zipFile = path.join(dir, 'whisper-cli.zip');
+  fs.writeFileSync(zipFile, createZip([{ name: 'whisper-cli', data: Buffer.from('user-copy') }]));
+  assert.equal((await mgr.importRuntime('whisper-cli', zipFile, { confirmUnverified: true })).ok, true);
+  info = mgr.listRuntimes().find(r => r.id === 'whisper-cli');
+  assert.equal(info.bundled, false); assert.equal(info.installed, true);
+});
+
+test('ASR 脚本内置优先与架构选择（find_whisper_cli）', () => {
+  const dir = tmp();
+  const bundled = path.join(dir, 'bundled'); const user = path.join(dir, 'user');
+  const arch = process.arch === 'arm64' ? 'arm64' : 'x64';
+  fs.mkdirSync(path.join(bundled, 'whisper-cli', arch), { recursive: true });
+  fs.writeFileSync(path.join(bundled, 'whisper-cli', arch, 'whisper-cli'), 'b');
+  fs.mkdirSync(path.join(user, 'whisper-cli'), { recursive: true });
+  fs.writeFileSync(path.join(user, 'whisper-cli', 'whisper-cli'), 'u');
+  const script = path.join(__dirname, '..', 'resources/engine/scripts/local_asr_check.py');
+  const py = `import importlib.util,sys;spec=importlib.util.spec_from_file_location('a',${JSON.stringify(script)});m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);print(m.find_whisper_cli(${JSON.stringify(bundled)},${JSON.stringify(user)}));print(m.find_whisper_cli('',${JSON.stringify(user)}))`;
+  const out = execFileSync('python3', ['-c', py], { encoding: 'utf8' });
+  assert.match(out, /bundled/); assert.match(out, /user-installed/);
 });

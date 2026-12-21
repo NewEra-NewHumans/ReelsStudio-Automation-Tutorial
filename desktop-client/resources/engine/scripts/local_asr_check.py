@@ -2,10 +2,31 @@
 # -*- coding: utf-8 -*-
 """A2 本地 ASR 核对（v0.2.0）：替代 Gemini 联网双检，音频只在本机。
 whisper-cli + ggml 模型就绪时本地转写（缅语 my）；缺运行时/模型明确退出 3 标注待安装。
+macOS 版 whisper-cli 随包内置（CI 从官方 v1.9.2 源码构建），--bundled-runtime-dir 优先于用户安装副本。
 也支持 --transcript-file 用已有本地转写文本做相似度核对（离线可测）。"""
 from __future__ import annotations
-import argparse, difflib, json, re, shutil, subprocess, sys, tempfile
+import argparse, difflib, json, platform, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
+
+def _arch_key() -> str:
+    m = platform.machine().lower()
+    return "arm64" if m in ("arm64", "aarch64") else "x64"
+
+def find_whisper_cli(bundled_runtime_dir: str, runtime_dir: str) -> tuple[str | None, str]:
+    """返回 (whisper-cli 路径, 来源)：内置 > 用户安装 > PATH。架构子目录严格匹配本机架构。"""
+    if bundled_runtime_dir:
+        base = Path(bundled_runtime_dir) / "whisper-cli"
+        for cand in (base / _arch_key() / "whisper-cli", base / "whisper-cli"):
+            if cand.is_file():
+                return str(cand), "bundled"
+    if runtime_dir:
+        root = Path(runtime_dir) / "whisper-cli"
+        if root.is_dir():
+            for cand in sorted(root.rglob("whisper-cli*")):
+                if cand.is_file() and cand.name in ("whisper-cli", "whisper-cli.exe"):
+                    return str(cand), "user-installed"
+    cli = shutil.which("whisper-cli") or shutil.which("whisper-cpp")
+    return (cli, "path") if cli else (None, "missing")
 
 def norm(s: str) -> str:
     return re.sub(r"[\s\W_]+", "", s or "", flags=re.UNICODE).lower()
@@ -20,23 +41,18 @@ def main() -> int:
     ap.add_argument("--out-json", default="")
     ap.add_argument("--min-sim", type=float, default=0.55)
     ap.add_argument("--runtime-dir", default="", help="userData/runtimes 目录")
+    ap.add_argument("--bundled-runtime-dir", default="", help="随包内置 runtimes 目录（macOS whisper-cli，优先）")
     args = ap.parse_args()
     script_text = Path(args.script).read_text(encoding="utf-8", errors="ignore")
     transcript = ""
     engine = "transcript-file"
+    cli_source = "transcript-file"
     if args.transcript_file:
         transcript = Path(args.transcript_file).read_text(encoding="utf-8", errors="ignore")
     else:
         model_dir = Path(args.model_dir) if args.model_dir else None
         model = model_dir / "ggml-small.bin" if model_dir else None
-        cli = None
-        if args.runtime_dir:
-            root = Path(args.runtime_dir) / "whisper-cli"
-            if root.is_dir():
-                for cand in sorted(root.rglob("whisper-cli*")):
-                    if cand.is_file() and cand.name in ("whisper-cli", "whisper-cli.exe"):
-                        cli = str(cand); break
-        if not cli: cli = shutil.which("whisper-cli") or shutil.which("whisper-cpp")
+        cli, cli_source = find_whisper_cli(args.bundled_runtime_dir, args.runtime_dir)
         if not cli or not model or not model.is_file():
             print("[本地ASR] 待安装：需要 whisper-cli 运行时 + ggml-small.bin 模型（模型管理页下载模型；缅语准确率待真机验证）", file=sys.stderr)
             return 3
@@ -61,7 +77,7 @@ def main() -> int:
                 print(f"[本地ASR] whisper-cli 失败：{r.stderr[-500:]}", file=sys.stderr); return 3
             transcript = txt.read_text(encoding="utf-8", errors="ignore")
     sim = difflib.SequenceMatcher(None, norm(script_text), norm(transcript)).ratio() if norm(script_text) else 0.0
-    report = {"engine": engine, "lang": args.lang, "similarity": round(sim, 4),
+    report = {"engine": engine, "cli_source": cli_source, "lang": args.lang, "similarity": round(sim, 4),
               "min_sim": args.min_sim, "ok": sim >= args.min_sim, "uploaded": False,
               "needs_review": sim < args.min_sim,
               "note": "本地核对，未上传音频；低相似度标记人工复核，不自动放行"}

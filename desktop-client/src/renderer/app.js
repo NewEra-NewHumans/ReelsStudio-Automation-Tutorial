@@ -1030,15 +1030,18 @@ async function loadModels() {
     if (rtEl) {
       rtEl.innerHTML = '<h2>' + esc(t('models.runtimes')) + '</h2>' + (data.runtimes || []).map(r =>
         '<div class="card"><h2>' + esc(r.name) + ' ' + esc(r.version) + ' ' + pill(r.installed ? 'ok' : 'idle',
-          r.installed ? t('models.installed') : t('models.notInstalled')) + '</h2>' +
+          r.bundled ? t('models.runtimeBundled') : (r.installed ? t('models.installed') : t('models.notInstalled'))) + '</h2>' +
         kv(t('models.source'), esc(r.source)) + kv('License', esc(r.license)) +
         (r.package ? kv(r.package.file, fmtBytes(r.package.size) + ' · SHA256 ' + esc(r.package.sha256.slice(0, 16)) + '…') : '') +
+        (r.bundled ? '<div class="alert alert-ok">' + esc(t('models.runtimeBundledHint')) + '</div>' : '') +
         (r.unavailableNote ? '<div class="alert alert-warn">' + esc(r.unavailableNote) + '</div>' : '') +
         (r.installed ? kv(t('models.runtimePath'), esc(r.executable || r.dir)) + kv(t('models.runtimeDisk'), fmtBytes(r.diskSize)) : '') +
+        // 内置运行时不提供下载/导入/删除，避免误删或被未知副本遮蔽
+        (r.bundled ? '' :
         '<div class="btn-row"><button class="btn btn-primary" data-rt-dl="' + esc(r.id) + '" type="button"' +
         ((online && r.package) ? '' : ' disabled') + '>' + esc(r.installed ? t('models.runtimeReinstall') : t('models.download')) + '</button>' +
         '<button class="btn" data-rt-import="' + esc(r.id) + '" type="button">' + esc(t('models.runtimeImport')) + '</button>' +
-        '<button class="btn btn-ghost" data-rt-del="' + esc(r.id) + '" type="button">' + esc(t('models.delete')) + '</button></div></div>'
+        '<button class="btn btn-ghost" data-rt-del="' + esc(r.id) + '" type="button">' + esc(t('models.delete')) + '</button></div>') + '</div>'
       ).join('');
       $$('[data-rt-dl]').forEach(b => b.addEventListener('click', async () => {
         setLogExpanded(true);

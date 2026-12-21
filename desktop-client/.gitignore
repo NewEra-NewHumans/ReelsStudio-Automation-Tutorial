@@ -11,3 +11,6 @@ gemini_api_key*
 *.pem
 *.key
 credentials*
+
+# CI 构建的 Mac 内置 whisper 二进制不入库（发版时现构建）
+resources/runtimes/whisper-cli/

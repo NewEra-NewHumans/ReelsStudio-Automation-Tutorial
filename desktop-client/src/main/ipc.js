@@ -45,6 +45,7 @@ function registerIpc(ctx) {
 
   const offline = createOffline({
     userDataDir: ctx.userDataDir, engineDir: ctx.engineDir, version: ctx.version,
+    bundledRuntimesDir: ctx.bundledRuntimesDir,
     emitLog, checkEnvFn: checkEnv,
   });
   function isOfflineMode() { return store.getSettings().mode !== 'muse'; }
@@ -66,7 +67,8 @@ function registerIpc(ctx) {
     const settings = store.getSettings();
     return [settings.outputDir, ctx.engineDir, ctx.pluginFolder, ctx.updatesDir,
       path.join(ctx.userDataDir, 'runtimes'), path.join(ctx.userDataDir, 'models'),
-      path.join(ctx.userDataDir, 'local-tasks'), path.join(ctx.userDataDir, 'handoff')];
+      path.join(ctx.userDataDir, 'local-tasks'), path.join(ctx.userDataDir, 'handoff'),
+      ...(ctx.bundledRuntimesDir ? [ctx.bundledRuntimesDir] : [])];
   }
 
   // ---------- 状态 / 环境 ----------

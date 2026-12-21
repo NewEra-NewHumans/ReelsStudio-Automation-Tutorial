@@ -190,6 +190,8 @@ if (!gotLock) {
       pluginSourceDir,
       updatesDir,
       userDataDir,
+      // macOS 包内 extraResources/runtimes（whisper-cli 官方源码 CI 构建）；dev/Windows 无此目录则为空
+      bundledRuntimesDir: path.join(resourcesDir, 'runtimes'),
       getWindow: () => mainWindow,
     });
 

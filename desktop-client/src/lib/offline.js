@@ -188,7 +188,7 @@ const MODEL_CATALOG=[
   files:[{name:'ggml-small.bin',size:487601967,sha256:'1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b',
    url:'https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin'}],
   source:'huggingface.co/ggerganov/whisper.cpp（whisper.cpp 官方模型仓）',
-  hardware:'CPU 可跑，内存 2GB+；缅语准确率待真机验证',runtime:'whisper-cli（Windows 一键安装；macOS 官方无 CLI 包，待确认/可导入）',license:'MIT'},
+  hardware:'CPU 可跑，内存 2GB+；缅语准确率待真机验证',runtime:'whisper-cli（Windows 一键安装；macOS 已随包内置，官方源码 CI 构建）',license:'MIT'},
  {id:'llm-qwen25-7b',group:'llm',name:'Qwen2.5-7B-Instruct Q4_K_M 本地 LLM（Stage B）',
   files:[
    {name:'qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf',size:3993201344,sha256:'dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db',

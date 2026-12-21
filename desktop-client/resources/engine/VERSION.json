@@ -1,7 +1,7 @@
 {
   "package": "自动剪辑工作流",
-  "version": "2.8.16",
-  "generated_at": "2026-12-21T05:35:14.369190Z",
+  "version": "2.8.17",
+  "generated_at": "2026-12-21T06:32:19.710Z",
   "patterns": [
     "scripts/*.py",
     "render_engine/**/*",
@@ -2226,7 +2226,7 @@
     "scripts/intake_probe.py": "67fa415638127785bc6d0c03761fff3b3f4270eaccb7549333fafdf916a84577",
     "scripts/kb_a2.py": "5821cb85dca5cf105b6412f2c995b1cabb27ef638bcf65069d325a8b6f0f8764",
     "scripts/kb_assemble.py": "182ca37467016da1999328521891152efb4b9e531622d6dd87e47e7ae4c467f6",
-    "scripts/local_asr_check.py": "ea29c9398c3950046ed2502ee13a3eea003ac6e2b7a55e08ea4d57847cb79d6d",
+    "scripts/local_asr_check.py": "d9afb77596383c8650f8385ac5acb0001480b1b5d5f9433c7eb99ee25f7791e3",
     "scripts/local_denoise.py": "b931c852d3e5af51322019f6f6a4e185a6cfcec94f7db8965cc938bbaa144fbf",
     "scripts/local_stage_b.py": "d36653047065270dd349396f582b0149d78f5b2f6794a6a8906f171f9767eef8",
     "scripts/make_b_table_template.py": "76e8aa89cc90168624c958a5d7417e7a116ec51362d2950d44e6b38433b9b7e6",

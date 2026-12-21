@@ -15,7 +15,8 @@ function createOffline(ctx){
  const tasksFile=path.join(ctx.userDataDir,'local-tasks.json');
  const modelsDir=path.join(ctx.userDataDir,'models');
  const handoffDir=path.join(ctx.userDataDir,'handoff');
- const runtimes=createRuntimes({userDataDir:ctx.userDataDir,emitLog:ctx.emitLog,platform:ctx.platform,arch:ctx.arch});
+ const runtimes=createRuntimes({userDataDir:ctx.userDataDir,emitLog:ctx.emitLog,platform:ctx.platform,arch:ctx.arch,
+   bundledRuntimesDir:ctx.bundledRuntimesDir});
  function readTasks(){try{const d=JSON.parse(fs.readFileSync(tasksFile,'utf8'));return Array.isArray(d)?d:[];}catch(_){return[];}}
  function writeTasks(list){atomicWriteFile(tasksFile,JSON.stringify(list,null,2)+'\n');}
  function listLocalTasks(){return readTasks();}
@@ -78,6 +79,7 @@ function createOffline(ctx){
        const audio=media.find(m=>/\.(mp3|wav|m4a|aac|flac|ogg)$/i.test(m));
        if(audio)await runPy('A2 本地 ASR 核对','local_asr_check.py',
          ['--audio',audio,'--script',scriptFile,'--model-dir',modelsDir,'--runtime-dir',runtimes.runtimesDir,
+          ...(runtimes.bundledRuntimesDir?['--bundled-runtime-dir',runtimes.bundledRuntimesDir]:[]),
           '--lang',offlineLib.asrLanguageCode(task.language||'my'),'--out-json',path.join(workDir,'asr-check.json')]);
      }else steps.push({label:'Stage B',ok:false,note:'缺文案，未运行'});
    }
@@ -110,7 +112,7 @@ function createOffline(ctx){
        license:m.license,licenseWarning:m.licenseWarning||null,files,installed:files.every(f=>f.installed&&f.sizeOk&&f.shaOk===true),
        totalSize:m.files.reduce((a,f)=>a+f.size,0)});
    }
-   return {modelsDir,models:out,runtimes:runtimes.listRuntimes(),note:'模型与运行时只需联网下载一次（点下载时），之后完全离线；下载后校验 SHA256，不符即删除。离线时可导入本地运行时包。'};
+   return {modelsDir,models:out,runtimes:runtimes.listRuntimes(),note:'模型与运行时只需联网下载一次（点下载时），之后完全离线；下载后校验 SHA256，不符即删除。离线时可导入本地运行时包。macOS 的 whisper-cli 已随包内置，离线可直接用（模型仍需已下载/导入）。'};
  }
  function downloadHttps(url,dest,expectedSize){
    return new Promise((resolve,reject)=>{
